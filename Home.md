@@ -35,6 +35,3 @@ To learn everything about the configuration file structure, pages, themes, physi
   - **Automations & Controls**
     - [Button Grid Card](./Card-ButtonGrid)
     - [Scene Grid Card](./Card-SceneGrid)
-
----
-*Need help? Feel free to check the main repository or open an issue.*
