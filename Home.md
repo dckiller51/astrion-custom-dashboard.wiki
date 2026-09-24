@@ -38,5 +38,3 @@ To learn everything about the configuration file structure, pages, themes, physi
 
 ---
 *Need help? Feel free to check the main repository or open an issue.*
-
-You can also join us on Discord; send me a direct message on Discord (`dckilller`),
