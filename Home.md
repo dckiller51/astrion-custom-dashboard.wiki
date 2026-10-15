@@ -1,37 +1,46 @@
-# Welcome to the astrion-custom-dashboard wiki! 🚀
+<p align="center"><img src="https://raw.githubusercontent.com/dckiller51/astrion-custom-dashboard/main/docs/banner_astrion_custom_dashboard.png" alt="Astrion Custom Dashboard"></p>
 
-## 🚧 Future Construction / Coming Soon
+**Astrion Custom Dashboard** turns the Sanytron Astrion HA100 remote into a dedicated smart-home and AV remote. It replaces the stock launcher with a swipeable dashboard of cards, and you build that dashboard in your browser. It talks to Home Assistant, Harmony, its own IR blaster and Apple TV directly.
 
-Welcome to the application's official documentation. Here you will find all the guides for configuring and customizing your dashboard.
+This wiki explains how to install it, set it up and get the most out of it.
 
-## Summary
+## New here? Start with these
 
-- **Introduction & Installation**
-  - [Getting Started](./Getting-Started) *(Coming soon)*
+| | |
+| :--- | :--- |
+| **1. [Installation](Installation)** | From the stock remote to a working dashboard, in about 15 minutes. |
+| **2. [The remote's web page](Web-Page)** | `http://<remote-ip>:8080`: connect Home Assistant, add devices, back up, update. |
+| **3. [The builder](Builder)** | Build pages, cards and key bindings visually, with a live preview. |
+| **4. [Physical keys & hotkeys](Hotkeys)** | Make every button do what you want. |
 
-## 📖 Global Configuration Guide (`dashboard.json`)
+## What can it do?
 
-To learn everything about the configuration file structure, pages, themes, physical hotkeys, and troubleshooting, check out the complete guide in your preferred language:
+- **[Cards](Card-Light)**: lights, covers, climate, media, cameras, vacuums, Plex, scenes, remotes… 21 card types (see the sidebar).
+- **[Activities](Activities)**: "Watch Apple TV" turns on the TV, the amp and the Apple TV, switches inputs, binds the volume keys and opens the right page.
+- **Device control without Home Assistant**: [Harmony Hub](Harmony), the remote's own [IR blaster](IR-Devices) with an IR database, [network IR extenders](IR-Extenders), and [Apple TV paired directly](Apple-TV).
+- **[Dock screen](Dock-Screen)**: a night clock with what's playing, while the remote charges.
+- **[Battery-friendly standby](Standby-and-Battery)**: the remote stays responsive without draining overnight.
+- **[Home Assistant integration](HA-Integration)**: each remote becomes a device in HA (battery, button events, "Find my remote"), and [several remotes](Multiple-Remotes) can share a home.
 
-* **[🇬🇧 English](./GUIDE_dashboard_json_EN)** (Complete Reference Guide)
-* **[🇫🇷 Français](./GUIDE_dashboard_json_FR)**
-* **[🇩🇪 Deutsch](./ANLEITUNG_dashboard_json_DE)**
-* **[🇮🇹 Italiano](./GUIDA_dashboard_json_IT)**
-* **[🇪🇸 Español](./GUIA_dashboard_json_ES)**
+## Recipes
 
-- **Card Reference Manual**
-  - **Lighting & Covers**
-    - [Cover Card](./Card-Cover)
-    - [Light Card](./Card-Light)
-  - **Media & Entertainment**
-    - [Media Player Card](./Card-MediaPlayer)
-    - [Plex Card](./Card-Plex)
-    - [TV / Apple TV Remotes](./Card-Remote)
-  - **Climate & Comfort**
-    - [Climate Card](./Card-Climate)
-    - [Fan Card](./Card-Fan)
-  - **Security**
-    - [Camera Card](./Card-Camera)
-  - **Automations & Controls**
-    - [Button Grid Card](./Card-ButtonGrid)
-    - [Scene Grid Card](./Card-SceneGrid)
+Short step-by-step guides for common setups, see **[Recipes](Recipes)**:
+
+- A complete Apple TV page
+- Open an AV popup with one key
+- A Harmony-style "All off" button
+- One remote per room with Home Assistant
+- Show your amplifier's audio/video info
+
+## dashboard.json reference
+
+The builder writes `dashboard.json` for you. If you prefer editing it by hand, the full reference is here:
+**[English](GUIDE_dashboard_json_EN)** · [Français](GUIDE_dashboard_json_FR) · [Deutsch](ANLEITUNG_dashboard_json_DE) · [Italiano](GUIDA_dashboard_json_IT) · [Español](GUIA_dashboard_json_ES)
+
+## Need help?
+
+1. Check the **[FAQ & troubleshooting](FAQ)**.
+2. Search the [issues](https://github.com/dckiller51/astrion-custom-dashboard/issues), or open a new one. Include your app version and, if you can, the logs from `http://<remote-ip>:8080/logs`.
+3. Come and chat on Discord (add `dckilller`).
+
+> 💡 Features marked **"Since 1.2.x"** in a page need at least that version. The version you run is shown in the remote's Settings › About and on its web page.
