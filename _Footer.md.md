@@ -1,3 +1,1 @@
----
-*Thank you for using Astrion Custom Dashboard! Special thanks to all contributors who help improve this project. 🚀*
-*Need help? Feel free to open an issue or reach out on Discord (`dckilller`).*
+[GitHub](https://github.com/dckiller51/astrion-custom-dashboard) · [Releases](https://github.com/dckiller51/astrion-custom-dashboard/releases) · [Changelog](https://github.com/dckiller51/astrion-custom-dashboard/blob/main/CHANGELOG.md) · [Report a bug](https://github.com/dckiller51/astrion-custom-dashboard/issues) · Discord: `dckilller` · [☕ Ko-fi](https://ko-fi.com/dckiller)
