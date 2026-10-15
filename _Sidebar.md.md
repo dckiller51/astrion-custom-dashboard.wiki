@@ -1,14 +1,43 @@
-- **[🏠 Home](./Home)**
+**[🏠 Home](Home)**
 
----
-**Guides (`dashboard.json`)**
-- [🇬🇧 English](./GUIDE_dashboard_json_EN)
-- [🇫🇷 Français](./GUIDE_dashboard_json_FR)
-- [🇩🇪 Deutsch](./ANLEITUNG_dashboard_json_DE)
-- [🇮🇹 Italiano](./GUIDA_dashboard_json_IT)
-- [🇪🇸 Español](./GUIA_dashboard_json_ES)
+**🚀 Getting started**
+- [Installation](Installation)
+- [The remote's web page](Web-Page)
+- [The builder](Builder)
+- [Updates & beta](Updates-and-Beta)
+- [FAQ & troubleshooting](FAQ)
 
----
-**Cards**
-- [💡 Light Card](./Card-Light)
-- [🚪 Cover Card](./Card-Cover)
+**🧩 Cards**
+- [Light](Card-Light) · [Cover](Card-Cover) · [Switch](Card-Switch)
+- [Climate](Card-Climate) · [Fan](Card-Fan)
+- [Media player](Card-MediaPlayer) · [Source select](Card-SourceSelect) · [Speaker group](Card-SpeakerGroup)
+- [Select](Card-Select) · [Monitor](Card-Monitor)
+- [Camera](Card-Camera) · [Vacuum](Card-Vacuum) · [Clock & weather](Card-ClockWeather)
+- [Plex](Card-Plex) · [Picture elements](Card-PictureElements)
+- [Title](Card-Title) · [Row](Card-Row)
+- [Button grid](Card-ButtonGrid) · [Scene grid](Card-SceneGrid)
+- [TV remote / Apple TV remote](Card-Remote)
+
+**🎮 Control**
+- [Physical keys & hotkeys](Hotkeys)
+- [Activities](Activities)
+- [Harmony Hub](Harmony)
+- [IR devices & IR database](IR-Devices)
+- [IR extenders](IR-Extenders)
+- [Apple TV (direct)](Apple-TV)
+
+**🏡 Home Assistant**
+- [Connection & token](Home-Assistant)
+- [Home Assistant integration](HA-Integration)
+- [Several remotes](Multiple-Remotes)
+
+**🔋 The remote**
+- [Settings panel](Settings)
+- [Dock screen](Dock-Screen)
+- [Standby & battery](Standby-and-Battery)
+- [Find my remote](Find-My-Remote)
+
+**📄 Reference**
+- dashboard.json guide: [EN](GUIDE_dashboard_json_EN) · [FR](GUIDE_dashboard_json_FR) · [DE](ANLEITUNG_dashboard_json_DE) · [IT](GUIDA_dashboard_json_IT) · [ES](GUIA_dashboard_json_ES)
+- [Recipes](Recipes)
+- [Translating Astrion](Translations)
