@@ -1,0 +1,74 @@
+The builder is where you design the dashboard. Open it from the remote's [web page](Web-Page) (**Dashboard builder**) or directly at:
+
+```text
+http://<remote-ip>:8080/builder/
+```
+
+You edit visually, a live preview of the remote shows the result, and **Save to device** applies it to the remote in a second. No JSON to write by hand, although the JSON is always there if you want it.
+
+The builder follows your browser's language: English, French, Italian or Spanish.
+
+> 💡 Open it **from the remote**, not from a saved copy. That way it loads the remote's current `dashboard.json`, shows live Home Assistant data in the preview, offers your entities and icons in the pickers, and can save straight to the device.
+
+## The screen at a glance
+
+- **Left: the settings**, in numbered sections.
+- **Right: the preview**, with the page tabs on top and the remote's screen and keys below. Tap the screen to edit at full size.
+
+The header shows the installed version and whether an update is available. Tick **Also the beta** to see beta builds too.
+
+## Pages
+
+In the preview:
+
+- **Page tabs**: click a tab to show that page. **Drag** tabs to reorder pages. ⚙ opens the page settings.
+- **+** (right of the tabs) adds a page.
+- **🏠** marks the **start page**, shown when the remote boots.
+
+### Page settings (⚙)
+
+| Setting | What it does |
+| :--- | :--- |
+| **Name** | Shown in the tabs; also what hotkeys and tiles use to open the page. |
+| **Start page** | Shown when the remote starts. |
+| **Parent page** + **Return-to-parent button** | Makes this a "child" page (e.g. *TV › Inputs*): a key (BACK by default) jumps back to the parent. |
+| **Linked page** + **How it opens** | Swiping **up** from the page dots opens another page, full screen or as a **popup** over the current one. Handy for a "more controls" page. |
+| **Auto-open when this entity's state is…** | Jumps to this page (or pops it up) when an entity changes, e.g. a doorbell. **…and auto-close when** closes it again. |
+| **Hide unless this Activity is running** | The page's dot only appears while that [Activity](Activities) is on. **Hide completely** also skips it when swiping. |
+| **Popup size & position** | Width, height (% of screen) and position, used whenever this page opens as a popup: linked page, auto-open, a tile, or a [hotkey](Hotkeys). |
+| **Delete page** | Removes the page and everything on it. You're asked to confirm. |
+
+## Cards
+
+- **+ (bottom right of the preview screen)**: add a card. Pick its **type**, fill in the form, then **Add card to page**.
+- **✎** on a card: edit it. **✕**: delete it, after a confirmation.
+- **↑ / ↓**, or **drag** a card: reorder.
+
+Each card type has its own form, and its own wiki page in the sidebar. Entities are picked from the [device catalogue](Web-Page#home-assistant) you set up on the web page, so you choose names, not raw ids.
+
+The **Advanced (raw options)** group is for card types without a full form yet: you type their options as JSON.
+
+## The sections on the left
+
+| Section | What's there |
+| :--- | :--- |
+| **Load an existing dashboard.json** | Paste a file to edit it, or **Start over**. Opened from the remote, the current dashboard is already loaded. |
+| **1. Hotkeys** | What every physical key does: [Physical keys & hotkeys](Hotkeys). |
+| **2. Activities** | Multi-device "Watch TV" scenes: [Activities](Activities). |
+| **3. Theme & Colors** | Every colour of the dashboard (backgrounds, text, accents, status), with a live preview and *Reset to defaults*. |
+| **4. Dock screen** | What the remote shows on its charger: [Dock screen](Dock-Screen). |
+| **5. Standby & battery** | Quiet mode, motion wake, screen timeout: [Standby & battery](Standby-and-Battery). |
+| **6. Generated JSON** | The resulting `dashboard.json`: **Copy JSON**, **Download dashboard.json**. |
+
+## Saving
+
+- **Save to device**: the remote reloads the dashboard right away. Nothing else to do.
+- **Download dashboard.json**: keep a copy, or edit it by hand. The [web page](Web-Page) can restore it later.
+
+> 💡 Download a copy before a big change. A broken edit is then one **Restore backup** away.
+
+## Tips
+
+- **Start small**: one page, one card, *Save to device*, check on the remote. Then grow.
+- The preview uses **live Home Assistant data** when opened from the remote, and example data otherwise.
+- Want to edit `dashboard.json` by hand? See the reference: [EN](GUIDE_dashboard_json_EN) · [FR](GUIDE_dashboard_json_FR) · [DE](ANLEITUNG_dashboard_json_DE) · [IT](GUIDA_dashboard_json_IT) · [ES](GUIA_dashboard_json_ES).
