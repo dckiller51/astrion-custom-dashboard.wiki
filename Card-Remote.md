@@ -19,8 +19,10 @@ A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typica
 
 - Header with the TV's name and a **power** button.
 - **D-pad** with OK, then **Back**, **Home** and **Menu**.
+- **Volume row** *(since 1.2.9)*: − / mute / +, sent to the TV, or to another `remote` entity such as your soundbar's (`mute_entity`). Can be hidden.
 - **App buttons**, two per row: each launches an app on the TV (`media_player.play_media` with `media_content_type: app`) or calls any service you give it.
 - **Every command can be renamed** with `commands`, for TVs whose `remote` entity uses other names.
+- **Builder** *(since 1.2.9)*: the app buttons are picked from a list of common Android TV apps (or any package name), the commands from the Android TV command list.
 
 ### ⚙️ Options Reference
 
@@ -29,9 +31,11 @@ A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typica
 | `type` | string | — | `tv_remote` |
 | `remote_entity` | string | — | The `remote.*` entity. **Required.** |
 | `name` | string | `TV` | Title of the card. |
-| `media_entity` | string | — | The TV's `media_player`, used by the app buttons. **Set it** if you use `{ name, app }` apps. |
-| `apps` | list | Netflix, Plex, ABC iView, VLC | `{ "name", "app" }` (Android package name), or `{ "name", "service", "entity_id", "data" }`. |
-| `commands` | object | Android TV names | Override a key's command: `power`, `up`, `down`, `left`, `right`, `center`, `back`, `home`, `menu`. Defaults: `POWER`, `DPAD_UP`, `DPAD_DOWN`, `DPAD_LEFT`, `DPAD_RIGHT`, `DPAD_CENTER`, `BACK`, `HOME`, `MENU`. |
+| `media_entity` | string | `media_player.<same name as remote_entity>` | The TV's `media_player`, used by the `{ name, app }` buttons. The default is what the Android TV Remote integration creates *(1.2.9+)*. |
+| `show_volume` | bool | `true` | The volume row *(1.2.9+)*. |
+| `mute_entity` | string | `remote_entity` | The `remote.*` entity the volume row is sent to, e.g. a soundbar's. |
+| `apps` | list | Netflix, YouTube, Prime Video, Plex | `{ "name", "app" }` (Android package name), or `{ "name", "service", "entity_id", "data" }`. `[]` for none. |
+| `commands` | object | Android TV names | Override a key's command: `power`, `up`, `down`, `left`, `right`, `center`, `back`, `home`, `menu`, `volume_up`, `volume_down`, `mute`. Defaults: `POWER`, `DPAD_UP`, `DPAD_DOWN`, `DPAD_LEFT`, `DPAD_RIGHT`, `DPAD_CENTER`, `BACK`, `HOME`, `MENU`, `VOLUME_UP`, `VOLUME_DOWN`, `MUTE`. |
 
 ### 📄 JSON Configuration Example
 
@@ -41,7 +45,7 @@ A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typica
   "options": {
     "name": "Living room TV",
     "remote_entity": "remote.living_room_tv",
-    "media_entity": "media_player.living_room_tv",
+    "mute_entity": "remote.soundbar",
     "apps": [
       { "name": "Netflix", "app": "com.netflix.ninja" },
       { "name": "YouTube", "app": "com.google.android.youtube.tv" },
@@ -52,7 +56,7 @@ A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typica
 }
 ```
 
-💡 Without `apps`, the card shows four default apps. Set your own list, or `"apps": []` for none.
+💡 Before 1.2.9 the default apps were Netflix, Plex, ABC iView and VLC, and a card without `media_entity` targeted a fixed entity: set `media_entity` if your TV's `media_player` has another name than its `remote`.
 
 ---
 

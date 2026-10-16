@@ -10,7 +10,7 @@ A compact dropdown to change the **source** of a media player: HDMI inputs of a 
 
 ## ✨ Features & Possibilities
 
-- One slim row: the **name** in small, the **current source** below, a ▾ arrow.
+- One slim row: an optional **icon** *(since 1.2.9)*, the **name** in small, the **current source** below, a ▾ arrow.
 - Tap it: the menu lists the player's sources, the current one in the accent colour. Picking one calls `media_player.select_source` right away.
 - The list is the player's own **live** `source_list`.
 - **Player off?** Many TVs (Android TV, for one) only publish their sources while on. The card then says so instead of opening an empty menu.
@@ -22,6 +22,7 @@ A compact dropdown to change the **source** of a media player: HDMI inputs of a 
 | `type` | string | — | `source_select` |
 | `entity_id` | string | — | The `media_player`. **Required.** |
 | `name` | string | friendly name | Small label above the current source. |
+| `icon` | string | — | PNG icon on the left, e.g. `/sdcard/astrion/icons/tv.png` *(1.2.9+)*. |
 
 ## 📄 JSON Configuration Example
 

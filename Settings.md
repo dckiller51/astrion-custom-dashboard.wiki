@@ -2,8 +2,9 @@ The remote's own **Settings** panel: brightness, screen timeout, Wi-Fi, language
 
 ## Opening it
 
-Settings opens with a **hardware key you choose**, for example a long press on **Menu**:
-builder › **1. Hotkeys** › Action **Open overlay** › **Settings** (see [Hotkeys](Hotkeys)).
+**Hold the Menu key** (long press on MAIN). *(Since 1.2.9)* this works out of the box: as long as no hotkey of your dashboard opens Settings and Menu's long press isn't used for something else, the remote binds it by itself.
+
+You can also choose another key: builder › **1. Hotkeys** › Action **Open overlay** › **Settings** (see [Hotkeys](Hotkeys)). Once a hotkey opens Settings, the automatic Menu long press is no longer added.
 
 > Swiping down from the top of the screen opens **Active Activities**, not Settings.
 

@@ -48,6 +48,6 @@ Control a thermostat, an air conditioner or a heat pump: the target temperature,
 }
 ```
 
-⚠️ Known issue: a device that reports **no** fan modes (a heating-only thermostat, say) still shows a *low / medium / high / auto* row, which does nothing. Fixed in 1.2.9.
+A device that reports no fan modes (a heating-only thermostat) shows no fan row *(before 1.2.9 it got a dead low / medium / high / auto row)*.
 
 See also: [Card Fan](Card-Fan)

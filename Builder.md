@@ -46,7 +46,7 @@ In the preview:
 
 Each card type has its own form, and its own wiki page in the sidebar. Entities are picked from the [device catalogue](Web-Page#home-assistant) you set up on the web page, so you choose names, not raw ids.
 
-The **Advanced (raw options)** group is for card types without a full form yet: you type their options as JSON.
+Card types are grouped: **Common**, **Media**, **Grids**, **Remotes**, **Home & layout**. *Since 1.2.9* every card type has its own form; **Advanced (raw options)** only holds *Other / custom type…*, where you type a card's type and options as JSON. A [Row](Card-Row)'s cards are edited with the same forms, one after the other.
 
 ## The sections on the left
 

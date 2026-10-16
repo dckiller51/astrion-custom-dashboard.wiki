@@ -4,7 +4,7 @@ Group speakers together and set each one's volume, Sonos-style. One row per spea
 
 Works with any `media_player` that supports grouping in Home Assistant (`media_player.join` / `unjoin`): Sonos, and other multi-room integrations.
 
-> No builder form yet: add the card with its JSON options (planned for 1.2.9).
+In the builder *(since 1.2.9)*: pick the main speaker and the others from your [devices](Home-Assistant#3-add-your-devices), name and reorder them.
 
 ## 📸 Preview
 

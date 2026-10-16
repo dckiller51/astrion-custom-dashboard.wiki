@@ -2,7 +2,7 @@
 
 A **floor plan** of your home with buttons placed on it: tap a lamp on the plan to switch it. It can also show your **robot vacuum** where it is, and the people detected by an **mmWave radar** (e.g. LD2450).
 
-> No builder form yet: add the card with its JSON options (planned for 1.2.9).
+In the builder *(since 1.2.9)*: pick the plan among your icons, add buttons, and — when the builder is opened from the remote — **click the plan** to place the selected button. The vacuum and radar blocks are under *Advanced*, as JSON.
 
 ## 📸 Preview
 
@@ -12,7 +12,7 @@ A **floor plan** of your home with buttons placed on it: tap a lamp on the plan 
 
 - **Your own image** as the background, a PNG of your floor plan. The card takes the image's proportions.
 - **Buttons placed in %** of the width and height: they stay in place whatever the size.
-  - With an `entity_id`: tap toggles it. The button lights up **amber** while the entity is `on`.
+  - With an `entity_id`: tap toggles it. The button lights up **amber** (or your `on_color`) while the entity is `on`.
   - With a `service`: tap calls it, once per entity of `targets` (e.g. all the lights of a room off).
 - **Robot vacuum**: drawn at its dock, or in the room it's cleaning. It wobbles while it moves. Tap it to open the full [Vacuum](Card-Vacuum) panel in a popup.
 - **Radar**: numbered dots showing where each person detected by an mmWave sensor stands, live.
@@ -39,7 +39,8 @@ A **floor plan** of your home with buttons placed on it: tap a lamp on the plan 
 | `entity_id` | string | — | Entity to toggle. Lit while it's `on`. |
 | `service` | string | — | Service to call instead, e.g. `light.turn_off`. |
 | `targets` | list | — | Entities the `service` is called on. |
-| `icon` | string | bulb | `power` for a power icon. Otherwise a bulb. |
+| `icon` | string | bulb | `power` for a power icon, or a PNG path *(1.2.9+)*. Otherwise a bulb. |
+| `on_color` | string | amber | Background while on, `#RRGGBB` or `#AARRGGBB` *(1.2.9+)*. |
 
 ### Vacuum (`vacuum`)
 
@@ -96,6 +97,6 @@ Reads the target coordinates from sensors named `<prefix>_<n>_x` and `<prefix>_<
 }
 ```
 
-💡 To find `left` / `top`, open your plan in any image editor: divide the pixel position by the image's width or height, times 100.
+💡 Without the builder: to find `left` / `top`, divide the pixel position in your plan by the image's width or height, times 100.
 
 See also: [Card Vacuum](Card-Vacuum) · [Card Light](Card-Light)

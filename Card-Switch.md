@@ -13,7 +13,7 @@ For a light with brightness and colour, use the [Light card](Card-Light) instead
 - **Tap anywhere** on the tile: calls `<domain>.toggle` on the entity.
 - **Name and state** (*On* / *Off*, in the remote's language).
 - **Colour when on**: the whole tile takes the `on_color` background, green by default. A dark red for a heater, a blue for a fan…
-- **Icon** chosen by keyword: power (default), heater, fan or bulb.
+- **Icon**: power (default), heater, fan or bulb, or one of your **PNG icons** *(since 1.2.9)*.
 
 ## ⚙️ Options Reference
 
@@ -22,10 +22,10 @@ For a light with brightness and colour, use the [Light card](Card-Light) instead
 | `type` | string | — | `switch` |
 | `entity_id` | string | — | The entity to toggle. **Required.** |
 | `name` | string | friendly name | Name shown on the tile. |
-| `on_color` | string | `#FF2E5A46` (green) | Tile background when on. Use the **8-digit** form `#AARRGGBB`, e.g. `#FF5A1F1F`. |
-| `icon` | string | power | Keyword: `heater` (or `heat`), `fan`, `bulb` (or `light`). Anything else shows the power icon. |
+| `on_color` | string | `#FF2E5A46` (green) | Tile background when on: `#RRGGBB`, or `#AARRGGBB` for transparency, e.g. `#805A1F1F`. |
+| `icon` | string | power | Keyword: `heater` (or `heat`), `fan`, `bulb` (or `light`), or a PNG path like `/sdcard/astrion/icons/heater.png` *(1.2.9+)*. Anything else shows the power icon. |
 
-> ⚠️ For now, the builder's icon field offers your uploaded PNG icons, but this card only understands the keywords above, so a PNG path shows the power icon. Planned for 1.2.9.
+> Before 1.2.9, a PNG path showed the power icon and a 6-digit `on_color` made the tile transparent.
 
 ## 📄 JSON Configuration Example
 

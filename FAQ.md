@@ -3,10 +3,10 @@ Can't find your answer? Ask on [GitHub issues](https://github.com/dckiller51/ast
 ## Getting started
 
 **How do I open the Settings?**
-With a key you assign: builder › *1. Hotkeys* › action **Open overlay › Settings**, e.g. on a long press of *Menu*. Swiping down from the top opens *Active Activities* instead. See [Settings](Settings).
+**Hold the Menu key.** *(Since 1.2.9)* the remote does it by itself when no hotkey of yours opens Settings. You can pick another key in builder › *1. Hotkeys* › action **Open overlay › Settings**. Swiping down from the top opens *Active Activities* instead. See [Settings](Settings).
 
 **What's the remote's address?**
-Remote: **Settings › Connections** (IP address) or **Settings › Web configuration**. Otherwise look in your router's device list. Then open `http://<ip>:8080`. Give the remote a fixed IP in your router.
+Remote: on a new remote (starter page) or when Home Assistant can't be reached, the **banner at the top** shows it *(since 1.2.9)*; otherwise **Settings › Connections** (IP address) or **Settings › Web configuration**. Otherwise look in your router's device list. Then open `http://<ip>:8080`. Give the remote a fixed IP in your router.
 
 **Do I need Home Assistant?**
 No. Harmony, the built-in IR blaster, IR extenders and Apple TV all work without it. Home Assistant adds every other kind of device.

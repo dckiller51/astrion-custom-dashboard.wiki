@@ -2,7 +2,7 @@
 
 Puts several cards **side by side** on one line, each taking the same width. Two switches, two blinds, a light next to a fan…
 
-> No builder form yet: add the card with its JSON options (planned for 1.2.9).
+In the builder *(since 1.2.9)*: **+ Add a card to the row** opens the normal card form; its button **Save in the row** puts the card back in the row, and **✕ Close** returns to the row. ✎ edits a card of the row, ↑ ↓ reorder them.
 
 ## 📸 Preview
 
@@ -47,6 +47,6 @@ Puts several cards **side by side** on one line, each taking the same width. Two
 }
 ```
 
-💡 Easiest way: build each card with the builder as a normal card, copy their JSON, then wrap them in a row.
+💡 Before 1.2.9, the row was JSON only: build each card as a normal card, copy their JSON, then wrap them in a row.
 
 See also: [Builder](Builder)

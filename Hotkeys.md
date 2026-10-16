@@ -45,7 +45,7 @@ The preview lists the hotkeys active on the page you're looking at (⚡).
 
 ## Examples
 
-Long press on Menu opens Settings, on every page:
+Long press on Menu opens Settings, on every page (*since 1.2.9* the remote adds this one by itself when no hotkey opens Settings):
 
 ```json
 "longHotkeys": [
