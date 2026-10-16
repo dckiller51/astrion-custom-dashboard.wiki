@@ -39,6 +39,6 @@ Choose the official app as the launcher again (Android *Settings › Apps › De
 
 ## What changed?
 
-Every version is described in the **[CHANGELOG](https://github.com/dckiller51/astrion-custom-dashboard/blob/main/CHANGELOG.md)**, and announced on Discord.
+Every version is described in the **[CHANGELOG](https://github.com/dckiller51/astrion-custom-dashboard/blob/main/CHANGELOG.md)**, and announced on [Discord](https://discord.gg/jqsSAAXSxB).
 
 Found a bug in the beta? Please [open an issue](https://github.com/dckiller51/astrion-custom-dashboard/issues) with the version (Settings › About) and the logs (`http://<remote-ip>:8080/logs`). That's what the beta is for 🙏

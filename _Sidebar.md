@@ -1,6 +1,7 @@
 **[🏠 Home](Home)**
 
 **🚀 Getting started**
+- [Coming from Harmony](Coming-from-Harmony)
 - [Installation](Installation)
 - [The remote's web page](Web-Page)
 - [The builder](Builder)

@@ -4,6 +4,8 @@
 
 This wiki explains how to install it, set it up and get the most out of it.
 
+> 📺 **Your Logitech Harmony died?** Start with **[Coming from Harmony](Coming-from-Harmony)**: what you find again, how to move over, what's different.
+
 ## New here? Start with these
 
 | | |
@@ -41,6 +43,6 @@ The builder writes `dashboard.json` for you. If you prefer editing it by hand, t
 
 1. Check the **[FAQ & troubleshooting](FAQ)**.
 2. Search the [issues](https://github.com/dckiller51/astrion-custom-dashboard/issues), or open a new one. Include your app version and, if you can, the logs from `http://<remote-ip>:8080/logs`.
-3. Come and chat on Discord (add `dckilller`).
+3. Come and chat on [Discord](https://discord.gg/jqsSAAXSxB): questions, ideas, beta news.
 
 > 💡 Features marked **"Since 1.2.x"** in a page need at least that version. The version you run is shown in the remote's Settings › About and on its web page.

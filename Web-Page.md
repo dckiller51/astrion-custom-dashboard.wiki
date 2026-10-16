@@ -68,7 +68,7 @@ Each Apple TV becomes a `media_player.appletv_…` entity that cards, hotkeys an
 - **Download backup** saves the remote's `dashboard.json`: pages, cards, hotkeys, Activities, theme and the device catalogue.
 - **Restore backup** replaces everything with a backup file.
 
-> 💡 Download a backup before any big change.
+> 💡 Download a backup before any big change. *Since 1.3.0* the remote also keeps every saved version: **Version history** opens the list in the [builder](Builder#undo-and-version-history-since-130).
 
 The Home Assistant token and hub settings are **not** in the backup. They stay on the remote.
 

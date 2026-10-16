@@ -62,10 +62,27 @@ Card types are grouped: **Common**, **Media**, **Grids**, **Remotes**, **Home & 
 
 ## Saving
 
-- **Save to device**: the remote reloads the dashboard right away. Nothing else to do.
+- **Save to device**: the remote reloads the dashboard right away. Nothing else to do. Add a **note** in the field below it (*"new Apple TV page"*) to find this version later.
 - **Download dashboard.json**: keep a copy, or edit it by hand. The [web page](Web-Page) can restore it later.
 
-> 💡 Download a copy before a big change. A broken edit is then one **Restore backup** away.
+## Undo and version history *(since 1.3.0)*
+
+**Undo / redo**: **↶ ↷** above the preview, or **Ctrl+Z** / **Ctrl+Y** (Ctrl+Shift+Z) outside a text field. Every change can be undone: a card, a hotkey, the theme, an Activity… Quick changes in a row (typing a colour, moving a slider) count as one step. It works before saving, and after too: undo, then **Save to device** again.
+
+**Version history (🕘)**: the remote keeps **every save** — from the builder or from its web page — in `/sdcard/astrion/history`: the last 30, plus the versions you **pin**. For each version: date, number of pages and cards, your note, and:
+
+| Action | Does |
+| :--- | :--- |
+| **Open in the editor** | Loads that version in the builder to look at it. Nothing changes on the remote until you **Save to device**; ↶ brings back what you had. |
+| **Restore on the remote** | Puts that version back on the remote right away. The current one stays in the history, so a restore can be undone too. |
+| **Download** | Saves it as a `.json` file, a backup like any other. |
+| **Pin** | Never deleted automatically. Pin *"my config that works"*. |
+| **Note** | Type in the field to describe the version. |
+| **Delete** | Removes it from the history. |
+
+A change made outside the web page (a setting changed on the remote, a file copied by hand) is kept too, as a version marked *changed outside the builder*, before the next save replaces it.
+
+> 💡 Try anything: if you don't like it, **↶**, or **Restore** the version from before.
 
 ## Tips
 
