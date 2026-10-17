@@ -84,6 +84,8 @@ A change made outside the web page (a setting changed on the remote, a file copi
 
 > 💡 Try anything: if you don't like it, **↶**, or **Restore** the version from before.
 
+Sends from the [Astrion Config Manager](Astrion-Config-Manager) add-on are kept in this history too.
+
 ## Tips
 
 - **Start small**: one page, one card, *Save to device*, check on the remote. Then grow.

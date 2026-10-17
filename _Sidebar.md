@@ -31,6 +31,7 @@
 - [Connection & token](Home-Assistant)
 - [Home Assistant integration](HA-Integration)
 - [Several remotes](Multiple-Remotes)
+- [Astrion Config Manager (add-on)](Astrion-Config-Manager)
 
 **🔋 The remote**
 - [Settings panel](Settings)

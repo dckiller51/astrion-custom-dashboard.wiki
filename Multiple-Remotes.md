@@ -9,11 +9,13 @@ Home Assistant uses both: the [integration](HA-Integration) creates one device p
 
 > 💡 Name each remote after its room **before** adding it to Home Assistant, so its device and entities get a clear name straight away.
 
+> 🧰 Managing several remotes from Home Assistant? The community add-on [Astrion Config Manager](Astrion-Config-Manager) lists them all, keeps their history and copies pages between them.
+
 ## What is per remote, what can be shared
 
 | | Per remote | How to share it |
 | :--- | :--- | :--- |
-| `dashboard.json` (pages, cards, hotkeys, Activities, theme) | ✅ each remote has its own | Build one, **Download backup**, then **Restore backup** on the others, and adjust |
+| `dashboard.json` (pages, cards, hotkeys, Activities, theme) | ✅ each remote has its own | Build one, **Download backup**, then **Restore backup** on the others, and adjust · or copy pages between remotes with [Astrion Config Manager](Astrion-Config-Manager) |
 | Home Assistant URL & token | ✅ | One token per remote is best: you can revoke one without touching the others |
 | Harmony hubs, IR extenders | ✅ set on each remote | Several remotes can use the same hub or extender |
 | Apple TV pairing | ✅ pair it on each remote | An Apple TV accepts several remotes |
