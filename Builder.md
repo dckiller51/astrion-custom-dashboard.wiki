@@ -86,6 +86,8 @@ A change made outside the web page (a setting changed on the remote, a file copi
 
 Sends from the [Astrion Config Manager](Astrion-Config-Manager) add-on are kept in this history too.
 
+**Direct links** *(since 1.3.1)*: `http://<remote-ip>:8080/builder/#page=Living%20room` opens the builder on that page, `…&card=2` on that card's form, `#activity=watch_tv` on an Activity, `#hotkeys` on the keys, `#history` on the history. Handy in a bookmark, or from tools: see [Web API](Web-API#opening-the-builder-at-the-right-place-131).
+
 ## Tips
 
 - **Start small**: one page, one card, *Save to device*, check on the remote. Then grow.
