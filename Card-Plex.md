@@ -45,7 +45,21 @@ For `play_entity`, two options:
 
 ### Finding your token
 
-In Plex Web, open any item › **⋯** › **Get Info** › **View XML**. The address of the page that opens ends with `X-Plex-Token=…`: that's it.
+The easiest way, from a computer:
+
+1. Go to **[app.plex.tv](https://app.plex.tv)** and sign in.
+2. Press **F12** (developer tools) and open the **Console** tab.
+3. Type this and press Enter:
+   ```
+   localStorage.getItem('myPlexAccessToken')
+   ```
+4. Your token appears between quotes. Copy it without the quotes.
+
+   If Chrome refuses to paste into the console, type `allow pasting` first, or type the line by hand.
+
+Other way: open any item › **⋯** › **Get Info** › **View XML**. The token isn't in the XML itself but at the **end of the new tab's address**: `…&X-Plex-Token=…`.
+
+> ⚠️ A token starting with **`claim-`** is not the right one: it's a short-lived code for linking a server to an account, and it stops working after a few minutes.
 
 > 🔒 Unlike the Home Assistant token, the Plex token is saved **in `dashboard.json`**, so it's also in your backups. Don't share a backup publicly.
 
