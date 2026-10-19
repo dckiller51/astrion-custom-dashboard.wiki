@@ -66,6 +66,14 @@ A change made outside the web page is only recorded **at the next save or restor
 
 So, to explain why a remote's dashboard changed: compare `GET /dashboard.json` with the newest version's content. Same content → the newest version's `reason` and `note` say what happened. Different → it was changed outside the web page and isn't in the history yet.
 
+## Built-in weather *(1.3.2+)*
+
+| Route | Does |
+| :--- | :--- |
+| `GET /weather-search?q=<town or postcode>&lang=fr` | Place search for the built-in weather, done by the remote through Open-Meteo: `{"results":[{"name","admin1","country","latitude","longitude"}]}`, at most 8. `400` if `q` is shorter than 2 characters, `503` if the remote can't reach Open-Meteo. |
+
+With a `weather` block in `dashboard.json` (`name`, `latitude`, `longitude`, optional `model`: `auto`/`meteofrance`, `unit`: `celsius`/`fahrenheit`), the remote publishes the entity **`weather.astrion`**: it appears in `GET /ha-states` like a Home Assistant weather entity (state = condition, `temperature`, `humidity`, `wind_speed`, `attribution`).
+
 ## Opening the builder at the right place *(1.3.1+)*
 
 Links into the builder served by the remote, `http://<remote-ip>:8080/builder/…`:

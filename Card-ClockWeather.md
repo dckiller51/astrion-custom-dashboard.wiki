@@ -10,6 +10,7 @@ A big clock, the date, today's weather and a forecast for the next days. A good 
 
 - **Clock** from the remote itself (works even without Home Assistant), in **12 h or 24 h**, and the **date**.
 - **Current weather** from a `weather.*` entity: an icon for the condition, its name in the remote's language, the temperature.
+- **No Home Assistant?** Use the [built-in weather](#-weather-without-home-assistant-since-132): `weather.astrion`.
 - **Forecast**: one row per day, with a bar from the minimum to the maximum temperature, like Home Assistant's clock-weather-card. Read with `weather.get_forecasts` and refreshed every 30 minutes.
 - **Today's event** *(optional)*: give a `calendar.*` entity and the card shows its event of the day on one thin line, e.g. *Dentist · 2:30 PM–3:00 PM*. Nothing shown when the next event isn't today.
 
@@ -18,7 +19,7 @@ A big clock, the date, today's weather and a forecast for the next days. A good 
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `type` | string | — | `clock_weather` |
-| `entity_id` | string | `weather.forecast_home` | The `weather` entity. |
+| `entity_id` | string | `weather.forecast_home` | The `weather` entity, or `weather.astrion` for the built-in weather. |
 | `time_format` | int | `12` | `12` or `24`. |
 | `forecast_rows` | int | `4` | Number of forecast days. `0` for none. |
 | `calendar_entity` | string | — | A `calendar` entity for today's event. |
@@ -36,6 +37,28 @@ A big clock, the date, today's weather and a forecast for the next days. A good 
   }
 }
 ```
+
+## 🌍 Weather without Home Assistant *(since 1.3.2)*
+
+The remote can fetch the weather itself from **[Open-Meteo](https://open-meteo.com)**: free, no account, no key.
+
+1. On the remote's [web page](Web-Page), open the **🌤️ Weather** tile › type your town (or postcode) › **Search** › pick it in the list. It's saved right away.
+2. *Forecast*: **Automatic** (the best model for the place, 7 days) or **Météo-France** (France and Europe, 4 days).
+3. In the [builder](Builder), choose **Built-in weather** as the weather of this card, or of the [dock screen](Dock-Screen).
+
+It's stored in `dashboard.json`:
+
+```json
+"weather": { "name": "Saint-Martin-sur-le-Pré", "latitude": 48.9833, "longitude": 4.3333, "model": "meteofrance" }
+```
+
+`model`: `auto` (default) or `meteofrance` · `unit`: `celsius` (default) or `fahrenheit`.
+
+- Updated **every 30 minutes, only while the screen is on** (the dock clock keeps it on): no effect on standby battery.
+- The remote does the town search itself, so it needs Internet access.
+- With Home Assistant too, `weather.astrion` simply sits next to your HA weather entities: use either.
+
+Weather data by [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0).
 
 💡 On the dock, the remote shows its own [dock screen](Dock-Screen) with a clock and now playing: this card is for your pages.
 

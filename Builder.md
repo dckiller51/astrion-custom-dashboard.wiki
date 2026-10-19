@@ -35,6 +35,7 @@ In the preview:
 | **Linked page** + **How it opens** | Swiping **up** from the page dots opens another page, full screen or as a **popup** over the current one. Handy for a "more controls" page. |
 | **Auto-open when this entity's state is…** | Jumps to this page (or pops it up) when an entity changes, e.g. a doorbell. **…and auto-close when** closes it again. |
 | **Hide unless this Activity is running** | The page's dot only appears while that [Activity](Activities) is on. **Hide completely** also skips it when swiping. |
+| **Opened as a popup by a tile or a key** | Ticked by itself *(since 1.3.2)* when a tile, a button or a [hotkey](Hotkeys) opens this page as a popup. Tick it yourself if something else does. |
 | **Popup size & position** | Width, height (% of screen) and position, used whenever this page opens as a popup: linked page, auto-open, a tile, or a [hotkey](Hotkeys). |
 | **Delete page** | Removes the page and everything on it. You're asked to confirm. |
 

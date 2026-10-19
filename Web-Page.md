@@ -17,6 +17,7 @@ Below, one tile per kind of device, each with a count (e.g. *3 devices*, *1 hub*
 | **IR Devices** | Devices controlled with the remote's own IR blaster |
 | **IR Extenders** | Network IR blasters, for devices the remote can't see |
 | **Apple TV** | Apple TVs paired directly over the network |
+| **Weather** | Your town, for the built-in weather without Home Assistant *(since 1.3.2)* |
 
 At the bottom: **Download backup** · **Restore backup** · **IR database** · **Icons** · **Find my remote** · **Dashboard builder**.
 
@@ -62,6 +63,12 @@ Network IR blasters ([astrion-ir-extender](https://github.com/dckiller51/astrion
 2. Optionally pair a second time for **Now Playing info** (title, artwork, position). The TV shows a second code.
 
 Each Apple TV becomes a `media_player.appletv_…` entity that cards, hotkeys and Activities can use, without Home Assistant. See [Apple TV (direct)](Apple-TV).
+
+## Weather *(since 1.3.2)*
+
+The remote can fetch the weather itself from [Open-Meteo](https://open-meteo.com), with no Home Assistant and no account. Type your town or postcode, **Search**, pick it in the list: it's saved right away. Choose the forecast (**Automatic**, 7 days, or **Météo-France**, 4 days) and °C or °F.
+
+The remote then publishes `weather.astrion`: in the builder, pick **Built-in weather** in a [clock & weather card](Card-ClockWeather#-weather-without-home-assistant-since-132) or the [dock screen](Dock-Screen).
 
 ## Backup and restore
 
