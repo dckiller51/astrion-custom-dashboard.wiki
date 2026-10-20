@@ -24,9 +24,9 @@ The USB port is **hidden under the charging socket cover**, on the bottom of the
 
 ### Option A: Windows installer (easiest)
 
-1. Download and extract [**initial-installation-v0.9.0**](https://github.com/dckiller51/astrion-custom-dashboard/releases/tag/initial-installation-v0.9.0).
-2. Double-click **`install.bat`** and follow the instructions.
-3. The installer's APK may be older than the latest release: once set up, update it from the web page in two taps (see [Updates & beta](Updates-and-Beta)).
+1. Download and extract the [**installer**](https://github.com/dckiller51/astrion-custom-dashboard/releases/tag/install).
+2. Double-click **`install.bat`** and choose **Stable** (recommended), **Beta** or **Both**.
+3. The installer grants the app's permissions and shows the remote's web page address. Once set up, updates are done from the web page in two taps (see [Updates & beta](Updates-and-Beta)).
 
 ### Option B: adb (Windows, macOS, Linux)
 
