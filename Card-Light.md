@@ -6,11 +6,11 @@ The Light card allows you to control smart bulbs, LED strips, and dimmers connec
 
 ## 📸 Preview
 
-<img src="https://raw.githubusercontent.com/dckiller51/astrion-custom-dashboard/main/screenshots/light_card_default.png" width="250" alt="Light Card Preview" />
+<img src="https://github.com/dckiller51/astrion-custom-dashboard/blob/dev/screenshots/cards/light/light_card_default.png" width="250" alt="Light Card Preview" />
 
-<img src="https://raw.githubusercontent.com/dckiller51/astrion-custom-dashboard/main/screenshots/light_card_detaildialog.png" width="250" alt="Light Card Detail Dialog" />
+<img src="https://github.com/dckiller51/astrion-custom-dashboard/blob/dev/screenshots/cards/light/light_card_detaildialog.png" width="250" alt="Light Card Detail Dialog" />
 
-<img src="https://github.com/user-attachments/assets/8aadeb7b-1af3-4c0c-8d37-fe1e5273656f" width="350" alt="light_card_builder"  />
+<img src="https://github.com/dckiller51/astrion-custom-dashboard/blob/dev/screenshots/cards/light/light_card_builder.png" width="350" alt="light_card_builder"  />
 
 
 ---
