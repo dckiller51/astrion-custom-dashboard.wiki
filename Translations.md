@@ -1,4 +1,4 @@
-Astrion is available in **English, French, Italian and Spanish**. Adding a language mostly means translating text files, no programming. Thanks to everyone who helps! 🌍
+Astrion is available in **English, French, German, Italian and Spanish**. Adding a language mostly means translating text files, no programming. Thanks to everyone who helps! 🌍
 
 ## What there is to translate
 
@@ -9,16 +9,16 @@ Astrion is available in **English, French, Italian and Spanish**. Adding a langu
 | **The builder and the remote's web page** | `src/main/assets/docs/i18n/xx.json` | About 1,000 strings. Also contains the HA state labels for the builder's preview |
 | **This wiki** *(optional)* | wiki pages | The `dashboard.json` guide already exists in EN, FR, DE, IT, ES |
 
-`xx` is the language code: `de`, `nl`, `pt`, `pl`…
+`xx` is the language code: `nl`, `pt`, `pl`…
 
 **English is the fallback**: anything not translated yet simply shows in English. A partial translation is fine and can be completed later.
 
 ## How to translate
 
 1. Copy the English file and rename it with your language code:
-   - `values/strings.xml` → `values-de/strings.xml`
-   - `ha_labels/en.json` → `ha_labels/de.json`
-   - `docs/i18n/en.json` → `docs/i18n/de.json`
+   - `values/strings.xml` → `values-nl/strings.xml`
+   - `ha_labels/en.json` → `ha_labels/nl.json`
+   - `docs/i18n/en.json` → `docs/i18n/nl.json`
 2. Translate **only the values**, never the keys:
 
    ```json
@@ -51,4 +51,4 @@ Just mention your language in the pull request and it will be wired in.
 
 ## Credits
 
-The builder's translation system was started by **Rob Johnston (@ClemsonJeeper)**. The French, Italian and Spanish texts come from the community and the maintainer. Your name goes in the release notes.
+The builder's translation system was started by **Rob Johnston (@ClemsonJeeper)**. The French, German, Italian and Spanish texts come from the community and the maintainer. German arrived in 1.3.3: native speakers, corrections are very welcome. Your name goes in the release notes.

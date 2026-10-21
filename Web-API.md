@@ -38,7 +38,7 @@ The remote keeps every saved version in `/sdcard/astrion/history`: the last **30
 | :--- | :--- |
 | `GET /history` | `{"versions":[…]}`, **newest first** (see below). |
 | `GET /history/<id>` | That version's content, as a file download. |
-| `POST /history/restore` | `id` → writes that version back and reloads the remote. Recorded as a new version (`reason: "restore"`). |
+| `POST /history/restore` | `id` → writes that version back and reloads the remote. Recorded as a new version (`reason: "restore"`). *(1.3.3+)* replies `{"ok":true,"versionId":"…"}` and the `X-Astrion-Version-Id` header, like a save. |
 | `POST /history/pin` | `id`, `pinned=true\|false` → a pinned version is never deleted automatically. |
 | `POST /history/note` | `id`, `note` → sets or replaces the note. |
 | `POST /history/delete` | `id` → removes that version. |
@@ -91,6 +91,25 @@ Links into the builder served by the remote, `http://<remote-ip>:8080/builder/�
 - An unknown page, card or Activity → the builder just opens normally.
 - Changing the hash of a builder tab that's already open works too: it closes what's open and goes to the new target.
 - Open these links **in a new tab**, not in an iframe: from a page served over HTTPS (Home Assistant with SSL, Nabu Casa) the browser blocks an `http://` frame, and they only work on the home network.
+
+## Knowing when the builder saved *(1.3.3+)*
+
+When a page opens the builder with `window.open` (not `noopener`), the builder sends it a message after each **Save to device** and each restore from the 🕘 history:
+
+```js
+{ type: "astrion-saved", versionId: "20261019-203236", reason: "save" }   // or reason: "restore"
+```
+
+`versionId` is the new version in the history (`null` if it couldn't be recorded). Listen for it and check where it comes from:
+
+```js
+window.addEventListener('message', (e) => {
+  if (e.origin !== 'http://192.168.1.50:8080' || e.data?.type !== 'astrion-saved') return;
+  // reload GET /dashboard.json, pin e.data.versionId…
+});
+```
+
+It only carries the version id, nothing from the dashboard.
 
 ## See also
 

@@ -39,6 +39,7 @@ The preview lists the hotkeys active on the page you're looking at (⚡).
 | **Home Assistant remote command** | `remote.send_command` to a `remote.*` entity (Android TV, Broadlink…), with command suggestions. |
 | **Apple TV command** | Sent directly to an Apple TV paired with the remote: menu, home, play/pause, ±10 s, Siri, volume… No Home Assistant needed. |
 | **Harmony IR command** | A command of a Harmony device, sent straight to the hub. |
+| **IR command** *(1.3.3+)* | A command of one of your [IR devices](IR-Devices), sent by the remote's own IR blaster or by the device's [IR extender](IR-Extenders). No hub, no Home Assistant. E.g. Channel +/- of a set-top box on the CH keys. |
 | **Harmony activity** | Starts a Harmony activity (`-1` = power off). |
 
 > 💡 Bind **VOLUME_UP / VOLUME_DOWN / MUTE** to a media player's volume service: the remote then shows a small **volume popup** with the current level.
