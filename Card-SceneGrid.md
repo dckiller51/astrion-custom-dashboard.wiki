@@ -6,7 +6,16 @@ One tile can combine several actions (e.g. start a Harmony activity **and** open
 
 ## 📸 Preview
 
-<!-- Add screenshots: grid with labels, icon tiles, row layout, a tile outlined while its Activity runs, builder form -->
+<table>
+  <tr>
+    <td align="center"><img src="images/cards/scene_grid/scene_grid_card_default.png" width="250" alt="Scene grid, default" /><br><em>Default</em></td>
+    <td align="center"><img src="images/cards/scene_grid/scene_grid_card_grid_fill.png" width="250" alt="Scene grid, icon fills the tile" /><br><em>Icon fills the tile</em></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="images/cards/scene_grid/scene_grid_card_no_text_big.png" width="250" alt="Scene grid, icons only, large tiles" /><br><em>Icons only, large tiles</em></td>
+    <td align="center"><img src="images/cards/scene_grid/scene_grid_card_no_text_small.png" width="250" alt="Scene grid, icons only, small tiles" /><br><em>Icons only, small tiles</em></td>
+  </tr>
+</table>
 
 ## ✨ Features & Possibilities
 
