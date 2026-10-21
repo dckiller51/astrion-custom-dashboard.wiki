@@ -1,5 +1,22 @@
 The remote's own **Settings** panel: brightness, screen timeout, Wi-Fi, language, version… everything you adjust **on the remote itself**. The dashboard is set up in the [builder](Builder).
 
+---
+
+## 📸 Preview
+
+<table>
+  <tr>
+    <td align="center"><img src="images/settings_panel/settings_panel_default.png" width="250" alt="Settings panel" /><br><em>Settings panel</em></td>
+    <td align="center"><img src="images/settings_panel/settings_panel_display_options.png" width="250" alt="Settings, Display options" /><br><em>Display</em></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="images/settings_panel/settings_panel_select_language.png" width="250" alt="Settings, choosing the language" /><br><em>Language</em></td>
+    <td align="center"><img src="images/settings_panel/settings_panel_android_system.png" width="250" alt="Settings, Android system" /><br><em>Android system</em></td>
+  </tr>
+</table>
+
+---
+
 ## Opening it
 
 **Hold the Menu key** (long press on MAIN). *(Since 1.2.9)* this works out of the box: as long as no hotkey of your dashboard opens Settings and Menu's long press isn't used for something else, the remote binds it by itself.
