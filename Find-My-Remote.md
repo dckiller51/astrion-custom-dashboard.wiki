@@ -10,7 +10,7 @@ The remote plays its own **ringtone**, **alarm** or **notification** sound, on l
   <tr>
     <td align="center"><img src="images/find_my_remote/find_my_remote.png" width="250" alt="Find my remote: the remote ringing" /><br><em>On the remote</em></td>
     <td align="center"><img src="images/find_my_remote/find_my_remote_ha.png" width="250" alt="Find my remote from Home Assistant" /><br><em>From Home Assistant</em></td>
-    <td align="center"><img src="images/find_my_remote/find_my-remote_builder.png" width="350" alt="Find my remote test on the web page" /><br><em>Test from the web page</em></td>
+    <td align="center"><img src="images/find_my_remote/find_my-remote_builder.png" width="350" alt="Find my remote test on the web page" /><br><em>From the web page</em></td>
   </tr>
 </table>
 
