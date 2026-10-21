@@ -6,7 +6,13 @@ For a light with brightness and colour, use the [Light card](Card-Light) instead
 
 ## 📸 Preview
 
-<!-- Add screenshots: off, on with default colour, on with a custom on_color, builder form -->
+<table>
+  <tr>
+    <td align="center"><img src="images/cards/switch/switch_card_on.png" width="250" alt="Switch card, on" /><br><em>On</em></td>
+    <td align="center"><img src="images/cards/switch/switch_card_off.png" width="250" alt="Switch card, off" /><br><em>Off</em></td>
+    <td align="center"><img src="images/cards/switch/switch_card_builder.png" width="350" alt="Switch card in the builder" /><br><em>In the builder</em></td>
+  </tr>
+</table>
 
 ## ✨ Features & Possibilities
 
