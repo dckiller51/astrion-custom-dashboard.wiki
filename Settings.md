@@ -54,7 +54,7 @@ The panel shows a short summary next to each group. Tap one to open it.
 - **Test "Find my remote"**: rings it the way Home Assistant would. Touch the screen or press a key to stop.
 
 ### Language
-*System*, English, Français, Italiano or Español. The app restarts to apply it.
+*System*, English, Français, Deutsch, Italiano or Español. The app restarts to apply it.
 
 ### About
 - **Name of this remote**: used by Home Assistant and its events to tell your remotes apart (see [Several remotes](Multiple-Remotes)).
