@@ -6,11 +6,13 @@ The Cover card allows you to control roller shutters, Venetian blinds, gates, an
 
 ## 📸 Preview
 
-<img src="https://github.com/dckiller51/astrion-custom-dashboard/blob/main/screenshots/cards/cover/cover_card_default.png" width="250" alt="Cover Card Preview" />
-
-<img src="https://github.com/dckiller51/astrion-custom-dashboard/blob/main/screenshots/cards/cover/cover_card_detaildialog.png" width="250" alt="Cover Card Detail Dialog" />
-
-<img src="https://github.com/dckiller51/astrion-custom-dashboard/blob/main/screenshots/cards/cover/cover_card_builder.png" width="350" alt="light_card_builder"  />
+<table>
+  <tr>
+    <td align="center"><img src="images/cards/cover/cover_card_default.png" width="250" alt="Cover card on the remote" /><br><em>On the remote</em></td>
+    <td align="center"><img src="images/cards/cover/cover_card_detaildialog.png" width="250" alt="Cover card detail dialog" /><br><em>Long press: details</em></td>
+    <td align="center"><img src="images/cards/cover/cover_card_builder.png" width="350" alt="Cover card in the builder" /><br><em>In the builder</em></td>
+  </tr>
+</table>
 
 ---
 
