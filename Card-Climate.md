@@ -6,8 +6,8 @@ Control a thermostat, an air conditioner or a heat pump: the target temperature,
 
 <table>
   <tr>
-    <td align="center"><img src="images/cards/climate/climate_icons.png" width="250" alt="Climate card, modes shown as icons" /><br><em>Modes as icons</em></td>
-    <td align="center"><img src="images/cards/climate/climate_labels.png" width="250" alt="Climate card, modes shown as text labels" /><br><em>Modes as text labels</em></td>
+    <td align="center"><img src="images/cards/climate/climate_card_icons.png" width="250" alt="Climate card, modes shown as icons" /><br><em>Modes as icons</em></td>
+    <td align="center"><img src="images/cards/climate/climate_card_labels.png" width="250" alt="Climate card, modes shown as text labels" /><br><em>Modes as text labels</em></td>
     <td align="center"><img src="images/cards/climate/climate_card_builder.png" width="350" alt="Climate card in the builder" /><br><em>In the builder</em></td>
   </tr>
 </table>
