@@ -6,7 +6,7 @@ http://<remote-ip>:8080/builder/
 
 You edit visually, a live preview of the remote shows the result, and **Save to device** applies it to the remote in a second. No JSON to write by hand, although the JSON is always there if you want it.
 
-The builder follows your browser's language: English, French, Italian or Spanish.
+The builder follows your browser's language: English, French, German, Italian or Spanish.
 
 > 💡 Open it **from the remote**, not from a saved copy. That way it loads the remote's current `dashboard.json`, shows live Home Assistant data in the preview, offers your entities and icons in the pickers, and can save straight to the device.
 
