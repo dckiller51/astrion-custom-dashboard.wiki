@@ -2,6 +2,20 @@ Lost the remote in the sofa? Make it ring.
 
 The remote plays its own **ringtone**, **alarm** or **notification** sound, on loop, at the volume you choose, even if its screen is off. The screen lights up with a **"Found me!"** message. **Touch the screen or press any key** to stop it.
 
+---
+
+## 📸 Preview
+
+<table>
+  <tr>
+    <td align="center"><img src="images/find_my_remote/find_my_remote.png" width="250" alt="Find my remote: the remote ringing" /><br><em>On the remote</em></td>
+    <td align="center"><img src="images/find_my_remote/find_my_remote_ha.png" width="250" alt="Find my remote from Home Assistant" /><br><em>From Home Assistant</em></td>
+    <td align="center"><img src="images/find_my_remote/find_my-remote_builder.png" width="350" alt="Find my remote test on the web page" /><br><em>Test from the web page</em></td>
+  </tr>
+</table>
+
+---
+
 ## From the remote's web page
 
 `http://<remote-ip>:8080` › **Find my remote**: pick the **sound**, the **volume** (%) and the **duration** (seconds), then **Ring**. **Stop** ends it early.
