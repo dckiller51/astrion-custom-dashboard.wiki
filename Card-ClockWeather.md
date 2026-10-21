@@ -4,7 +4,13 @@ A big clock, the date, today's weather and a forecast for the next days. A good 
 
 ## 📸 Preview
 
-<!-- Add screenshots: 12 h / 24 h, with a calendar event, builder form -->
+<table>
+  <tr>
+    <td align="center"><img src="images/cards/clock_weather/clock_weather_card.png" width="250" alt="Clock and weather card" /><br><em>On the remote</em></td>
+    <td align="center"><img src="images/cards/clock_weather/clock_weather_card_active_test_event.png" width="250" alt="Clock and weather card with today's calendar event" /><br><em>With today's calendar event</em></td>
+    <td align="center"><img src="images/cards/clock_weather/clock_weather_card_builder.png" width="350" alt="Clock and weather card in the builder" /><br><em>In the builder</em></td>
+  </tr>
+</table>
 
 ## ✨ Features & Possibilities
 
