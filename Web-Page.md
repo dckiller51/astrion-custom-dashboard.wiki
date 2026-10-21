@@ -2,7 +2,7 @@ Every remote runs a small web server. Open **`http://<remote-ip>:8080`** from an
 
 > Don't know the IP? See [Installation › step 5](Installation#5-open-the-remotes-web-page). Give the remote a fixed IP in your router so the address never changes.
 
-The page follows your browser's language (English, French, Italian, Spanish).
+The page follows your browser's language (English, French, German, Italian, Spanish)
 
 ## Home
 
