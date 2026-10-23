@@ -34,7 +34,8 @@ Astrion is available in **English, French, German, Italian and Spanish**. Adding
    - HTML tags like `<code>…</code>`, `<strong>…</strong>`, `<a …>…</a>`
    - `\n` (new line), and `\'` / `\"` in `strings.xml`
 4. Keep technical words as they are: entity ids (`media_player.tv`), JSON keys (`"track": true`), file paths, `Home Assistant`, `Harmony`, `Apple TV`.
-5. Open a **pull request** with your files, or send them on Discord if git isn't your thing.
+5. **Check your files** *(optional)*: `python3 .github/scripts/check_translations.py` compares every language with English. It reports any placeholder, HTML tag or line break that differs, a key English doesn't have, an unescaped apostrophe in `strings.xml`, and the keys not translated yet. The same check runs automatically on every pull request.
+6. Open a **pull request** with your files, or send them on Discord if git isn't your thing.
 
 ## Two small code changes (done by the maintainer)
 

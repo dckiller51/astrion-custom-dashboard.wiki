@@ -39,6 +39,7 @@ The preview lists the hotkeys active on the page you're looking at (⚡).
 | **Home Assistant remote command** | `remote.send_command` to a `remote.*` entity (Android TV, Broadlink…), with command suggestions. |
 | **Apple TV command** | Sent directly to an Apple TV paired with the remote: menu, home, play/pause, ±10 s, Siri, volume… No Home Assistant needed. |
 | **Harmony IR command** | A command of a Harmony device, sent straight to the hub. |
+| **Start an Activity** *(1.3.4+)* | Starts one of your [Activities](Activities) exactly like its scene tile: devices on, inputs, then its page. No tile needed. |
 | **IR command** *(1.3.3+)* | A command of one of your [IR devices](IR-Devices), sent by the remote's own IR blaster or by the device's [IR extender](IR-Extenders). No hub, no Home Assistant. E.g. Channel +/- of a set-top box on the CH keys. |
 | **Harmony activity** | Starts a Harmony activity (`-1` = power off). |
 
@@ -87,3 +88,7 @@ Power, long press: everything off, like Harmony:
 - The remote's own **Settings › Sound & touch › Tap feedback** turns the click sound on or off.
 
 See also: [Activities](Activities) · [Recipes](Recipes)
+
+## Holding a key
+
+Held down, a key that sends a command (volume, channel, arrows…) repeats it at a pace the device keeps up with: about 3 times a second through Home Assistant, about 7 times a second for IR and Harmony *(1.3.4+)*. It stops as soon as you release the key. A key that opens a page, a popup or an overlay, starts or stops an Activity, or sends an event does its action once per press, however long you hold it.
