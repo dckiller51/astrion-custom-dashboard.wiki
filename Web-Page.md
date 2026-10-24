@@ -2,7 +2,7 @@ Every remote runs a small web server. Open **`http://<remote-ip>:8080`** from an
 
 > Don't know the IP? See [Installation › step 5](Installation#5-open-the-remotes-web-page). Give the remote a fixed IP in your router so the address never changes.
 
-The page follows your browser's language (English, French, German, Italian, Spanish)
+The page follows your browser's language (English, French, German, Italian, Spanish).
 
 ## Home
 
@@ -17,6 +17,7 @@ Below, one tile per kind of device, each with a count (e.g. *3 devices*, *1 hub*
 | **IR Devices** | Devices controlled with the remote's own IR blaster |
 | **IR Extenders** | Network IR blasters, for devices the remote can't see |
 | **Apple TV** | Apple TVs paired directly over the network |
+| **Android TV** | Android TVs / Google TVs paired directly over the network *(1.3.6+)* |
 | **Weather** | Your town, for the built-in weather without Home Assistant *(since 1.3.2)* |
 
 At the bottom: **Download backup** · **Restore backup** · **IR database** · **Icons** · **Find my remote** · **Dashboard builder**.
@@ -31,7 +32,7 @@ At the bottom: **Download backup** · **Restore backup** · **IR database** · *
 
    These named devices are what the builder offers in each card's entity picker, so you choose "Living room TV" instead of typing `media_player.lg_oled_65`.
 
-> Saving the connection makes the remote reconnect. Paired Apple TVs are added to this catalogue automatically as media players.
+> Saving the connection makes the remote reconnect. Paired Apple TVs and Android TVs are added to this catalogue automatically as media players.
 
 ## Harmony
 
@@ -63,6 +64,15 @@ Network IR blasters ([astrion-ir-extender](https://github.com/dckiller51/astrion
 2. Optionally pair a second time for **Now Playing info** (title, artwork, position). The TV shows a second code.
 
 Each Apple TV becomes a `media_player.appletv_…` entity that cards, hotkeys and Activities can use, without Home Assistant. See [Apple TV (direct)](Apple-TV).
+
+## Android TV *(since 1.3.6)*
+
+**+ Add Android TV** searches your network, or takes the TV's IP address:
+
+1. Pick the TV (or type its IP) and enter the **6-character code** shown on the TV.
+2. Give it a name.
+
+Each TV becomes a `media_player.androidtv_…` and a `remote.androidtv_…` entity that the TV remote card, other cards, hotkeys and Activities can use, without Home Assistant. See [Android TV (direct)](Android-TV).
 
 ## Weather *(since 1.3.2)*
 

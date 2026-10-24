@@ -1,4 +1,4 @@
-Two on-screen remotes: one for an **Android / Google TV** through Home Assistant, one for an **Apple TV**, paired directly or through Harmony.
+Two on-screen remotes: one for an **Android / Google TV** (through Home Assistant, or [paired directly](Android-TV)), one for an **Apple TV**, paired directly or through Harmony.
 
 - [📺 TV Remote Card (`tv_remote`)](#-tv-remote-card-tv_remote)
 - [🍎 Apple TV Remote Card (`apple_tv_remote`)](#-apple-tv-remote-card-apple_tv_remote)
@@ -9,18 +9,32 @@ Two on-screen remotes: one for an **Android / Google TV** through Home Assistant
 
 A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typically the **Android TV Remote** integration. Every key calls `remote.send_command` on that entity.
 
-> This card works through **Home Assistant only**. For an IR or Harmony TV, use a [Button grid](Card-ButtonGrid) and the remote's physical keys ([Hotkeys](Hotkeys)).
+> This card works with a `remote.*` entity: from Home Assistant, or from an Android TV [paired directly with Astrion](Android-TV) *(1.3.6+, no Home Assistant needed)*. For an IR or Harmony TV, use a [Button grid](Card-ButtonGrid) and the remote's physical keys ([Hotkeys](Hotkeys)).
 
 ### 📸 Preview
 
-<!-- Add screenshot -->
+<table>
+  <tr>
+    <td align="center"><img src="images/cards/tv_remote/tv_remote_card_default.png" width="220" alt="Classic layout"><br><sub>Classic layout</sub></td>
+    <td align="center"><img src="images/cards/tv_remote/tv_remote_card_default_max.png" width="220" alt="Classic, with what's playing"><br><sub>Classic, with what's playing</sub></td>
+    <td align="center"><img src="images/cards/tv_remote/tv_remote_card_default_screen.png" width="220" alt="Classic, on the remote"><br><sub>Classic, on the remote</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="images/cards/tv_remote/tv_remote_card_full.png" width="220" alt="Full layout"><br><sub>Full layout</sub></td>
+    <td align="center"><img src="images/cards/tv_remote/tv_remote_card_full_max.png" width="220" alt="Full, with −10 s / Play-Pause / +10 s"><br><sub>Full, with −10 s / Play-Pause / +10 s</sub></td>
+    <td align="center"><img src="images/cards/tv_remote/tv_remote_card_full_mini.png" width="220" alt="Full, without them: bigger D-pad"><br><sub>Full, without them: bigger D-pad</sub></td>
+  </tr>
+</table>
 
 ### ✨ Features & Possibilities
 
 - Header with the TV's name and a **power** button.
 - **D-pad** with OK, then **Back**, **Home** and **Menu**.
 - **Volume row** *(since 1.2.9)*: − / mute / +, sent to the TV, or to another `remote` entity such as your soundbar's (`mute_entity`). Can be hidden.
-- **App buttons**, two per row: each launches an app on the TV (`media_player.play_media` with `media_content_type: app`) or calls any service you give it.
+- **Now playing strip** *(since 1.3.6)*: the app in front, with the icon you gave it in the card, and a play/pause button. With a player that knows more (Cast, Plex, Kodi… from Home Assistant, set in `now_playing_entity`): title, cover and progress. Hidden while the TV is off.
+- **Playback row** *(since 1.3.6, optional)*: rewind / play-pause / fast forward.
+- **Full layout** *(since 1.3.6)*: like the Apple TV card's — large cover, title, a progress bar you drag to move in the video, −10 s / Play-Pause / +10 s (can be hidden for a bigger D-pad), app icons, and a round D-pad between back / home / menu and the volume buttons, sized to fit the screen.
+- **App shortcuts**: each launches an app on the TV (`media_player.play_media` with `media_content_type: app`) or calls any service you give it. As text buttons, two per row, or *(since 1.3.6)* as **icons** with their name: your own icon (uploaded to the remote, or a URL), or the app's initials on a colored tile.
 - **Every command can be renamed** with `commands`, for TVs whose `remote` entity uses other names.
 - **Builder** *(since 1.2.9)*: the app buttons are picked from a list of common Android TV apps (or any package name), the commands from the Android TV command list.
 
@@ -34,8 +48,14 @@ A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typica
 | `media_entity` | string | `media_player.<same name as remote_entity>` | The TV's `media_player`, used by the `{ name, app }` buttons. The default is what the Android TV Remote integration creates *(1.2.9+)*. |
 | `show_volume` | bool | `true` | The volume row *(1.2.9+)*. |
 | `mute_entity` | string | `remote_entity` | The `remote.*` entity the volume row is sent to, e.g. a soundbar's. |
-| `apps` | list | Netflix, YouTube, Prime Video, Plex | `{ "name", "app" }` (Android package name), or `{ "name", "service", "entity_id", "data" }`. `[]` for none. |
-| `commands` | object | Android TV names | Override a key's command: `power`, `up`, `down`, `left`, `right`, `center`, `back`, `home`, `menu`, `volume_up`, `volume_down`, `mute`. Defaults: `POWER`, `DPAD_UP`, `DPAD_DOWN`, `DPAD_LEFT`, `DPAD_RIGHT`, `DPAD_CENTER`, `BACK`, `HOME`, `MENU`, `VOLUME_UP`, `VOLUME_DOWN`, `MUTE`. |
+| `apps` | list | Netflix, YouTube, Prime Video, Plex | `{ "name", "app" }` (Android package name), or `{ "name", "service", "entity_id", "data" }`. Optional `icon` (`/sdcard/astrion/icons/xxx.png` or a URL) and `color` (`#RRGGBB`, the tile behind the initials) *(1.3.6+)*. `[]` for none. |
+| `layout` | string | `classic` | `classic`: the remote first, now playing on one line. `full`: large cover, progress bar to drag, −10 s / Play-Pause / +10 s, app icons, then a round D-pad between back / home / menu and the volume buttons, sized to fit the screen *(1.3.6+)*. |
+| `show_skip` | bool | `true` | Full layout: the −10 s / Play-Pause / +10 s row. Without it the D-pad gets bigger; the progress bar still seeks *(1.3.6+)*. |
+| `apps_style` | string | `buttons` | `buttons`: text buttons, two per row. `icons`: icons with their name, up to 5 per row *(1.3.6+)*. |
+| `show_now_playing` | bool | `true` | The now-playing strip *(1.3.6+)*. |
+| `now_playing_entity` | string | `media_entity` | The `media_player` the strip shows, e.g. the TV's Cast or Plex player from Home Assistant *(1.3.6+)*. |
+| `show_transport` | bool | `false` | The rewind / play-pause / fast-forward row *(1.3.6+)*. |
+| `commands` | object | Android TV names | Override a key's command: `power`, `up`, `down`, `left`, `right`, `center`, `back`, `home`, `menu`, `volume_up`, `volume_down`, `mute`, `play_pause`, `rewind`, `fast_forward`. Defaults: `POWER`, `DPAD_UP`, `DPAD_DOWN`, `DPAD_LEFT`, `DPAD_RIGHT`, `DPAD_CENTER`, `BACK`, `HOME`, `MENU`, `VOLUME_UP`, `VOLUME_DOWN`, `MUTE`, `MEDIA_PLAY_PAUSE`, `MEDIA_REWIND`, `MEDIA_FAST_FORWARD`. |
 
 ### 📄 JSON Configuration Example
 
@@ -46,8 +66,10 @@ A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typica
     "name": "Living room TV",
     "remote_entity": "remote.living_room_tv",
     "mute_entity": "remote.soundbar",
+    "apps_style": "icons",
     "apps": [
-      { "name": "Netflix", "app": "com.netflix.ninja" },
+      { "name": "myCANAL", "app": "com.canal.android.canal", "icon": "/sdcard/astrion/icons/mycanal.png" },
+      { "name": "Netflix", "app": "com.netflix.ninja", "color": "#B3261E" },
       { "name": "YouTube", "app": "com.google.android.youtube.tv" },
       { "name": "Plex", "app": "com.plexapp.android" },
       { "name": "Sonos night", "service": "script.sonos_night_mode" }
@@ -55,6 +77,8 @@ A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typica
   }
 }
 ```
+
+💡 **Title and cover with an Android TV paired directly**: install the [Astrion TV Helper](Android-TV#astrion-tv-helper-title-cover-any-app) on the TV *(1.3.6+)*. The Android TV remote protocol (the Google TV app's) only tells which app is in front, not what it plays; the helper reads it on the TV. Some apps share nothing (myCANAL only says playing / paused). With Home Assistant, a richer player (Cast, Plex, Kodi…) can also go in `now_playing_entity`.
 
 💡 Before 1.2.9 the default apps were Netflix, Plex, ABC iView and VLC, and a card without `media_entity` targeted a fixed entity: set `media_entity` if your TV's `media_player` has another name than its `remote`.
 

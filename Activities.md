@@ -6,7 +6,7 @@ Like Harmony, Astrion runs **one Activity per room at a time**. Starting *Listen
 
 | | **Composed Activity** | **Tracked tile** |
 | :--- | :--- | :--- |
-| What it is | Astrion drives each device itself: IR, Harmony device, Home Assistant entity, Apple TV | A tile that already does everything by itself (a Harmony activity, an HA script…), flagged as an Activity |
+| What it is | Astrion drives each device itself: IR, Harmony device, Home Assistant entity, Apple TV, Android TV | A tile that already does everything by itself (a Harmony activity, an HA script…), flagged as an Activity |
 | When to use it | Several devices, no existing Harmony activity or script for it | You already have a Harmony activity or an HA script |
 | Where | Builder › **2. Activities** › **+ New Activity** | On a scene_grid tile: tick **Track as Activity** + a **Room** |
 
@@ -22,7 +22,8 @@ In the [builder](Builder), **2. Activities › + New Activity**. A wizard guides
    - IR devices (the remote's blaster or an [extender](IR-Extenders));
    - Harmony devices;
    - Home Assistant entities;
-   - Apple TVs paired [directly](Apple-TV).
+   - Apple TVs paired [directly](Apple-TV);
+   - Android TVs paired [directly](Android-TV) *(1.3.6+)*.
 4. **Configure each device**:
    - **Power on** / **Power off** commands;
    - **Input** to select, a single command or a full input sequence from a Harmony profile;

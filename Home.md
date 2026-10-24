@@ -1,6 +1,6 @@
 <p align="center"><img src="https://raw.githubusercontent.com/dckiller51/astrion-custom-dashboard/main/docs/banner_astrion_custom_dashboard.png" alt="Astrion Custom Dashboard"></p>
 
-**Astrion Custom Dashboard** turns the Sanytron Astrion HA100 remote into a dedicated smart-home and AV remote. It replaces the stock launcher with a swipeable dashboard of cards, and you build that dashboard in your browser. It talks to Home Assistant, Harmony, its own IR blaster and Apple TV directly.
+**Astrion Custom Dashboard** turns the Sanytron Astrion HA100 remote into a dedicated smart-home and AV remote. It replaces the stock launcher with a swipeable dashboard of cards, and you build that dashboard in your browser. It talks to Home Assistant, Harmony, its own IR blaster, and Apple TV and Android TV directly.
 
 This wiki explains how to install it, set it up and get the most out of it.
 
@@ -19,7 +19,7 @@ This wiki explains how to install it, set it up and get the most out of it.
 
 - **[Cards](Card-Light)**: lights, covers, climate, media, cameras, vacuums, Plex, scenes, remotes… 21 card types (see the sidebar).
 - **[Activities](Activities)**: "Watch Apple TV" turns on the TV, the amp and the Apple TV, switches inputs, binds the volume keys and opens the right page.
-- **Device control without Home Assistant**: [Harmony Hub](Harmony), the remote's own [IR blaster](IR-Devices) with an IR database, [network IR extenders](IR-Extenders), and [Apple TV paired directly](Apple-TV).
+- **Device control without Home Assistant**: [Harmony Hub](Harmony), the remote's own [IR blaster](IR-Devices) with an IR database, [network IR extenders](IR-Extenders), [Apple TV](Apple-TV) and [Android TV](Android-TV) paired directly.
 - **[Dock screen](Dock-Screen)**: a night clock with what's playing, while the remote charges.
 - **[Battery-friendly standby](Standby-and-Battery)**: the remote stays responsive without draining overnight.
 - **[Home Assistant integration](HA-Integration)**: each remote becomes a device in HA (battery, button events, "Find my remote"), and [several remotes](Multiple-Remotes) can share a home.

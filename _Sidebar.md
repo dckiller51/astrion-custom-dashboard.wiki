@@ -26,6 +26,7 @@
 - [IR devices & IR database](IR-Devices)
 - [IR extenders](IR-Extenders)
 - [Apple TV (direct)](Apple-TV)
+- [Android TV (direct)](Android-TV)
 
 **🏡 Home Assistant**
 - [Connection & token](Home-Assistant)
