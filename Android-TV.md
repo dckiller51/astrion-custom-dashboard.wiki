@@ -82,7 +82,7 @@ Cards, the dock clock and Activities use it with no other setting.
 
 ### Install
 
-1. Download **`astrion-tv-helper.apk`** from the [release](https://github.com/dckiller51/astrion-custom-dashboard/releases).
+1. Download **`astrion-tv-helper.apk`** from the [tv-helper release](https://github.com/dckiller51/astrion-custom-dashboard/releases/tag/tv-helper).
 2. On the TV: *Settings › Device Preferences › Developer options*, turn on **Network debugging** (on a SHIELD; elsewhere *USB debugging* + *ADB over network*). The TV shows its address, e.g. `192.168.2.18:5555`.
 3. On a computer with [ADB](https://developer.android.com/tools/releases/platform-tools), using that address:
 
