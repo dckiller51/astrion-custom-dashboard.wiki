@@ -28,6 +28,7 @@ In the [builder](Builder), **2. Activities › + New Activity**. A wizard guides
    - **Input** to select, a single command or a full input sequence from a Harmony profile;
    - **Power on when this Activity starts**: uncheck it for an always-on device;
    - **Power off when another Activity takes the room**;
+   - **Keep this device on when switching to another Activity** *(1.3.5+)*: a setting of the device, shared by every Activity that uses it. For a TV that Home Assistant sees as two entities (Bravia for power and HDMI, Android TV / ADB for the apps), tick it on the Android TV one: going from Netflix back to Watch TV won't switch the TV off through it. "Off" still switches it off if the box above is ticked;
    - **Delay** after power on, for slow TVs.
 5. **Volume**: which device the VOLUME / MUTE keys control while this Activity runs, and its commands.
 6. **Review**, plus **Now playing on the dock clock**: the device whose title and artwork the [dock screen](Dock-Screen) shows *(since 1.2.8)*. Then **Save Activity**.
@@ -107,3 +108,9 @@ Hotkeys can be tracked too, in the JSON: `"track": true`, `"room": "Living room"
 ```
 
 See also: [Hotkeys](Hotkeys) · [Card Scene grid](Card-SceneGrid) · [Recipes](Recipes)
+
+## Home Assistant devices *(1.3.5+)*
+
+For a Home Assistant device, an Activity checks what Home Assistant reports when it starts: `turn_on` only if the device is off, `select_source` only if it isn't already on that source, no `turn_off` for a device already off. If Home Assistant doesn't know (entity unavailable, disconnected), the command is sent anyway. IR and Harmony devices can't report their state, so Astrion remembers it for them (see **Help** in Active Activities to correct it).
+
+Everything an Activity sends to Home Assistant shows in the remote's logs (`http://<remote-ip>:8080/logs`, lines `AstrionActivity`).
