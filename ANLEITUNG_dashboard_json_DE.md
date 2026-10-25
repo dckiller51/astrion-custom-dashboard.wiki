@@ -34,7 +34,7 @@ Astrion Custom Dashboard ist eine **Android-App**, die den Launcher der Fernbedi
 ## 2. Speicherort und Hochladen
 
 | Element | Pfad auf der Fernbedienung |
-|---|---|
+| :--- | :--- |
 | Konfiguration | `/sdcard/astrion/dashboard.json` |
 | PNG-Icons | `/sdcard/astrion/icons/` |
 | IR-Datenbank (optional) | `/sdcard/astrion/ir-database/` |
@@ -46,7 +46,7 @@ Bearbeitungswege:
 3. **adb** — `adb push dashboard.json /sdcard/astrion/dashboard.json`, dann die App erneut öffnen.
 
 > ⚠️ Ist das JSON ungültig, **stürzt die App nicht ab**: sie lädt ihr eingebautes Layout und zeigt `dashboard.json invalid (…) — using built-in defaults`. Lade vor jedem Hochladen eine Sicherung herunter.
-
+>
 > ⚠️ Wird im Online-Editor eine Karte erneut geöffnet und über das einfache Formular gespeichert, werden ihre Optionen **komplett neu geschrieben**: reine JSON-Felder (Abschnitt 6) gehen verloren. Für diese Karten immer das Feld „Options (raw JSON)“ verwenden.
 
 ## 3. Wurzelstruktur
@@ -54,7 +54,7 @@ Bearbeitungswege:
 Die Wurzel ist ein JSON-Objekt. Ein **Array von Karten** wird ebenfalls akzeptiert: es wird zu einer einzigen Seite namens `Main`.
 
 | Schlüssel | Typ | Pflicht | Standard | Beschreibung |
-|---|---|---|---|---|
+| :--- | :--- | :--- | :--- | :--- |
 | `pages` | Array | **ja** (nicht leer) | — | Seiten, von links nach rechts |
 | `startPage` | Ganzzahl | nein | `0` | Index (ab 0) der Startseite |
 | `hotkeys` | Array | nein | `[]` | Physische Tasten, kurzer Druck |
@@ -77,7 +77,7 @@ Die Wurzel ist ein JSON-Objekt. Ein **Array von Karten** wird ebenfalls akzeptie
 ## 4. Seiten
 
 | Schlüssel | Typ | Standard | Beschreibung |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `name` | String | `"Page"` | Name; für die Navigation verwendet (Groß-/Kleinschreibung egal) |
 | `cards` | Array | `[]` | Karten der Seite, von oben nach unten |
 | `hotkeys` / `longHotkeys` | Array | `[]` | Nur auf dieser Seite aktive Tasten; sie **überschreiben** globale mit gleichem `key` |
@@ -125,7 +125,7 @@ Jede Karte hat diese Form:
 Registrierte Typen (21) und Unterstützung im Online-Editor:
 
 | Typ | Editor | Typ | Editor |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `title` | Formular (+ reine JSON-Felder) | `media_player` | Formular |
 | `light` | Formular | `camera` | Formular |
 | `switch` | Formular | `clock_weather` | Formular |
@@ -147,7 +147,7 @@ Im Online-Editor den Typ wählen (Gruppe *Advanced (raw options)*) und **nur das
 Eine Zeile pro Lautsprecher mit: Haken = Gruppenmitglied, ziehbarer Lautstärkebalken, Stumm, Lautst.−/+. Die erste Zeile ist der Master.
 
 | Option | Typ | Pflicht | Beschreibung |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `master` | String | **ja** | Koordinierender `media_player`. Ohne ihn erscheint die Karte nicht |
 | `name` | String | nein | Angezeigter Name des Masters |
 | `speakers` | Array | nein | Liste `{ "entity_id", "name" }` der gruppierbaren Lautsprecher |
@@ -179,7 +179,7 @@ Verhalten:
 Nur-Lese-Liste: Name, aktueller Wert, `unit_of_measurement`. Kein Verlaufsdiagramm. `unknown` / `unavailable` werden als `—` angezeigt.
 
 | Option | Typ | Pflicht | Beschreibung |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `title` | String | nein | Überschrift |
 | `entities` | Array | ja | `{ "entity_id", "name" }`; `name` optional (Standard: friendly name) |
 
@@ -203,7 +203,7 @@ Nur-Lese-Liste: Name, aktueller Wert, `unit_of_measurement`. Kein Verlaufsdiagra
 Horizontaler Container: Kindkarten erhalten **gleiche Breite**. Jedes Kind ist eine vollständige Karte (`type` + `options`). Jede Karte ist erlaubt, auch eine weitere `row`.
 
 | Option | Typ | Pflicht | Beschreibung |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `cards` | Array | ja | Kindkarten |
 
 ```json
@@ -225,7 +225,7 @@ Horizontaler Container: Kindkarten erhalten **gleiche Breite**. Jedes Kind ist e
 Hintergrundbild mit Icons, die in **Prozent** positioniert werden. Kann auch Ziele eines mmWave-Radars und den Saugroboter anzeigen.
 
 | Option | Typ | Standard | Beschreibung |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `image` | String | `/sdcard/astrion/floorplan.png` | PNG/JPG-Pfad auf der Fernbedienung |
 | `aspect` | Zahl | `1.3` | B/H-Verhältnis **bis das Bild geladen ist** (danach gilt das echte) |
 | `elements` | Array | `[]` | Icons (Tabelle unten) |
@@ -235,7 +235,7 @@ Hintergrundbild mit Icons, die in **Prozent** positioniert werden. Kann auch Zie
 Felder jedes Elements:
 
 | Feld | Typ | Standard | Beschreibung |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `left` / `top` | Zahl | `50` | Icon-Mitte, % der Breite / Höhe |
 | `entity_id` | String | — | Tippen → **Toggle** der Entität; bernsteinfarbenes Icon bei `on` |
 | `service` | String | — | Nur ohne `entity_id`: `domain.service` |
@@ -265,7 +265,7 @@ Felder jedes Elements:
 Zeichnet bis zu `targets` nummerierte Punkte. Liest die Entitäten `<prefix>_<n>_x` und `<prefix>_<n>_y` mit n = 1…targets. Fehlt die Entität oder ist sie nicht numerisch, erscheint der Punkt nicht.
 
 | Feld | Standard | Beschreibung |
-|---|---|---|
+| :--- | :--- | :--- |
 | `prefix` | — (**Pflicht**) | Sensor-Präfix, z. B. `sensor.radar_soggiorno_target` |
 | `targets` | `3` | Anzahl Ziele |
 | `origin_left` / `origin_top` | `50` / `10` | Sensorposition im Bild (%) |
@@ -307,7 +307,7 @@ Angewandte Formel (zum Verständnis der Kalibrierung): `left = origin_left + x_g
 Roboter-Icon **pro Raum** positioniert (HA liefert keine X/Y des Roboters, nur den aktuellen Raum). Tippen → Popup mit allen Steuerungen der `vacuum`-Karte (7.12). Akzeptiert dieselben Optionen wie `vacuum` und zusätzlich:
 
 | Feld | Beschreibung |
-|---|---|
+| :--- | :--- |
 | `entity_id` | `vacuum.*`-Entität (**Pflicht**) |
 | `room_entity` | Sensor mit dem Namen des aktuellen Raums |
 | `room_positions` | Zuordnung `"Raumname": [left, top]` in % |
@@ -340,7 +340,7 @@ Roboter-Icon **pro Raum** positioniert (HA liefert keine X/Y des Roboters, nur d
 Die Karte `title` hat ein Formular, **antippbare** Titel und Untertitel lassen sich aber nur per JSON einrichten. Gleiches Aktionsvokabular wie `scene_grid` (7.10), mit Präfix `title_` oder `subtitle_`:
 
 | Feld | Aktion |
-|---|---|
+| :--- | :--- |
 | `title_entity_id` | Szene/Skript aktivieren |
 | `title_page` | Seite öffnen |
 | `title_activityId` (+ `title_hub`) | Harmony-Aktivität starten |
@@ -371,7 +371,7 @@ Auch diese lassen sich von Hand schreiben. Alle vom Code gelesenen Optionen sind
 ### 7.1 `title`
 
 | Option | Standard | Beschreibung |
-|---|---|---|
+| :--- | :--- | :--- |
 | `title` / `subtitle` | — | Texte |
 | `alignment` | `"start"` | `start`, `center`, `end`, `justify` |
 | `icon` | — | PNG vor dem Titel (erzwingt Linksausrichtung der Titelzeile) |
@@ -381,7 +381,7 @@ Auch diese lassen sich von Hand schreiben. Alle vom Code gelesenen Optionen sind
 ### 7.2 `switch`
 
 | Option | Beschreibung |
-|---|---|
+| :--- | :--- |
 | `entity_id` | Schaltbare Entität (`switch.*`, `input_boolean.*`, …) |
 | `name` | Beschriftung |
 | `icon` | `heater`/`heat`, `fan`, `bulb`/`light`; sonst → Ein/Aus |
@@ -396,7 +396,7 @@ Auch diese lassen sich von Hand schreiben. Alle vom Code gelesenen Optionen sind
 Tippen = Toggle; langer Druck = Detail-Popup.
 
 | Option | Standard | Beschreibung |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id`, `name` | — | |
 | `layout` | `default` | `default`, `horizontal`, `vertical` |
 | `use_light_color` | `false` | Icon in der RGB-Farbe der Leuchte |
@@ -417,7 +417,7 @@ Tippen = Toggle; langer Druck = Detail-Popup.
 Langer Druck = Popup mit Voreinstellungen 25/50/75 %.
 
 | Option | Standard | Beschreibung |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id`, `name`, `layout` | | wie `light` |
 | `show_buttons_control` | siehe Hinweis | Öffnen/Stopp/Schließen |
 | `show_position_control` | `false` | Positionsregler |
@@ -428,7 +428,7 @@ Langer Druck = Popup mit Voreinstellungen 25/50/75 %.
 ### 7.5 `fan`
 
 | Option | Standard | Beschreibung |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id`, `name` | | |
 | `style` | `auto` | `auto`, `simple`, `step`, `full` |
 | `preset_modes` | von der Entität | Array, Reihenfolge und Filter der Presets |
@@ -438,7 +438,7 @@ Langer Druck = Popup mit Voreinstellungen 25/50/75 %.
 ### 7.6 `climate`
 
 | Option | Standard | Beschreibung |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id`, `name` | | |
 | `step` | `1.0` | Sollwert-Schritt. **Ignoriert**, wenn die Entität `target_temp_step` liefert |
 | `hvac_modes` / `fan_modes` / `swing_modes` | von der Entität | Arrays: Reihenfolge und Filter der Chips (`off` immer ausgeschlossen) |
@@ -460,7 +460,7 @@ Langer Druck = Popup mit Voreinstellungen 25/50/75 %.
 Kompakt: Tippen = Wiedergabe/Pause; langer Druck = Details.
 
 | Option | Standard | Beschreibung |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id`, `name` | | |
 | `variant` | kompakt | `"full"` für die große Version |
 | `use_media_info` | `true` | Titel/Interpret statt Name |
@@ -474,7 +474,7 @@ Von der Entität nicht unterstützte Tasten (`supported_features`) werden ausgeb
 ### 7.9 `button_grid`
 
 | Option | Standard | Beschreibung |
-|---|---|---|
+| :--- | :--- | :--- |
 | `columns` | `3` | Spalten |
 | `buttons` | — | `{ "name", "icon", "service", "entity_id", "data" }` |
 
@@ -494,7 +494,7 @@ Von der Entität nicht unterstützte Tasten (`supported_features`) werden ausgeb
 ### 7.10 `scene_grid`
 
 | Option | Standard | Beschreibung |
-|---|---|---|
+| :--- | :--- | :--- |
 | `columns` | `2` | Spalten |
 | `layout` | Raster | `"row"` = scrollbare Reihe |
 | `show_labels` | `true` | Name unter dem Icon |
@@ -507,7 +507,7 @@ Felder jeder Kachel: `name`, `icon`, `color` und **eine Aktion**: `entity_id` (S
 ### 7.11 `camera`
 
 | Option | Standard | Beschreibung |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id` | — (**Pflicht**) | `camera.*` |
 | `name` | friendly name | |
 | `mode` | `stream` | `stream` (MJPEG) oder `snapshot` |
@@ -520,7 +520,7 @@ Tippen = Vollbild mit Zoom (Pinch 1×–8×).
 ### 7.12 `vacuum`
 
 | Option | Beschreibung |
-|---|---|
+| :--- | :--- |
 | `entity_id`, `name` | |
 | `map_image` | `image.*`-Entität der Karte |
 | `map_rotation` | Kartendrehung (Grad) |
@@ -535,7 +535,7 @@ Optionen: `entity_id` (`weather.*`), `time_format` (`12` Standard oder `24`), `f
 ### 7.14 `tv_remote`
 
 | Option | Beschreibung |
-|---|---|
+| :--- | :--- |
 | `name` | Standard `TV` |
 | `remote_entity` | `remote.*` (**Pflicht**) — sendet `remote.send_command` |
 | `mute_entity` | Alternative Entität für Stumm |
@@ -561,7 +561,7 @@ Verfügbare `key`-Namen der HA100:
 Felder (Achtung: hier heißt die Entität **`entityId`**, in camelCase):
 
 | Feld | Beschreibung |
-|---|---|
+| :--- | :--- |
 | `key` | Taste (**Pflicht**) |
 | `openOverlay` | `settings` oder `activities` |
 | `openCurrentActivityRoom` | Raumname: öffnet die Seite der dort aktiven Aktivität |
@@ -604,7 +604,7 @@ Statt `commands`: `category` + `brand` + `model` (Datenbank in `/sdcard/astrion/
 **`activities`** — Szenarien mit mehreren Geräten:
 
 | Feld | Beschreibung |
-|---|---|
+| :--- | :--- |
 | `id`, `name`, `room` | `id` und `room` **Pflicht** |
 | `icon`, `page` | Icon; beim Start geöffnete Seite |
 | `devices` | **Pflicht, nicht leer**: `deviceId`, `source` (`ir`/`harmony`/`ha`), `hub`, `powerOnCommand`, `powerOffCommand`, `inputCommand`, `powerOnFirst` (Standard `true`), `powerOffOnExit` (Standard `true`), `delayAfterMs` |
@@ -705,7 +705,7 @@ Fünf Seiten: Luci (Licht), Casa (Grundriss + Sensoren), Musica (Lautsprechergru
 ## 12. Fehlerbehebung
 
 | Symptom | Wahrscheinliche Ursache | Lösung |
-|---|---|---|
+| :--- | :--- | :--- |
 | Das Beispiel-Dashboard erscheint | Ungültiges JSON oder `pages` fehlt/leer | JSON prüfen (z. B. `python -m json.tool dashboard.json`) |
 | Eine Karte erscheint nicht | Falscher `type` oder Pflichtoption fehlt (`master`, `remote_entity`, `entity_id`) | Typ und Optionen prüfen |
 | Felder nach Bearbeitung im Editor verloren | Über das einfache Formular gespeichert | „Options (raw JSON)“ verwenden |

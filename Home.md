@@ -1,3 +1,4 @@
+<!-- markdownlint-disable MD033 -->
 <p align="center"><img src="https://raw.githubusercontent.com/dckiller51/astrion-custom-dashboard/main/docs/banner_astrion_custom_dashboard.png" alt="Astrion Custom Dashboard"></p>
 
 **Astrion Custom Dashboard** turns the Sanytron Astrion HA100 remote into a dedicated smart-home and AV remote. It replaces the stock launcher with a swipeable dashboard of cards, and you build that dashboard in your browser. It talks to Home Assistant, Harmony, its own IR blaster, and Apple TV and Android TV directly.

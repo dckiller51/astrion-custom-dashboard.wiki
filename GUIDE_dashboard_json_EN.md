@@ -34,7 +34,7 @@ Astrion Custom Dashboard is an **Android app** that replaces the launcher of the
 ## 2. Where the file lives and how to upload it
 
 | Item | Path on the remote |
-|---|---|
+| :--- | :--- |
 | Configuration | `/sdcard/astrion/dashboard.json` |
 | PNG icons | `/sdcard/astrion/icons/` |
 | IR database (optional) | `/sdcard/astrion/ir-database/` |
@@ -46,7 +46,7 @@ Ways to edit it:
 3. **adb** — `adb push dashboard.json /sdcard/astrion/dashboard.json`, then reopen the app.
 
 > ⚠️ If the JSON is invalid the app **does not crash**: it loads its built-in layout and shows `dashboard.json invalid (…) — using built-in defaults`. Always download a backup before uploading.
-
+>
 > ⚠️ In the online editor, reopening a card and saving it through the simple form **rewrites its options from scratch**: JSON-only fields (section 6) are lost. For those cards always use the "Options (raw JSON)" field.
 
 ## 3. Root structure
@@ -54,7 +54,7 @@ Ways to edit it:
 The root is a JSON object. An **array of cards** is also accepted: it becomes a single page named `Main`.
 
 | Key | Type | Required | Default | Description |
-|---|---|---|---|---|
+| :--- | :--- | :--- | :--- | :--- |
 | `pages` | array | **yes** (non-empty) | — | Pages, left to right |
 | `startPage` | integer | no | `0` | Index (0-based) of the page shown at launch |
 | `hotkeys` | array | no | `[]` | Physical keys, short press |
@@ -77,7 +77,7 @@ The root is a JSON object. An **array of cards** is also accepted: it becomes a 
 ## 4. Pages
 
 | Key | Type | Default | Description |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `name` | string | `"Page"` | Name; used for navigation (case-insensitive) |
 | `cards` | array | `[]` | Page cards, top to bottom |
 | `hotkeys` / `longHotkeys` | array | `[]` | Keys active only on this page; they **override** global ones with the same `key` |
@@ -125,7 +125,7 @@ Every card has this shape:
 Registered types (21) and online editor support:
 
 | Type | Editor | Type | Editor |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `title` | form (+ JSON-only fields) | `media_player` | form |
 | `light` | form | `camera` | form |
 | `switch` | form | `clock_weather` | form |
@@ -147,7 +147,7 @@ In the online editor pick the type (group *Advanced (raw options)*) and paste **
 One row per speaker with: tick = group member, draggable volume bar, mute, vol−/vol+. The first row is the master.
 
 | Option | Type | Req. | Description |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `master` | string | **yes** | Group coordinator `media_player`. Without it the card is not shown |
 | `name` | string | no | Name shown for the master |
 | `speakers` | array | no | List of `{ "entity_id", "name" }` of groupable speakers |
@@ -179,7 +179,7 @@ Behaviour:
 Read-only list: name, current value, `unit_of_measurement`. No history graph. `unknown` / `unavailable` are shown as `—`.
 
 | Option | Type | Req. | Description |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `title` | string | no | Header |
 | `entities` | array | yes | `{ "entity_id", "name" }`; `name` optional (default: friendly name) |
 
@@ -203,7 +203,7 @@ Read-only list: name, current value, `unit_of_measurement`. No history graph. `u
 Horizontal container: child cards get **equal width**. Each child is a full card (`type` + `options`). Any card is allowed, including another `row`.
 
 | Option | Type | Req. | Description |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `cards` | array | yes | Child cards |
 
 ```json
@@ -225,7 +225,7 @@ Horizontal container: child cards get **equal width**. Each child is a full card
 Background image with icons placed by **percentage**. It can also show mmWave radar targets and the robot vacuum.
 
 | Option | Type | Default | Description |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `image` | string | `/sdcard/astrion/floorplan.png` | PNG/JPG path on the remote |
 | `aspect` | number | `1.3` | W/H ratio used **until the image is loaded** (then the real one wins) |
 | `elements` | array | `[]` | Icons (table below) |
@@ -235,7 +235,7 @@ Background image with icons placed by **percentage**. It can also show mmWave ra
 Fields of each element:
 
 | Field | Type | Default | Description |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `left` / `top` | number | `50` | Icon centre, % of width / height |
 | `entity_id` | string | — | Tap → **toggle** the entity; amber icon when `on` |
 | `service` | string | — | Used only if `entity_id` is missing: `domain.service` |
@@ -265,7 +265,7 @@ Fields of each element:
 Draws up to `targets` numbered dots. Reads entities `<prefix>_<n>_x` and `<prefix>_<n>_y` with n = 1…targets. If the entity is missing or not numeric, the dot is not shown.
 
 | Field | Default | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | `prefix` | — (**req.**) | Sensor prefix, e.g. `sensor.radar_soggiorno_target` |
 | `targets` | `3` | Number of targets |
 | `origin_left` / `origin_top` | `50` / `10` | Sensor position on the image (%) |
@@ -307,7 +307,7 @@ Applied formula (to understand calibration): `left = origin_left + rotated_x × 
 Robot icon placed **per room** (HA exposes no robot X/Y, only the current room). Tap → popup with all the `vacuum` card controls (7.12). Accepts the same options as `vacuum` plus:
 
 | Field | Description |
-|---|---|
+| :--- | :--- |
 | `entity_id` | `vacuum.*` entity (**req.**) |
 | `room_entity` | Sensor holding the current room name |
 | `room_positions` | Map `"RoomName": [left, top]` in % |
@@ -340,7 +340,7 @@ Robot icon placed **per room** (HA exposes no robot X/Y, only the current room).
 The `title` card has a form, but **tappable** title and subtitle can only be set in JSON. It uses the same action vocabulary as `scene_grid` (7.10), prefixed with `title_` or `subtitle_`:
 
 | Field | Action |
-|---|---|
+| :--- | :--- |
 | `title_entity_id` | Activate scene/script |
 | `title_page` | Open page |
 | `title_activityId` (+ `title_hub`) | Start Harmony Activity |
@@ -371,7 +371,7 @@ These can also be written by hand. All options read by the code are listed.
 ### 7.1 `title`
 
 | Option | Default | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | `title` / `subtitle` | — | Texts |
 | `alignment` | `"start"` | `start`, `center`, `end`, `justify` |
 | `icon` | — | PNG before the title (forces left alignment of the title row) |
@@ -381,7 +381,7 @@ These can also be written by hand. All options read by the code are listed.
 ### 7.2 `switch`
 
 | Option | Description |
-|---|---|
+| :--- | :--- |
 | `entity_id` | Toggleable entity (`switch.*`, `input_boolean.*`, …) |
 | `name` | Label |
 | `icon` | `heater`/`heat`, `fan`, `bulb`/`light`; anything else → power |
@@ -396,7 +396,7 @@ These can also be written by hand. All options read by the code are listed.
 Tap = toggle; long press = detail popup.
 
 | Option | Default | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id`, `name` | — | |
 | `layout` | `default` | `default`, `horizontal`, `vertical` |
 | `use_light_color` | `false` | Icon tinted with the light's RGB colour |
@@ -417,7 +417,7 @@ Tap = toggle; long press = detail popup.
 Long press = popup with 25/50/75 % presets.
 
 | Option | Default | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id`, `name`, `layout` | | as `light` |
 | `show_buttons_control` | see note | Open/stop/close |
 | `show_position_control` | `false` | Position slider |
@@ -428,7 +428,7 @@ Long press = popup with 25/50/75 % presets.
 ### 7.5 `fan`
 
 | Option | Default | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id`, `name` | | |
 | `style` | `auto` | `auto`, `simple`, `step`, `full` |
 | `preset_modes` | from entity | Array, order and filter of presets |
@@ -438,7 +438,7 @@ Long press = popup with 25/50/75 % presets.
 ### 7.6 `climate`
 
 | Option | Default | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id`, `name` | | |
 | `step` | `1.0` | Setpoint step. **Ignored** if the entity exposes `target_temp_step` |
 | `hvac_modes` / `fan_modes` / `swing_modes` | from entity | Arrays: chip order and filter (`off` is always excluded) |
@@ -460,7 +460,7 @@ Long press = popup with 25/50/75 % presets.
 Compact: tap = play/pause; long press = details.
 
 | Option | Default | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id`, `name` | | |
 | `variant` | compact | `"full"` for the large version |
 | `use_media_info` | `true` | Title/artist instead of name |
@@ -474,7 +474,7 @@ Buttons not supported by the entity (`supported_features`) are hidden.
 ### 7.9 `button_grid`
 
 | Option | Default | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | `columns` | `3` | Columns |
 | `buttons` | — | `{ "name", "icon", "service", "entity_id", "data" }` |
 
@@ -494,7 +494,7 @@ Buttons not supported by the entity (`supported_features`) are hidden.
 ### 7.10 `scene_grid`
 
 | Option | Default | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | `columns` | `2` | Columns |
 | `layout` | grid | `"row"` = scrollable row |
 | `show_labels` | `true` | Name under the icon |
@@ -507,7 +507,7 @@ Fields of each tile: `name`, `icon`, `color`, and **one action**: `entity_id` (s
 ### 7.11 `camera`
 
 | Option | Default | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id` | — (**req.**) | `camera.*` |
 | `name` | friendly name | |
 | `mode` | `stream` | `stream` (MJPEG) or `snapshot` |
@@ -520,7 +520,7 @@ Tap = full screen with zoom (pinch 1×–8×).
 ### 7.12 `vacuum`
 
 | Option | Description |
-|---|---|
+| :--- | :--- |
 | `entity_id`, `name` | |
 | `map_image` | Map `image.*` entity |
 | `map_rotation` | Map rotation (degrees) |
@@ -535,7 +535,7 @@ Options: `entity_id` (`weather.*`), `time_format` (`12` default or `24`), `forec
 ### 7.14 `tv_remote`
 
 | Option | Description |
-|---|---|
+| :--- | :--- |
 | `name` | Default `TV` |
 | `remote_entity` | `remote.*` (**req.**) — sends `remote.send_command` |
 | `mute_entity` | Alternative entity for mute |
@@ -561,7 +561,7 @@ Options: `host`, `token`, `media_entity`, `play_entity`, `play_content_type` (`v
 Fields (note: here the entity is called **`entityId`**, camelCase):
 
 | Field | Description |
-|---|---|
+| :--- | :--- |
 | `key` | Key (**req.**) |
 | `openOverlay` | `settings` or `activities` |
 | `openCurrentActivityRoom` | Room name: opens the page of the Activity active there |
@@ -604,7 +604,7 @@ Instead of `commands`: `category` + `brand` + `model` (database in `/sdcard/astr
 **`activities`** — multi-device scenarios:
 
 | Field | Description |
-|---|---|
+| :--- | :--- |
 | `id`, `name`, `room` | `id` and `room` **required** |
 | `icon`, `page` | Icon; page opened on start |
 | `devices` | **Required, non-empty**: `deviceId`, `source` (`ir`/`harmony`/`ha`), `hub`, `powerOnCommand`, `powerOffCommand`, `inputCommand`, `powerOnFirst` (default `true`), `powerOffOnExit` (default `true`), `delayAfterMs` |
@@ -705,7 +705,7 @@ Five pages: Luci (lights), Casa (floor plan + sensors), Musica (speaker group), 
 ## 12. Troubleshooting
 
 | Symptom | Likely cause | Fix |
-|---|---|---|
+| :--- | :--- | :--- |
 | The sample dashboard appears | Invalid JSON or `pages` missing/empty | Validate the JSON (e.g. `python -m json.tool dashboard.json`) |
 | A card does not appear | Wrong `type`, or required option missing (`master`, `remote_entity`, `entity_id`) | Check type name and options |
 | Fields lost after editing in the editor | Saved through the simple form | Use "Options (raw JSON)" |

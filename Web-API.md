@@ -22,7 +22,7 @@ The remote's web server (port `8080`) is also an API: the [builder](Builder), th
 
 **Reply to `POST /dashboard.json`**: `200` with a short HTML page (meant for browsers). Since **1.3.1** it also carries the header:
 
-```
+```text
 X-Astrion-Version-Id: 20261018-151600
 ```
 

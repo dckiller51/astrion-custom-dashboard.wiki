@@ -8,7 +8,7 @@ One remote per room works well. Each remote is independent, but they can share t
 Home Assistant uses both: the [integration](HA-Integration) creates one device per remote, named after it, and every button event says which remote sent it.
 
 > 💡 Name each remote after its room **before** adding it to Home Assistant, so its device and entities get a clear name straight away.
-
+>
 > 🧰 Managing several remotes from Home Assistant? The community add-on [Astrion Config Manager](Astrion-Config-Manager) lists them all, keeps their history and copies pages between them.
 
 ## What is per remote, what can be shared

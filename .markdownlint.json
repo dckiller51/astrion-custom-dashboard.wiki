@@ -1,0 +1,11 @@
+{
+  "MD013": false,
+  "MD024": {
+    "siblings_only": true
+  },
+  "MD033": {
+    "allowed_elements": [ "table", "tr", "td", "img", "br", "em", "sub" ]
+  },
+  "MD036": false,
+  "MD041": false
+}

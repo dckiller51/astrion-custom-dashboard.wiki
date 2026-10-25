@@ -1,6 +1,7 @@
 From the stock HA100 to a working dashboard. You need a computer and a USB cable **once**. After that, everything (setup, dashboard, updates) is done from a browser.
 
 > **You will need**
+>
 > - the remote on Wi-Fi, and a computer on the same network;
 > - a **data** USB cable (not charge-only);
 > - your Home Assistant URL and a **Long-Lived Access Token**, if you use Home Assistant;
@@ -66,6 +67,7 @@ http://<remote-ip>:8080
 ```
 
 **Finding the remote's IP address**, any of these work:
+
 - your router's list of connected devices;
 - with the cable still plugged in: `adb shell ip -f inet addr show wlan0`;
 - on the remote itself: on a new remote, the **banner at the top** of the starter page shows `http://<ip>:8080` *(since 1.2.9)*, and **Settings** (hold the **Menu** key) shows it too.
@@ -92,6 +94,7 @@ Start small: **one page, one card** for a light or a media player. Click **Save 
 The remote's **Settings** panel (brightness, Wi-Fi, language, IP address, version…) opens with a **hardware key you choose**. Swiping down from the top of the screen opens the **Active Activities** list instead.
 
 In the builder, under **1. Hotkeys**:
+
 1. Scope **Global**, press type **Long press**, physical key e.g. **Menu (MAIN)**.
 2. Action **Open overlay (Settings / Active Activities)**, then **Settings**.
 3. **Add hotkey**, then **Save to device**.
@@ -99,6 +102,7 @@ In the builder, under **1. Hotkeys**:
 ## You're done 🎉
 
 Next steps:
+
 - [Physical keys & hotkeys](Hotkeys): map the remote's buttons.
 - [Activities](Activities): one-tap "Watch TV" scenes.
 - [Home Assistant integration](HA-Integration): see the remote's battery and button presses in Home Assistant.

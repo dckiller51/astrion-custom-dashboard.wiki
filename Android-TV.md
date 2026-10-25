@@ -86,7 +86,7 @@ Cards, the dock clock and Activities use it with no other setting.
 2. On the TV: *Settings › Device Preferences › Developer options*, turn on **Network debugging** (on a SHIELD; elsewhere *USB debugging* + *ADB over network*). The TV shows its address, e.g. `192.168.2.18:5555`.
 3. On a computer with [ADB](https://developer.android.com/tools/releases/platform-tools), using that address:
 
-   ```
+   ```bash
    adb connect 192.168.2.18:5555
    adb install astrion-tv-helper.apk
    adb shell cmd notification allow_listener com.custom.astrion.tvhelper/com.custom.astrion.tvhelper.MediaListener
@@ -133,7 +133,7 @@ Pairing the same TV again (after a reset, for instance) keeps its entity id.
 
 With ADB (TV › Developer options › Network debugging):
 
-```
+```bash
 adb connect <TV IP>:5555
 adb shell dumpsys package <package> | findstr /i "scheme"
 ```

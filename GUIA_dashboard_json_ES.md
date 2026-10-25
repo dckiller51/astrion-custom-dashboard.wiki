@@ -34,7 +34,7 @@ Astrion Custom Dashboard es una **app Android** que sustituye el lanzador del ma
 ## 2. Dónde está el archivo y cómo subirlo
 
 | Elemento | Ruta en el mando |
-|---|---|
+| :--- | :--- |
 | Configuración | `/sdcard/astrion/dashboard.json` |
 | Iconos PNG | `/sdcard/astrion/icons/` |
 | Base de datos IR (opcional) | `/sdcard/astrion/ir-database/` |
@@ -46,7 +46,7 @@ Formas de editarlo:
 3. **adb** — `adb push dashboard.json /sdcard/astrion/dashboard.json` y vuelve a abrir la app.
 
 > ⚠️ Si el JSON no es válido, la app **no se cierra**: carga su diseño interno y muestra `dashboard.json invalid (…) — using built-in defaults`. Descarga siempre una copia antes de subir.
-
+>
 > ⚠️ En el editor en línea, reabrir una tarjeta y guardarla con el formulario simple **reescribe sus opciones desde cero**: los campos solo-JSON (sección 6) se pierden. Para esas tarjetas usa siempre el campo "Options (raw JSON)".
 
 ## 3. Estructura raíz
@@ -54,7 +54,7 @@ Formas de editarlo:
 La raíz es un objeto JSON. También se acepta un **array de tarjetas**: se convierte en una única página llamada `Main`.
 
 | Clave | Tipo | Obligatoria | Por defecto | Descripción |
-|---|---|---|---|---|
+| :--- | :--- | :--- | :--- | :--- |
 | `pages` | array | **sí** (no vacío) | — | Páginas, de izquierda a derecha |
 | `startPage` | entero | no | `0` | Índice (desde 0) de la página al iniciar |
 | `hotkeys` | array | no | `[]` | Teclas físicas, pulsación corta |
@@ -77,7 +77,7 @@ La raíz es un objeto JSON. También se acepta un **array de tarjetas**: se conv
 ## 4. Páginas
 
 | Clave | Tipo | Por defecto | Descripción |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `name` | cadena | `"Page"` | Nombre; se usa para navegar (sin distinguir mayúsculas) |
 | `cards` | array | `[]` | Tarjetas de la página, de arriba abajo |
 | `hotkeys` / `longHotkeys` | array | `[]` | Teclas activas solo en esta página; **sustituyen** a las globales con la misma `key` |
@@ -125,7 +125,7 @@ Cada tarjeta tiene esta forma:
 Tipos registrados (21) y soporte en el editor:
 
 | Tipo | Editor | Tipo | Editor |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `title` | formulario (+ campos solo JSON) | `media_player` | formulario |
 | `light` | formulario | `camera` | formulario |
 | `switch` | formulario | `clock_weather` | formulario |
@@ -147,7 +147,7 @@ En el editor en línea elige el tipo (grupo *Advanced (raw options)*) y pega **s
 Una fila por altavoz con: marca = miembro del grupo, barra de volumen arrastrable, silencio, vol−/vol+. La primera fila es el maestro.
 
 | Opción | Tipo | Oblig. | Descripción |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `master` | cadena | **sí** | `media_player` coordinador. Sin él la tarjeta no aparece |
 | `name` | cadena | no | Nombre mostrado para el maestro |
 | `speakers` | array | no | Lista `{ "entity_id", "name" }` de altavoces agrupables |
@@ -179,7 +179,7 @@ Comportamiento:
 Lista de solo lectura: nombre, valor actual, `unit_of_measurement`. Sin gráfico histórico. `unknown` / `unavailable` se muestran como `—`.
 
 | Opción | Tipo | Oblig. | Descripción |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `title` | cadena | no | Encabezado |
 | `entities` | array | sí | `{ "entity_id", "name" }`; `name` opcional (por defecto: friendly name) |
 
@@ -203,7 +203,7 @@ Lista de solo lectura: nombre, valor actual, `unit_of_measurement`. Sin gráfico
 Contenedor horizontal: las tarjetas hijas tienen **igual anchura**. Cada hija es una tarjeta completa (`type` + `options`). Se admite cualquier tarjeta, incluida otra `row`.
 
 | Opción | Tipo | Oblig. | Descripción |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `cards` | array | sí | Tarjetas hijas |
 
 ```json
@@ -225,7 +225,7 @@ Contenedor horizontal: las tarjetas hijas tienen **igual anchura**. Cada hija es
 Imagen de fondo con iconos colocados en **porcentaje**. También puede mostrar los objetivos de un radar mmWave y el robot aspirador.
 
 | Opción | Tipo | Por defecto | Descripción |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `image` | cadena | `/sdcard/astrion/floorplan.png` | Ruta PNG/JPG en el mando |
 | `aspect` | número | `1.3` | Relación An/Al usada **hasta que la imagen carga** (después prevalece la real) |
 | `elements` | array | `[]` | Iconos (tabla inferior) |
@@ -235,7 +235,7 @@ Imagen de fondo con iconos colocados en **porcentaje**. También puede mostrar l
 Campos de cada elemento:
 
 | Campo | Tipo | Por defecto | Descripción |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | `left` / `top` | número | `50` | Centro del icono, % de anchura / altura |
 | `entity_id` | cadena | — | Toque → **toggle** de la entidad; icono ámbar cuando está `on` |
 | `service` | cadena | — | Solo si falta `entity_id`: `dominio.servicio` |
@@ -265,7 +265,7 @@ Campos de cada elemento:
 Dibuja hasta `targets` puntos numerados. Lee las entidades `<prefix>_<n>_x` y `<prefix>_<n>_y` con n = 1…targets. Si la entidad falta o no es numérica, el punto no aparece.
 
 | Campo | Por defecto | Descripción |
-|---|---|---|
+| :--- | :--- | :--- |
 | `prefix` | — (**oblig.**) | Prefijo de sensores, p. ej. `sensor.radar_soggiorno_target` |
 | `targets` | `3` | Número de objetivos |
 | `origin_left` / `origin_top` | `50` / `10` | Posición del sensor en la imagen (%) |
@@ -307,7 +307,7 @@ Fórmula aplicada (para entender la calibración): `left = origin_left + x_rotad
 Icono del robot situado **por habitación** (HA no expone X/Y del robot, solo la habitación actual). Toque → ventana con todos los controles de la tarjeta `vacuum` (7.12). Acepta las mismas opciones que `vacuum` y además:
 
 | Campo | Descripción |
-|---|---|
+| :--- | :--- |
 | `entity_id` | Entidad `vacuum.*` (**oblig.**) |
 | `room_entity` | Sensor con el nombre de la habitación actual |
 | `room_positions` | Mapa `"NombreHabitación": [left, top]` en % |
@@ -340,7 +340,7 @@ Icono del robot situado **por habitación** (HA no expone X/Y del robot, solo la
 La tarjeta `title` tiene formulario, pero el título y subtítulo **pulsables** solo se configuran en JSON. Usa el mismo vocabulario de acciones que `scene_grid` (7.10) con prefijo `title_` o `subtitle_`:
 
 | Campo | Acción |
-|---|---|
+| :--- | :--- |
 | `title_entity_id` | Activar escena/script |
 | `title_page` | Abrir la página |
 | `title_activityId` (+ `title_hub`) | Iniciar Actividad Harmony |
@@ -371,7 +371,7 @@ También pueden escribirse a mano. Se listan todas las opciones que lee el códi
 ### 7.1 `title`
 
 | Opción | Por defecto | Descripción |
-|---|---|---|
+| :--- | :--- | :--- |
 | `title` / `subtitle` | — | Textos |
 | `alignment` | `"start"` | `start`, `center`, `end`, `justify` |
 | `icon` | — | PNG antes del título (fuerza alineación a la izquierda de la fila del título) |
@@ -381,7 +381,7 @@ También pueden escribirse a mano. Se listan todas las opciones que lee el códi
 ### 7.2 `switch`
 
 | Opción | Descripción |
-|---|---|
+| :--- | :--- |
 | `entity_id` | Entidad conmutable (`switch.*`, `input_boolean.*`, …) |
 | `name` | Etiqueta |
 | `icon` | `heater`/`heat`, `fan`, `bulb`/`light`; cualquier otro → encendido |
@@ -396,7 +396,7 @@ También pueden escribirse a mano. Se listan todas las opciones que lee el códi
 Toque = toggle; pulsación larga = ventana de detalle.
 
 | Opción | Por defecto | Descripción |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id`, `name` | — | |
 | `layout` | `default` | `default`, `horizontal`, `vertical` |
 | `use_light_color` | `false` | Icono teñido con el color RGB de la luz |
@@ -417,7 +417,7 @@ Toque = toggle; pulsación larga = ventana de detalle.
 Pulsación larga = ventana con preajustes 25/50/75 %.
 
 | Opción | Por defecto | Descripción |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id`, `name`, `layout` | | como `light` |
 | `show_buttons_control` | ver nota | Abrir/parar/cerrar |
 | `show_position_control` | `false` | Control de posición |
@@ -428,7 +428,7 @@ Pulsación larga = ventana con preajustes 25/50/75 %.
 ### 7.5 `fan`
 
 | Opción | Por defecto | Descripción |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id`, `name` | | |
 | `style` | `auto` | `auto`, `simple`, `step`, `full` |
 | `preset_modes` | de la entidad | Array, orden y filtro de preajustes |
@@ -438,7 +438,7 @@ Pulsación larga = ventana con preajustes 25/50/75 %.
 ### 7.6 `climate`
 
 | Opción | Por defecto | Descripción |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id`, `name` | | |
 | `step` | `1.0` | Paso de consigna. **Se ignora** si la entidad expone `target_temp_step` |
 | `hvac_modes` / `fan_modes` / `swing_modes` | de la entidad | Arrays: orden y filtro de chips (`off` siempre excluido) |
@@ -460,7 +460,7 @@ Pulsación larga = ventana con preajustes 25/50/75 %.
 Compacto: toque = reproducir/pausa; pulsación larga = detalles.
 
 | Opción | Por defecto | Descripción |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id`, `name` | | |
 | `variant` | compacto | `"full"` para la versión grande |
 | `use_media_info` | `true` | Título/artista en lugar del nombre |
@@ -474,7 +474,7 @@ Los botones no soportados por la entidad (`supported_features`) se ocultan.
 ### 7.9 `button_grid`
 
 | Opción | Por defecto | Descripción |
-|---|---|---|
+| :--- | :--- | :--- |
 | `columns` | `3` | Columnas |
 | `buttons` | — | `{ "name", "icon", "service", "entity_id", "data" }` |
 
@@ -494,7 +494,7 @@ Los botones no soportados por la entidad (`supported_features`) se ocultan.
 ### 7.10 `scene_grid`
 
 | Opción | Por defecto | Descripción |
-|---|---|---|
+| :--- | :--- | :--- |
 | `columns` | `2` | Columnas |
 | `layout` | cuadrícula | `"row"` = fila desplazable |
 | `show_labels` | `true` | Nombre bajo el icono |
@@ -507,7 +507,7 @@ Campos de cada baldosa: `name`, `icon`, `color` y **una acción**: `entity_id` (
 ### 7.11 `camera`
 
 | Opción | Por defecto | Descripción |
-|---|---|---|
+| :--- | :--- | :--- |
 | `entity_id` | — (**oblig.**) | `camera.*` |
 | `name` | friendly name | |
 | `mode` | `stream` | `stream` (MJPEG) o `snapshot` |
@@ -520,7 +520,7 @@ Toque = pantalla completa con zoom (pellizco 1×–8×).
 ### 7.12 `vacuum`
 
 | Opción | Descripción |
-|---|---|
+| :--- | :--- |
 | `entity_id`, `name` | |
 | `map_image` | Entidad `image.*` del mapa |
 | `map_rotation` | Rotación del mapa (grados) |
@@ -535,7 +535,7 @@ Opciones: `entity_id` (`weather.*`), `time_format` (`12` por defecto o `24`), `f
 ### 7.14 `tv_remote`
 
 | Opción | Descripción |
-|---|---|
+| :--- | :--- |
 | `name` | Por defecto `TV` |
 | `remote_entity` | `remote.*` (**oblig.**) — envía `remote.send_command` |
 | `mute_entity` | Entidad alternativa para silencio |
@@ -561,7 +561,7 @@ Nombres `key` disponibles en el HA100:
 Campos (atención: aquí la entidad se llama **`entityId`**, en camelCase):
 
 | Campo | Descripción |
-|---|---|
+| :--- | :--- |
 | `key` | Tecla (**oblig.**) |
 | `openOverlay` | `settings` o `activities` |
 | `openCurrentActivityRoom` | Nombre de habitación: abre la página de la Actividad activa en ella |
@@ -604,7 +604,7 @@ En lugar de `commands`: `category` + `brand` + `model` (base de datos en `/sdcar
 **`activities`** — escenarios multidispositivo:
 
 | Campo | Descripción |
-|---|---|
+| :--- | :--- |
 | `id`, `name`, `room` | `id` y `room` **obligatorios** |
 | `icon`, `page` | Icono; página abierta al iniciar |
 | `devices` | **Obligatorio, no vacío**: `deviceId`, `source` (`ir`/`harmony`/`ha`), `hub`, `powerOnCommand`, `powerOffCommand`, `inputCommand`, `powerOnFirst` (por defecto `true`), `powerOffOnExit` (por defecto `true`), `delayAfterMs` |
@@ -705,7 +705,7 @@ Cinco páginas: Luci (luces), Casa (plano + sensores), Musica (grupo de altavoce
 ## 12. Solución de problemas
 
 | Síntoma | Causa probable | Solución |
-|---|---|---|
+| :--- | :--- | :--- |
 | Aparece el panel de ejemplo | JSON no válido o `pages` ausente/vacío | Valida el JSON (p. ej. `python -m json.tool dashboard.json`) |
 | Una tarjeta no aparece | `type` erróneo, o falta la opción obligatoria (`master`, `remote_entity`, `entity_id`) | Revisa tipo y opciones |
 | Campos perdidos tras editar en el editor | Guardado con el formulario simple | Usa "Options (raw JSON)" |

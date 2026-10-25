@@ -16,6 +16,7 @@ A grid of smaller buttons, each firing any action: a Home Assistant service, a H
 - **Close the popup** after the press: ideal for an *Inputs* page opened as a popup.
 - **Active state**: colour or outline a button while an entity has a given state, e.g. the current source.
 - **Icons**, above, below, left or right of the label.
+- **Size and placement** *(since 1.3.7)*: bigger buttons and text (`tile_height`, `font_size`), **empty cells** to place buttons where you want, and a centred last row. In the builder: the card's size fields and **+ Empty cell**.
 
 ### Scene grid or button grid?
 
@@ -35,7 +36,10 @@ A grid of smaller buttons, each firing any action: a Home Assistant service, a H
 | `type` | string | — | `button_grid` |
 | `columns` | int | `3` | Buttons per row. |
 | `iconPosition` | string | `top` | `top`, `bottom`, `left`, `right`. |
-| `buttons` | list | — | The buttons, see below. |
+| `tile_height` | int | `48` (`68` with an icon above) | Button height in dp (since 1.3.7). |
+| `font_size` | int | `15` (`12` under an icon) | Label size in sp (since 1.3.7). |
+| `center_last_row` | bool | `false` | Center an incomplete last row instead of aligning it left (since 1.3.7). |
+| `buttons` | list | — | The buttons, see below. An empty cell is `{ "spacer": true }` (since 1.3.7). |
 
 ### Each button (`buttons[]`)
 
@@ -50,6 +54,7 @@ A grid of smaller buttons, each firing any action: a Home Assistant service, a H
 | `activityId` | string | A Harmony activity to start. |
 | `hub` | string | Which Harmony hub, if you have several. |
 | `irDevice` / `irCommand` | string | An IR command (see [IR devices](IR-Devices)). |
+| `irCommands` / `irDelayMs` | list / number | Several commands sent one after the other (since 1.3.7), e.g. `["8", "0", "1"]` for channel 801; in the builder, commas in the command field. `irDelayMs`: gap between them (default: the device's inter-key delay, else 300 ms). |
 | `stopActivity` | string | Turn off the Activity of this room, or `*`. |
 | `closePopup` | bool | Close the popup on screen after the press. |
 | `long_press` | object | A second action on hold, same fields as a [scene grid tile](Card-SceneGrid#each-tile-scenes). |
@@ -59,6 +64,33 @@ A grid of smaller buttons, each firing any action: a Home Assistant service, a H
 | `active_border` | bool or string | `true` for an accent outline, or a colour. |
 
 ## 📄 JSON Configuration Example
+
+A keypad for channel numbers, big keys, the 0 under the 8, and a favourite that sends three keys:
+
+```json
+{
+  "type": "button_grid",
+  "options": {
+    "columns": 3,
+    "tile_height": 80,
+    "font_size": 28,
+    "buttons": [
+      { "name": "1", "irDevice": "sky_box", "irCommand": "1" },
+      { "name": "2", "irDevice": "sky_box", "irCommand": "2" },
+      { "name": "3", "irDevice": "sky_box", "irCommand": "3" },
+      { "name": "4", "irDevice": "sky_box", "irCommand": "4" },
+      { "name": "5", "irDevice": "sky_box", "irCommand": "5" },
+      { "name": "6", "irDevice": "sky_box", "irCommand": "6" },
+      { "name": "7", "irDevice": "sky_box", "irCommand": "7" },
+      { "name": "8", "irDevice": "sky_box", "irCommand": "8" },
+      { "name": "9", "irDevice": "sky_box", "irCommand": "9" },
+      { "spacer": true },
+      { "name": "0", "irDevice": "sky_box", "irCommand": "0" },
+      { "name": "801", "irDevice": "sky_box", "irCommands": ["8", "0", "1"] }
+    ]
+  }
+}
+```
 
 An *Inputs* page meant to open as a popup:
 
@@ -70,6 +102,7 @@ An *Inputs* page meant to open as a popup:
     "iconPosition": "left",
     "buttons": [
       { "name": "HDMI 1", "irDevice": "samsung_hw_m550", "irCommand": "hdmi1", "closePopup": true },
+      { "name": "801", "irDevice": "sky_box", "irCommands": ["8", "0", "1"], "irDelayMs": 300 },
       { "name": "Netflix", "service": "media_player.play_media",
         "entity_id": "media_player.living_room_tv",
         "data": { "media_content_type": "app", "media_content_id": "com.netflix.ninja" } },

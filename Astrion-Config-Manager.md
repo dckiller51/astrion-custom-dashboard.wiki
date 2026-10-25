@@ -31,9 +31,11 @@ Both work together: you can use the builder for a quick change and the add-on fo
 ## Installation
 
 1. **Settings › Apps (Add-ons) › App store › ⋮ › Repositories**, add:
-   ```
+
+   ```text
    https://github.com/dvbit/ha-astrion-config-manager
    ```
+
 2. Install **Astrion Config Manager**, start it, then open **Astrion** in the sidebar (administrators only).
 3. On each remote, check that **Web page** is on (**Settings › Web configuration**, port `8080`).
 4. In the add-on, **+ Add remote**: name, IP, port `8080`, screen size `480` × `800`, portrait. The current dashboard of the remote becomes **version 1**.

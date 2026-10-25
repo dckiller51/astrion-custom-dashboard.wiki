@@ -32,6 +32,7 @@ Close it with **✕**, the **Back** key, or by tapping outside a group.
 The panel shows a short summary next to each group. Tap one to open it.
 
 ### Display
+
 - **Brightness**: the screen brightness slider.
 - **Screen timeout**: *System*, 15 s, 30 s, 1 min, 2 min or 5 min. Anything but *System* is saved in the remote's `dashboard.json` and kept by the app, even if something else changes Android's setting.
 - **Wake on motion**: picking the remote up turns the screen on. How long after the screen goes off this works is set in builder › [Standby & battery](Standby-and-Battery).
@@ -40,23 +41,28 @@ The panel shows a short summary next to each group. Tap one to open it.
 > Brightness and screen timeout need Android's **"Modify system settings"** permission. The first time, the remote opens Android's page for it: allow **Astrion Custom** and come back. You can also grant it once over adb, see [Installation](Installation).
 
 ### Connections
+
 - **Home Assistant** status, and **Reconnect now**.
 - **Wi-Fi network**: opens Android's Wi-Fi settings.
 - **IP address** of the remote.
 - **Keep Wi-Fi awake**: *off by default*. Turn it on only if Home Assistant sometimes can't reach the remote while its screen is off. It costs battery, because Wi-Fi never goes into power save.
 
 ### Web configuration
+
 - **Local config server**: turns the remote's [web page](Web-Page) on or off. Turning it off also disables the builder, icon uploads and backups. Turn it back on here to reconfigure.
 - Shows the address, e.g. `http://192.168.1.50:8080`.
 
 ### Sound & touch
+
 - **Tap feedback**: a short tick on taps and key presses.
 - **Test "Find my remote"**: rings it the way Home Assistant would. Touch the screen or press a key to stop.
 
 ### Language
+
 *System*, English, Français, Deutsch, Italiano or Español. The app restarts to apply it.
 
 ### About
+
 - **Name of this remote**: used by Home Assistant and its events to tell your remotes apart (see [Several remotes](Multiple-Remotes)).
 - **Remote ID**, **Version**, **Channel** (official or beta) and **Update**.
 - **Device**, **Battery**, **IP address**, **Package**, **Project** link.
@@ -65,6 +71,7 @@ The panel shows a short summary next to each group. Tap one to open it.
 - **Restart the app**.
 
 ### Android system
+
 Opens Android's own settings.
 
 ## Update available

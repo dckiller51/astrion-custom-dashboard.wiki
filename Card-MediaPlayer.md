@@ -29,7 +29,7 @@ Works with any Home Assistant `media_player`, and with an [Apple TV paired direc
 | `variant` | string | compact | `full` for the big now-playing layout. Omit for compact. |
 | `name` | string | friendly name | Name shown on the card. |
 | `use_media_info` | bool | `false` | Show title / artist / app instead of the name / state. |
-| `show_volume_level` | bool | `false` | Append ` ⸱ N%` to the state line. |
+| `show_volume_level` | bool | `false` | Append `⸱ N%` to the state line. |
 | `media_controls` | string | `previous,play_pause,next` | Comma list from: `on_off`, `shuffle`, `previous`, `play_pause`, `next`, `repeat`. |
 | `volume_controls` | string | `mute,buttons` | Comma list from: `mute`, `buttons` (− / +), `set` (slider). |
 | `artwork_fit` | string | crop | `contain` shows the whole artwork without cropping. |
