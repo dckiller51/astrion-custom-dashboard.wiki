@@ -1,4 +1,4 @@
-Can't find your answer? Ask on [GitHub issues](https://github.com/dckiller51/astrion-custom-dashboard/issues) or on [Discord](https://discord.gg/jqsSAAXSxB). Please include the version (Settings › About) and the logs (`http://<remote-ip>:8080/logs`).
+Can't find your answer? Ask on [GitHub issues](https://github.com/dckiller51/astrion-custom-dashboard/issues) or on [Discord](https://discord.gg/jqsSAAXSxB). Please include the version (Settings › About) and the logs (`http://<remote-ip>:8080/logs`, or Settings › About › **Save the log on the remote** when the web page doesn't answer).
 
 ## Getting started
 

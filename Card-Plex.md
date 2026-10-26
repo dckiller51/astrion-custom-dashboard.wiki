@@ -13,6 +13,7 @@ The card talks **directly** to your Plex server, not through Home Assistant. Pla
 - **Poster rows** that scroll sideways. Movies and TV shows are found by themselves in your libraries; no library name to type.
 - **Tap a poster**: the details window with the synopsis, genres and, for an episode, the rest of its season. Its **Play** button starts it on the TV.
 - **Hold a poster**: browse the **whole library** it belongs to.
+- **Search** *(since 1.3.8)*: the **Search** button next to "Plex" opens a search field. Type a title: films, shows, seasons and episodes from every library appear as you type, grouped by kind. Tap one for its details and **Play**. A **show** lists its **seasons**; a season opens on its next episode to watch, with the rest of the season. Closing the details comes back to your results.
 - Light on the remote: the server sends small posters, and only the visible ones are loaded.
 
 ### How "Play" works
@@ -42,6 +43,7 @@ For `play_entity`, two options:
 | `show_recently_added_movies` | bool | `true` | The *Recently added movies* row. |
 | `show_recently_added_shows` | bool | `true` | The *Recently added TV shows* row. |
 | `items_per_row` | int | `12` | Posters per row, 1 to 30. |
+| `show_search` | bool | `true` | The **Search** button *(since 1.3.8)*. |
 
 ### Finding your token
 

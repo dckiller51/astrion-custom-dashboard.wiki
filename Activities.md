@@ -28,7 +28,7 @@ In the [builder](Builder), **2. Activities › + New Activity**. A wizard guides
    - **Power on** / **Power off** commands;
    - **Input** to select, a single command or a full input sequence from a Harmony profile;
    - **Power on when this Activity starts**: uncheck it for an always-on device;
-   - **Power off when another Activity takes the room**;
+   - **Power off when this Activity ends**: with **Off** / the Power key, or when another Activity that doesn't use this device takes the room. Leave it ticked for an amp shared by all your Activities: switching between them never turns it off anyway (see below), and Off does. Untick it only for a device that must never be turned off by Astrion;
    - **Keep this device on when switching to another Activity** *(1.3.5+)*: a setting of the device, shared by every Activity that uses it. For a TV that Home Assistant sees as two entities (Bravia for power and HDMI, Android TV / ADB for the apps), tick it on the Android TV one: going from Netflix back to Watch TV won't switch the TV off through it. "Off" still switches it off if the box above is ticked;
    - **Delay** after power on, for slow TVs.
 5. **Volume**: which device the VOLUME / MUTE keys control while this Activity runs, and its commands.
@@ -63,6 +63,8 @@ So going from *Watch Apple TV* to *Watch TV* doesn't switch your amplifier off a
 - **Help** (composed Activities) fixes things that got out of sync, like Harmony's Help button. It lists each device with what Astrion *thinks* (on / off / unknown, last input). Tap a device to correct it, then **Fix** powers on what's off and selects the inputs again. Nothing is sent until you press Fix.
 
 ## Turning an Activity off
+
+Every device with **Power off when this Activity ends** ticked is turned off; the others are left as they are.
 
 - **Stop** in Active Activities;
 - a tile's **Turn off a room's Activity** field: the room's name, or `*` for every room;
