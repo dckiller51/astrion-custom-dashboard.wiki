@@ -20,7 +20,7 @@ Below, one tile per kind of device, each with a count (e.g. *3 devices*, *1 hub*
 | **Android TV** | Android TVs / Google TVs paired directly over the network *(1.3.6+)* |
 | **Weather** | Your town, for the built-in weather without Home Assistant *(since 1.3.2)* |
 
-At the bottom: **Download backup** · **Restore backup** · **IR database** · **Icons** · **Find my remote** · **Dashboard builder**.
+At the bottom: **Backup & restore** · **IR database** · **Icons** · **Find my remote** · **Dashboard builder**.
 
 ## Home Assistant
 
@@ -82,12 +82,15 @@ The remote then publishes `weather.astrion`: in the builder, pick **Built-in wea
 
 ## Backup and restore
 
-- **Download backup** saves the remote's `dashboard.json`: pages, cards, hotkeys, Activities, theme and the device catalogue.
-- **Restore backup** replaces everything with a backup file.
+Open **Backup & restore**:
+
+- **Full backup of the remote** *(since 1.3.9)*: one `.zip` with **everything** on the remote: the Home Assistant connection (address, token, webhook), Harmony hubs, IR extenders, Apple TV and Android TV pairings (no need to pair again), the remote's name and every setting, the Activities' device states, `dashboard.json`, icons, IR database and floor plan. Logs are left out. **Keep one before updating the firmware**: a reflash wipes the remote, and restoring this file brings it back as it was. It holds your Home Assistant token and pairing keys: keep it private.
+- **Dashboard only**: `dashboard.json`, the pages, cards, hotkeys, Activities, theme and device catalogue.
+- **Restore a backup**: pick a `.zip` (full backup: everything is replaced, then the app restarts) or a `dashboard.json` (the dashboard only).
 
 > 💡 Download a backup before any big change. *Since 1.3.0* the remote also keeps every saved version: **Version history** opens the list in the [builder](Builder#undo-and-version-history-since-130).
 
-The Home Assistant token and hub settings are **not** in the backup. They stay on the remote.
+The Home Assistant token and hub settings are only in the **full** backup, not in `dashboard.json`.
 
 ## IR database
 

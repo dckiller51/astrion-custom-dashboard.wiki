@@ -45,7 +45,7 @@ Your choice: battery, a night clock, or the dashboard. See [Dock screen](Dock-Sc
 ## Dashboard & builder
 
 **I deleted a card / broke my dashboard**
-Restore your last backup: web page › **Restore backup**. Download a backup before big changes.
+Restore your last backup: web page › **Backup & restore**. Download a full backup before big changes, and always before updating the firmware.
 
 **The builder shows example data, not my entities**
 Open the builder **from the remote** (`http://<remote-ip>:8080/builder/`), not a saved copy, and check that Home Assistant is connected.

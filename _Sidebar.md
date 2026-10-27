@@ -44,6 +44,7 @@
 - [Dock screen](Dock-Screen)
 - [Standby & battery](Standby-and-Battery)
 - [Find my remote](Find-My-Remote)
+- [adb over Wi-Fi & Wi-Fi latency (advanced)](Remote-Tweaks)
 
 **📄 Reference**
 

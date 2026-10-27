@@ -69,7 +69,7 @@ The panel shows a short summary next to each group. Tap one to open it.
 - **Logs**: where to download them (`http://<remote-ip>:8080/logs`).
 - **Save the log on the remote** *(since 1.3.8)*: writes the log to `astrion/logs/` on the remote (the last 5 are kept), for when the web page doesn't answer. Get the file over USB or with a file manager. The log also starts with the network as the remote sees it: Wi-Fi signal, speed and band, IP, gateway, DNS, and whether Android sees internet.
 - **Reload dashboard**: re-reads `dashboard.json`.
-- **Restart the app**.
+- **Restart the app**: it saves the log to `astrion/logs/` first *(since 1.3.9)*, so a problem that made you restart can still be looked at.
 
 ### Android system
 
