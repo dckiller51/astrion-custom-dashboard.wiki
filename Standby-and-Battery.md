@@ -21,6 +21,14 @@ Astrion handles each of these.
 | **Screen timeout** | the remote's system setting | Keeps Android's screen timeout at this value (10 s to 5 min). Also in **Settings › Display** on the remote. |
 | **Dock detection delay (seconds)** | 5 | How long it must charge before it counts as docked, so a remote put down crooked doesn't flicker. |
 
+## The key that wakes the screen does nothing
+
+With the screen off, a key press only **wakes the screen**: Android uses it for that and never passes it on, to Astrion or any other app. The next press works. This is how Android works, not a setting.
+
+- **Pick the remote up** before pressing: *motion wake* turns the screen on in about half a second *(faster since 1.4.0)*, so the first key works.
+- After the **motion wake** time (5 minutes by default), picking it up no longer wakes it. Lengthen it if you often grab the remote after a long pause; it costs some battery.
+- Comfortable with adb? The optional [wake keys tweak](Remote-Tweaks#wake-keys-the-first-press-works) makes the first press work.
+
 ## Recommended setup
 
 1. **Turn on the push webhook** in the [Home Assistant integration](HA-Integration). The integration then polls every **5 minutes** instead of every 10 seconds. That's the biggest saving if you use the integration.

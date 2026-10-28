@@ -1,9 +1,10 @@
 # adb over Wi-Fi & Wi-Fi latency (advanced)
 
-Two optional system tweaks for the HA100, installed once with adb:
+Optional system tweaks for the HA100, installed once with adb:
 
 - **adb over Wi-Fi at every boot**, so you no longer need the USB cable to install an update or take a log. Only **your computer** can use it.
 - **Wi-Fi power save off**: the remote answers much faster on the network. On a test remote, ping went from **40–50 ms to 11 ms**. Home Assistant, Apple TV, Android TV and the web page all feel quicker.
+- **Wake keys** *(optional, since 1.4.0)*: with the screen off, the **first key press works** instead of only waking the screen. See [below](#wake-keys-the-first-press-works).
 
 They are **not** part of the app: they are small system files. Everything here can be undone, see [Remove](#remove).
 
@@ -13,6 +14,7 @@ They are **not** part of the app: they are small system files. Everything here c
 
 - The Wi-Fi **power save** is a setting of the Wi-Fi chip's driver. Only root can change it, and the app isn't root. The **Keep Wi-Fi awake** switch in [Settings](Settings) only asks Android not to sleep the Wi-Fi: it **doesn't** turn this power save off. The driver also turns it back on at every reboot.
 - **adb over Wi-Fi** (`adb tcpip 5555`) is lost at every reboot on this firmware.
+- With the screen off, **Android drops the key that wakes the screen** before any app sees it. Only a root service can read the keys before Android does.
 
 The tweak adds a small service that runs at every boot (as root) and does both.
 
@@ -38,11 +40,14 @@ adb root
 
 It should say `restarting adbd as root`. If it says `adbd cannot run as root in production builds`, your firmware doesn't allow it and this page can't be used.
 
-**Step 2.** Copy the files to the remote:
+**Step 2.** Copy the files to the remote (the first line removes an older copy):
 
 ```sh
+adb shell rm -rf /data/local/tmp/astrion-device
 adb push device /data/local/tmp/astrion-device
 ```
+
+Always both lines: when the folder is already on the remote, `adb push` puts the new files in a `device` subfolder and the **old** scripts stay where `install.sh` is run from (then `unknown option` for a new option).
 
 **Step 3.** Install, with your computer's IP (here `192.168.1.20`):
 
@@ -52,7 +57,9 @@ adb shell sh /data/local/tmp/astrion-device/install.sh --adb-allow 192.168.1.20
 
 It ends with `Installed:` and what it set up. Several computers: repeat `--adb-allow`, e.g. `--adb-allow 192.168.1.20 --adb-allow 192.168.1.35`.
 
-Only one of the two tweaks:
+Add the wake keys: put `--wake-keys` at the end, e.g. `install.sh --adb-allow 192.168.1.20 --wake-keys`.
+
+Only one of the tweaks:
 - only the Wi-Fi power save: `install.sh --no-adb`
 - only adb over Wi-Fi: `install.sh --no-wifi --adb-allow 192.168.1.20`
 
@@ -88,6 +95,22 @@ You should see:
 
 To measure the difference, ping the remote from your computer for a minute (`ping -n 60 <remote IP>` on Windows, `ping -c 60 <remote IP>` elsewhere) with the screen on, then compare with the same test after `install.sh --no-wifi` and a reboot.
 
+## Wake keys: the first press works
+
+Without this tweak, a key pressed with the screen off **only wakes the screen**: Android uses it for that and never passes it on to Astrion, so you press twice. (Picking the remote up first also works: motion wake lights the screen before you press.)
+
+With `--wake-keys`, the service watches the keys **before Android**. When a key is pressed while the screen is off, it waits for the screen to come on (a fraction of a second) and **sends the same key again**: Astrion gets it like a normal press. With the screen on, it does nothing, so a key is **never doubled**. The power key is left alone.
+
+- Turn it on: run step 2 to 4 again with `--wake-keys` added.
+- Turn it off: run them again without it.
+- `status.sh` shows `Wake keys: replay on`, and the log a line `key … replayed after wake` each time it helps.
+
+A held key is replayed as one short press.
+
+## `adb connect` fails (timeout, error 10060)
+
+The firewall doesn't know this computer. Most often: the **remote's** IP was given to `--adb-allow` instead of the **computer's** (since 1.4.0, `install.sh` refuses it). Plug the USB cable back in and run step 3 and 4 again with the computer's IP (Windows: `ipconfig`, "IPv4 Address"). USB adb always works.
+
 ## Change the allowed computers
 
 Run step 2 to 4 again with the new list: `install.sh` replaces the previous settings.
@@ -115,17 +138,35 @@ After the reboot, adb is USB-only again and the Wi-Fi power save is back to its 
 
 If `/data/local/tmp/astrion-device` is gone, run step 2 of the install first.
 
-## Bonus: two app commands (no system change)
+## Bonus: two optional adb commands
 
-With adb connected:
+These two **don't install anything** on the remote: they only change two Android settings for the Astrion app. Type them on your computer, with adb connected (cable or Wi-Fi). Each one is independent: use one, both, or none.
+
+**1. Make the app smoother**
 
 ```sh
 adb shell cmd package compile -m speed -f com.custom.astrion
+```
+
+Android normally translates the app's code into processor code **bit by bit, while you use it**. This command translates **all of it now**, once. The app then starts faster and scrolls more smoothly on the HA100's small processor. It takes a minute and ends with `Success`.
+
+An app update throws this translation away: **run it again after each update**.
+
+**2. Keep the app connected during long sleeps**
+
+```sh
 adb shell dumpsys deviceidle whitelist +com.custom.astrion
 ```
 
-- The first **compiles the app ahead of time**: it can start and scroll more smoothly. Run it again after each app update.
-- The second keeps Android's battery saver (**Doze**) from pausing the app's connections during long sleeps. It may use a little more battery. Undo with `adb shell dumpsys deviceidle whitelist -com.custom.astrion`.
+After a long time with the screen off and not moving, Android goes into **Doze**: to save battery, it cuts the apps' network access and only lets them reconnect now and then. Astrion can then be slow to answer Home Assistant, or need a moment to reconnect when you pick the remote up. This command puts Astrion on Android's list of apps **Doze leaves alone**. It stays after a reboot.
+
+It can use a little more battery at night. To undo it:
+
+```sh
+adb shell dumpsys deviceidle whitelist -com.custom.astrion
+```
+
+To check it: `adb shell dumpsys deviceidle whitelist` lists the apps on that list.
 
 ## Credits
 

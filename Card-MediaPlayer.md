@@ -20,10 +20,21 @@ Works with any Home Assistant `media_player`, and with an [Apple TV paired direc
 - **Artwork**: crop to fill, or show the whole image (`contain`). Use a **portrait** (2:3) tile for movie posters.
 - States are shown in the remote's language (Playing, Paused, Idle…).
 - **Music search** *(since 1.3.9)*: a **Search music** button next to **Browse**, in the full variant and in the compact one's details. Type a title, an artist, an album: the player answers as you type, and filters narrow it to artists, albums, tracks or playlists. **Tap** a result to play it now, **+** to add it to the queue, **›** to open it (an artist's albums, an album's tracks…). It uses Home Assistant's own media search, so it works with every player that offers it: **Lyrion Music Server** (Squeezebox), **Music Assistant**… Nothing to set up.
+- **Queue** *(since 1.4.0)*: a **Queue** button next to **Browse**, shown only when the player shares its queue or can clear it (see below). The list follows the player: it reloads when the track changes.
+
+### Queue: what each player shares
+
+| Player | What you see | What you can do |
+| :--- | :--- | :--- |
+| **Lyrion Music Server** (Squeezebox) | The current track and the next ones (up to 100), "Track 5 of 32" | Tap a track to play it, **✕** to remove it, **Clear the queue** |
+| **Music Assistant** | The current and the next track, and how many follow | Tap the next track to skip to it, **Clear the queue** |
+| Other players that can clear their queue (Sonos…) | A note: the player doesn't share its queue | **Clear the queue** |
+
+**Clear the queue** asks for a second tap, so it can't happen by mistake. Music Assistant only shows two tracks because that's all Home Assistant gives (`music_assistant.get_queue`). Don't want the button? Set `show_queue` to `false` (builder: untick **Queue**).
 
 ### Music search with a speaker that can't search
 
-Some speakers can't search by themselves, e.g. a Sonos taken over by Music Assistant: Music Assistant creates its own player next to it (`media_player.living_room` for the Sonos, `media_player.living_room_2` for Music Assistant). Set `search_player` to the one that can search (in the builder: **Player that searches and plays the results**, which lists only those). The card keeps showing the Sonos, and the search and what you pick go through its Music Assistant twin.
+Some speakers can't search by themselves, e.g. a Sonos taken over by Music Assistant: Music Assistant creates its own player next to it (`media_player.living_room` for the Sonos, `media_player.living_room_2` for Music Assistant). Set `search_player` to the one that can search (in the builder: **Player that searches, plays and holds the queue**, which lists only those). The card keeps showing the Sonos, and the search, what you pick and the queue go through its Music Assistant twin.
 
 ## ⚙️ Options Reference
 
@@ -41,7 +52,8 @@ Some speakers can't search by themselves, e.g. a Sonos taken over by Music Assis
 | `artwork_ratio` | string | square-ish | `portrait` (2:3) for movie and TV posters. |
 | `top_buttons` | list | — | *Full variant only.* Buttons above the artwork: `{ "name", "service", "entity_id", "data" }`. |
 | `music_search` | bool | `false` | The **Search music** button *(since 1.3.9)*. |
-| `search_player` | string | the card's `entity_id` | The player that searches and plays the results. |
+| `search_player` | string | the card's `entity_id` | The player that searches, plays the results and holds the queue. |
+| `show_queue` | bool | `true` | The **Queue** button *(since 1.4.0)*, when the player shares its queue or can clear it. |
 
 ## 📄 JSON Configuration Example
 

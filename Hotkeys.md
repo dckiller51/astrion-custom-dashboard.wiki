@@ -24,7 +24,7 @@ Hover a key on the remote picture in the builder's preview to see its name.
 3. **Physical key**.
 4. **Action** (see below), then **Add hotkey**, then **Save to device**.
 
-The preview lists the hotkeys active on the page you're looking at (⚡).
+The preview lists the hotkeys active on the page you're looking at (⚡): only the ones that really apply. A global key that this page overrides isn't listed *(since 1.4.0)*.
 
 ## Actions
 

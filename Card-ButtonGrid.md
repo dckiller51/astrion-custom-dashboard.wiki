@@ -36,6 +36,7 @@ A grid of smaller buttons, each firing any action: a Home Assistant service, a H
 | `type` | string | — | `button_grid` |
 | `columns` | int | `3` | Buttons per row. |
 | `iconPosition` | string | `top` | `top`, `bottom`, `left`, `right`. |
+| `show_labels` | bool | `true` | `false`: a button with an icon shows only the icon; buttons without one keep their name (since 1.4.0). The name stays as the icon's description. |
 | `tile_height` | int | `48` (`68` with an icon above) | Button height in dp (since 1.3.7). |
 | `font_size` | int | `15` (`12` under an icon) | Label size in sp (since 1.3.7). |
 | `center_last_row` | bool | `false` | Center an incomplete last row instead of aligning it left (since 1.3.7). |

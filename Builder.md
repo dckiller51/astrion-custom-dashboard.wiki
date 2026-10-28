@@ -15,7 +15,9 @@ The builder follows your browser's language: English, French, German, Italian or
 - **Left: the settings**, in numbered sections.
 - **Right: the preview**, with the page tabs on top and the remote's screen and keys below. Tap the screen to edit at full size.
 
-The header shows the installed version and whether an update is available. Tick **Also the beta** to see beta builds too.
+The header shows the **installed** version, then the latest **official** release and, with **Also the beta** ticked, the latest **beta**. Each one says how it compares with the installed version *(since 1.4.0)*: **✅ installed**, **⬆️** with an install button when it's newer, or *older than the installed version*. On a beta, the official release is often older: nothing to install.
+
+While the remote sends your dashboard, a **Loading…** screen blocks editing *(since 1.4.0)*: a change made before it arrives would be lost. **Save to device** sits in the preview's header, which stays on screen while you scroll *(since 1.4.0)*.
 
 ## Pages
 
@@ -59,11 +61,13 @@ Card types are grouped: **Common**, **Media**, **Grids**, **Remotes**, **Home & 
 | **3. Theme & Colors** | Every colour of the dashboard (backgrounds, text, accents, status), with a live preview and *Reset to defaults*. |
 | **4. Dock screen** | What the remote shows on its charger: [Dock screen](Dock-Screen). |
 | **5. Standby & battery** | Quiet mode, motion wake, screen timeout: [Standby & battery](Standby-and-Battery). |
-| **6. Generated JSON** | The resulting `dashboard.json`: **Copy JSON**, **Download dashboard.json**. |
+| **6. Generated JSON** | The resulting `dashboard.json`: **Copy JSON** (fixed in 1.4.0: it never copied on the remote's page), **Download dashboard.json**. |
 
 ## Saving
 
-- **Save to device**: the remote reloads the dashboard right away. Nothing else to do. Add a **note** in the field below it (*"new Apple TV page"*) to find this version later.
+- **Save to device** (next to *Preview*, or under the JSON): the remote reloads the dashboard right away. Nothing else to do. Add a **note** in the field under the JSON (*"new Apple TV page"*) to find this version later.
+- **In a card's editor**, **Save changes** saves the **card**. In a scene or button grid, a scene or button you filled in is only in the card once you click **+ Add … to this card**. Forgot? Since 1.4.0, **Save changes** asks whether to add it first. While you edit one, its **Save** button is green and **Cancel edit** red.
+- **Entities renamed or added in Home Assistant**: the builder re-reads them from Home Assistant when it opens *(since 1.4.0)*. Already open? **🔄** above the preview reloads them.
 - **Download dashboard.json**: keep a copy, or edit it by hand. The [web page](Web-Page) can restore it later.
 
 ## Undo and version history *(since 1.3.0)*

@@ -36,6 +36,9 @@ Turn on the integration's **push webhook**, leave **Keep Wi-Fi awake** off, keep
 **The screen turns on by itself**
 That's *wake on motion* (picking it up wakes it), during the first minutes after it goes off. Shorten it or set it to *Off* in builder › *5. Standby & battery*. It never wakes this way on the dock.
 
+**The first key press with the screen off does nothing**
+Android uses it to wake the screen and doesn't pass it on. Pick the remote up first: motion wake lights it in about half a second. See [Standby & battery](Standby-and-Battery#the-key-that-wakes-the-screen-does-nothing).
+
 **The screen never turns off**
 Set a **Screen timeout** (Settings › Display, or builder › *5. Standby & battery*). It needs the "Modify system settings" permission: allow it when asked.
 
@@ -49,6 +52,12 @@ Restore your last backup: web page › **Backup & restore**. Download a full bac
 
 **The builder shows example data, not my entities**
 Open the builder **from the remote** (`http://<remote-ip>:8080/builder/`), not a saved copy, and check that Home Assistant is connected.
+
+**I renamed an entity in Home Assistant and the builder still shows the old name**
+Since 1.4.0 the builder re-reads every entity from Home Assistant when it opens; if it's already open, click **🔄** above the preview. Cards still pointing at the old entity ID must be edited to the new one.
+
+**My changes to a grid weren't saved**
+In a scene or button grid, click **+ Add … to this card** for each scene or button, then **Save changes**, then **Save to device**. Since 1.4.0, **Save changes** offers to add a forgotten one.
 
 **A page doesn't appear when I swipe**
 It's probably set to *Hide unless this Activity is running* (page settings ⚙). See [Builder](Builder#page-settings-).
