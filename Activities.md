@@ -73,7 +73,7 @@ Every device with **Power off when this Activity ends** ticked is turned off; th
 
 ## Pages that follow the Activity
 
-In a page's settings (✎ on the page's tab in the builder):
+In a page's settings (✎ next to the page in the builder's page list):
 
 - **Hide unless this Activity is running**: the page's dot appears only while the Activity runs. Tick **Hide completely** to also skip it when swiping, and leave it automatically when the Activity stops.
 - A hotkey **Return to current Activity** jumps to the page of whatever runs in a room.

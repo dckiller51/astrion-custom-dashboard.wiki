@@ -16,7 +16,7 @@ Astrion handles each of these.
 | Setting | Default | What it does |
 | :--- | :--- | :--- |
 | **Wake the screen when picked up — for how long after it goes off** | 5 minutes | Picking the remote up wakes the screen during this time after it went off; after that, only the keys do. *Off* = keys only, *Always* = the processor never sleeps with the screen off (uses the most battery). Never on the dock. |
-| **Go quiet with Home Assistant after the screen is off for (seconds)** | 30 | After this delay, the remote stops receiving every state change and catches up the moment the screen comes on. The [TV Helper](Android-TV) pauses too *(since 1.4.1)*. `-1` = never quiet. Not applied on the dock. |
+| **Go quiet with Home Assistant after the screen is off for (seconds)** | 30 | After this delay, the remote stops receiving every state change and catches up the moment the screen comes on. The [TV Helper](Android-TV) pauses too *(since 1.4.1)*, and *(since 1.4.2)* the Apple TV's *now playing*; an Android TV that doesn't answer is tried every 10 minutes instead of every 30 s. All of it picks up again the moment the screen comes on. `-1` = never quiet. Not applied on the dock. |
 | **Entities kept live while quiet** | none | Things the remote must react to with its screen off. "Find my remote" doesn't need to be listed. |
 | **Screen timeout** | the remote's system setting | Keeps Android's screen timeout at this value (10 s to 5 min). Also in **Settings › Display** on the remote. |
 | **Dock detection delay (seconds)** | 5 | How long it must charge before it counts as docked, so a remote put down crooked doesn't flicker. |
@@ -28,6 +28,7 @@ With the screen off, a key press only **wakes the screen**: Android uses it for 
 - **Pick the remote up** before pressing: *motion wake* turns the screen on in about half a second, so the first key works.
 - After the **motion wake** time (5 minutes by default), picking it up no longer wakes it. Lengthen it if you often grab the remote after a long pause; it costs some battery.
 - Comfortable with adb? The optional [wake keys tweak](Remote-Tweaks#wake-keys-the-first-press-works) makes the first press work.
+- **Why not after the motion wake time?** The HA100's motion sensor only works while its processor is awake, and it has none of the phone sensors (pick-up, tilt) that wake it by themselves. Keeping the processor awake longer is what costs battery: lengthen the time if you prefer a pick-up to work for longer.
 
 ## Recommended setup
 

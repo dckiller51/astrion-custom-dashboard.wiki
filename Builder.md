@@ -21,11 +21,15 @@ While the remote sends your dashboard, a **Loading…** screen blocks editing: a
 
 ## Pages
 
-In the preview:
+The pages are listed **beside the remote**, as a tree *(since 1.4.2; tabs above the remote before)*: sub-pages are indented under their parent page. On a narrow window the list goes above the remote.
 
-- **Page tabs**: click a tab to show that page. **Drag** tabs to reorder pages. **✎** on the selected tab opens the page settings *(⚙ before 1.4.1)*.
-- **+** (right of the tabs) adds a page.
-- **🏠** marks the **start page**, shown when the remote boots.
+- **Click** a page to show it on the remote.
+- **Drag** a page onto the **top or bottom edge** of another to place it there (it takes that page's parent), or onto its **middle** to make it a **sub-page**. A page can't go under one of its own sub-pages.
+- **▸ / ▾** folds or unfolds a page's sub-pages.
+- **✎** opens the page settings, **+** on a page adds a sub-page to it, **+** at the top adds a page.
+- **🏠** marks the **start page** (shown when the remote boots), **⧉** a page opened as a popup, **🎬** a page shown only while its Activity runs.
+
+The order of the list is the order you swipe through the pages on the remote.
 
 ### Page settings (✎)
 

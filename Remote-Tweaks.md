@@ -107,6 +107,27 @@ With `--wake-keys`, the service watches the keys **before Android**. When a key 
 
 A held key is replayed as one short press.
 
+**A key that only wakes the screen** *(since 1.4.2)*: add `--wake-only ok` to the install command (step 3), e.g. `install.sh --adb-allow 192.168.1.20 --wake-keys --wake-only ok`. With the screen off, **OK** then just turns the screen on, nothing is sent: handy to look at the dashboard (your lights…) while the TV page is shown. Every other key still acts on the first press: volume, channels… Any key can be chosen, by its name below; repeat `--wake-only` for several keys (e.g. `--wake-only ok --wake-only menu`). `status.sh` shows the wake-only keys.
+
+| Key | Name | Linux code |
+|---|---|---|
+| Back | `back` | 158 |
+| Home | `home` | 59 |
+| Power | `power` | 60 |
+| Volume + / − | `volume_up` / `volume_down` | 115 / 114 |
+| Mute | `mute` | 113 |
+| Page + / − | `page_up` / `page_down` | 104 / 109 |
+| Up / Down | `up` / `down` | 103 / 108 |
+| Left / Right | `left` / `right` | 105 / 106 |
+| OK | `ok` | 353 |
+| Microphone | `voice` | 61 |
+| Menu | `menu` | 139 |
+| The 4 shortcut keys (light, curtain, scene, AC) | `rewind` / `play` / `stop` / `fastforward` | 62 / 63 / 64 / 65 |
+| Red / Green | `red` / `green` | 66 / 67 |
+| Blue / Yellow | `blue` / `yellow` | 68 / 87 |
+
+A key can also be given by its Linux code, as a number (`--wake-only 353`) or as shown by `adb shell getevent -q -c 2` when you press it (3rd column, e.g. `0161` → `--wake-only 0x161`).
+
 ## `adb connect` fails (timeout, error 10060)
 
 The firewall doesn't know this computer. Most often: the **remote's** IP was given to `--adb-allow` instead of the **computer's** (`install.sh` refuses it). Plug the USB cable back in and run step 3 and 4 again with the computer's IP (Windows: `ipconfig`, "IPv4 Address"). USB adb always works.
