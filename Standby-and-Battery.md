@@ -7,7 +7,7 @@ The screen is off most of the time, so the battery goes mostly into keeping the 
 - **Home Assistant's chatter**: a busy Home Assistant sends hundreds of state changes per minute, and each one wakes the remote's Wi-Fi and processor.
 - **Polling by the [integration](HA-Integration)**: without push, it asks the remote for its state every 10 seconds.
 - **Wi-Fi forced awake**: the *Keep Wi-Fi awake* setting.
-- **Motion wake**: the motion sensor stays on.
+- **Motion wake**: to notice a pick-up, the remote's processor stays awake while it listens (the HA100's motion sensor says nothing while the processor sleeps).
 
 Astrion handles each of these.
 
@@ -15,7 +15,7 @@ Astrion handles each of these.
 
 | Setting | Default | What it does |
 | :--- | :--- | :--- |
-| **Wake the screen when picked up — for how long after it goes off** | 5 minutes | Picking the remote up wakes the screen during this time after it went off; after that, only the keys do. *Off* = keys only, *Always* = old behaviour (uses the most battery). Never on the dock. |
+| **Wake the screen when picked up — for how long after it goes off** | 5 minutes | Picking the remote up wakes the screen during this time after it went off; after that, only the keys do. *Off* = keys only, *Always* = the processor never sleeps with the screen off (uses the most battery). Never on the dock. |
 | **Go quiet with Home Assistant after the screen is off for (seconds)** | 30 | After this delay, the remote stops receiving every state change and catches up the moment the screen comes on. The [TV Helper](Android-TV) pauses too *(since 1.4.1)*. `-1` = never quiet. Not applied on the dock. |
 | **Entities kept live while quiet** | none | Things the remote must react to with its screen off. "Find my remote" doesn't need to be listed. |
 | **Screen timeout** | the remote's system setting | Keeps Android's screen timeout at this value (10 s to 5 min). Also in **Settings › Display** on the remote. |
