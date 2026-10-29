@@ -47,9 +47,9 @@ One tile can combine several actions (e.g. start a Harmony activity **and** open
 | `iconPosition` | string | `top` | Where the icon sits next to the label: `top`, `bottom`, `left`, `right`. |
 | `icon_fill` | bool | `false` | The icon fills the whole tile. |
 | `tile_height` | int | `74` (`120` with `icon_fill`, `58` without any icon) | Tile height in dp. |
-| `font_size` | int | `15` (`12` under an icon) | Label size in sp (since 1.3.7). |
-| `center_last_row` | bool | `false` | Center an incomplete last row instead of aligning it left (since 1.3.7). |
-| `scenes` | list | — | The tiles, see below. An empty cell is `{ "spacer": true }` (since 1.3.7). |
+| `font_size` | int | `15` (`12` under an icon) | Label size in sp. |
+| `center_last_row` | bool | `false` | Center an incomplete last row instead of aligning it left. |
+| `scenes` | list | — | The tiles, see below. An empty cell is `{ "spacer": true }`. |
 
 If any tile has an icon, every tile of the card uses the taller icon layout, so they all have the same height.
 
@@ -66,7 +66,7 @@ If any tile has an icon, every tile of the card uses the taller icon layout, so 
 | `harmonyDevice` / `harmonyCommand` | string | A Harmony device command. |
 | `hub` | string | Which Harmony hub, if you have several. Default hub when omitted. |
 | `irDevice` / `irCommand` | string | An IR command (see [IR devices](IR-Devices)). |
-| `irCommands` / `irDelayMs` | list / number | Several commands sent one after the other (since 1.3.7), e.g. `["8", "0", "1"]` for channel 801; in the builder, commas in the command field. `irDelayMs`: gap between them (default: the device's inter-key delay, else 300 ms). |
+| `irCommands` / `irDelayMs` | list / number | Several commands sent one after the other, e.g. `["8", "0", "1"]` for channel 801; in the builder, commas in the command field. `irDelayMs`: gap between them (default: the device's inter-key delay, else 300 ms). |
 | `page` | string | Page to open. |
 | `pageMode` | string | `popup` opens `page` as a floating popup. |
 | `closePopup` | bool | Close the popup on screen. |

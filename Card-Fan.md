@@ -31,7 +31,7 @@ Other details:
 | `preset_modes` | list | from the fan | Show only these presets, in this order. |
 | `show_captions` | bool | `true` | `false` hides the captions above the chip rows. |
 
-> In the **step** layout, `step` is sent as `percentage_step` to `fan.increase_speed` / `decrease_speed` *(since 1.2.9; it was ignored before)*. Without it, the fan's own step is used.
+> In the **step** layout, `step` is sent as `percentage_step` to `fan.increase_speed` / `decrease_speed`. Without it, the fan's own step is used.
 
 ## 📄 JSON Configuration Example
 

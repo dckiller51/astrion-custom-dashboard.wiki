@@ -17,9 +17,9 @@ Pick an option of an `input_select.*` or `select.*` entity: a video output, a sc
   - **default**: icon + name/state, the menu full-width below (Mushroom's look);
   - **horizontal**: everything on one row, the menu on the right;
   - **vertical**: icon, name, state and menu centred and stacked, for a narrow column of a [Row](Card-Row);
-  - **dropdown** *(since 1.2.9)*: just the menu, full width, no icon or name. Compact, for a list of choices.
-- **Text size** of the current option and of the menu *(since 1.2.9)*.
-- **Icon colour** of your choice. The rest follows your dashboard [theme](Builder) *(since 1.2.9)*.
+  - **dropdown**: just the menu, full width, no icon or name. Compact, for a list of choices.
+- **Text size** of the current option and of the menu.
+- **Icon colour** of your choice. The rest follows your dashboard [theme](Builder).
 
 ## ⚙️ Options Reference
 

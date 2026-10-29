@@ -53,5 +53,5 @@ Tapping a light tile in the simulator **turns the light on**; an Activity tile *
 ## See also
 
 - [Several remotes](Multiple-Remotes)
-- [Builder: undo and version history](Builder#undo-and-version-history-since-130)
+- [Builder: undo and version history](Builder#undo-and-version-history)
 - [Home Assistant integration](HA-Integration) (entities, Activities and events of each remote, a different project from this add-on)

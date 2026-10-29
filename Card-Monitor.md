@@ -11,11 +11,11 @@ A read-only list of values: temperatures, humidity, power use, the audio format 
 - **Any entity**: each row shows its state plus its `unit_of_measurement`, e.g. `21.5 °C`, `340 W`.
 - An entity that is `unknown` or `unavailable` shows **—**.
 - **Optional title** at the top.
-- **Long text values** (an AVR's *Dolby Atmos 5.1.2 / 4K HDR10*…), two options *(since 1.2.8)*:
+- **Long text values** (an AVR's *Dolby Atmos 5.1.2 / 4K HDR10*…), two options:
   - **vertical layout**: the name on top, the value on its own full-width line;
   - **scrolling**: the value stays on one line and scrolls instead of wrapping.
 - Light on purpose: no history graph, just the current value.
-- Full builder form *(since 1.2.8)*: add, rename and reorder rows without touching the JSON. Options you set by hand in the JSON are kept when you edit the card.
+- Full builder form: add, rename and reorder rows without touching the JSON. Options you set by hand in the JSON are kept when you edit the card.
 
 ## ⚙️ Options Reference
 

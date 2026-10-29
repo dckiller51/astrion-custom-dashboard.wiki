@@ -15,19 +15,19 @@ The builder follows your browser's language: English, French, German, Italian or
 - **Left: the settings**, in numbered sections.
 - **Right: the preview**, with the page tabs on top and the remote's screen and keys below. Tap the screen to edit at full size.
 
-The header shows the **installed** version, then the latest **official** release and, with **Also the beta** ticked, the latest **beta**. Each one says how it compares with the installed version *(since 1.4.0)*: **✅ installed**, **⬆️** with an install button when it's newer, or *older than the installed version*. On a beta, the official release is often older: nothing to install.
+The header shows the **installed** version, then the latest **official** release and, with **Beta** ticked, the latest **beta**. Each one says how it compares with the installed version: **✅ installed**, **⬆️** with an install button when it's newer, or *older than the installed version*. On a beta, the official release is often older: nothing to install.
 
-While the remote sends your dashboard, a **Loading…** screen blocks editing *(since 1.4.0)*: a change made before it arrives would be lost. **Save to device** sits in the preview's header, which stays on screen while you scroll *(since 1.4.0)*.
+While the remote sends your dashboard, a **Loading…** screen blocks editing: a change made before it arrives would be lost. **Save to device** sits in the preview's header, which stays on screen while you scroll.
 
 ## Pages
 
 In the preview:
 
-- **Page tabs**: click a tab to show that page. **Drag** tabs to reorder pages. ⚙ opens the page settings.
+- **Page tabs**: click a tab to show that page. **Drag** tabs to reorder pages. **✎** on the selected tab opens the page settings *(⚙ before 1.4.1)*.
 - **+** (right of the tabs) adds a page.
 - **🏠** marks the **start page**, shown when the remote boots.
 
-### Page settings (⚙)
+### Page settings (✎)
 
 | Setting | What it does |
 | :--- | :--- |
@@ -37,7 +37,7 @@ In the preview:
 | **Linked page** + **How it opens** | Swiping **up** from the page dots opens another page, full screen or as a **popup** over the current one. Handy for a "more controls" page. |
 | **Auto-open when this entity's state is…** | Jumps to this page (or pops it up) when an entity changes, e.g. a doorbell. **…and auto-close when** closes it again. |
 | **Hide unless this Activity is running** | The page's dot only appears while that [Activity](Activities) is on. **Hide completely** also skips it when swiping. |
-| **Opened as a popup by a tile or a key** | Ticked by itself *(since 1.3.2)* when a tile, a button or a [hotkey](Hotkeys) opens this page as a popup. Tick it yourself if something else does. |
+| **Opened as a popup by a tile or a key** | Ticked by itself when a tile, a button or a [hotkey](Hotkeys) opens this page as a popup. Tick it yourself if something else does. |
 | **Popup size & position** | Width, height (% of screen) and position, used whenever this page opens as a popup: linked page, auto-open, a tile, or a [hotkey](Hotkeys). |
 | **Delete page** | Removes the page and everything on it. You're asked to confirm. |
 
@@ -49,7 +49,7 @@ In the preview:
 
 Each card type has its own form, and its own wiki page in the sidebar. Entities are picked from the [device catalogue](Web-Page#home-assistant) you set up on the web page, so you choose names, not raw ids.
 
-Card types are grouped: **Common**, **Media**, **Grids**, **Remotes**, **Home & layout**. *Since 1.2.9* every card type has its own form; **Advanced (raw options)** only holds *Other / custom type…*, where you type a card's type and options as JSON. A [Row](Card-Row)'s cards are edited with the same forms, one after the other.
+Card types are grouped: **Common**, **Media**, **Grids**, **Remotes**, **Home & layout**. Every card type has its own form; **Advanced (raw options)** only holds *Other / custom type…*, where you type a card's type and options as JSON. A [Row](Card-Row)'s cards are edited with the same forms, one after the other.
 
 ## The sections on the left
 
@@ -66,11 +66,11 @@ Card types are grouped: **Common**, **Media**, **Grids**, **Remotes**, **Home & 
 ## Saving
 
 - **Save to device** (next to *Preview*, or under the JSON): the remote reloads the dashboard right away. Nothing else to do. Add a **note** in the field under the JSON (*"new Apple TV page"*) to find this version later.
-- **In a card's editor**, **Save changes** saves the **card**. In a scene or button grid, a scene or button you filled in is only in the card once you click **+ Add … to this card**. Forgot? Since 1.4.0, **Save changes** asks whether to add it first. While you edit one, its **Save** button is green and **Cancel edit** red.
-- **Entities renamed or added in Home Assistant**: the builder re-reads them from Home Assistant when it opens *(since 1.4.0)*. Already open? **🔄** above the preview reloads them.
+- **In a card's editor**, **Save changes** saves the **card**. In a scene or button grid, a scene or button you filled in is only in the card once you click **+ Add … to this card**. Forgot? **Save changes** asks whether to add it first. While you edit one, its **Save** button is green and **Cancel edit** red.
+- **Entities renamed or added in Home Assistant**: the builder re-reads them from Home Assistant when it opens. Already open? **🔄** above the preview reloads them.
 - **Download dashboard.json**: keep a copy, or edit it by hand. The [web page](Web-Page) can restore it later.
 
-## Undo and version history *(since 1.3.0)*
+## Undo and version history
 
 **Undo / redo**: **↶ ↷** above the preview, or **Ctrl+Z** / **Ctrl+Y** (Ctrl+Shift+Z) outside a text field. Every change can be undone: a card, a hotkey, the theme, an Activity… Quick changes in a row (typing a colour, moving a slider) count as one step. It works before saving, and after too: undo, then **Save to device** again.
 
@@ -91,7 +91,7 @@ A change made outside the web page (a setting changed on the remote, a file copi
 
 Sends from the [Astrion Config Manager](Astrion-Config-Manager) add-on are kept in this history too.
 
-**Direct links** *(since 1.3.1)*: `http://<remote-ip>:8080/builder/#page=Living%20room` opens the builder on that page, `…&card=2` on that card's form, `#activity=watch_tv` on an Activity, `#hotkeys` on the keys, `#history` on the history. Handy in a bookmark, or from tools: see [Web API](Web-API#opening-the-builder-at-the-right-place-131).
+**Direct links**: `http://<remote-ip>:8080/builder/#page=Living%20room` opens the builder on that page, `…&card=2` on that card's form, `#activity=watch_tv` on an Activity, `#hotkeys` on the keys, `#history` on the history. Handy in a bookmark, or from tools: see [Web API](Web-API#opening-the-builder-at-the-right-place-131).
 
 ## Tips
 

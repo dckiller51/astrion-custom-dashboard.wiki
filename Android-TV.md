@@ -1,4 +1,4 @@
-> **Beta (since 1.3.6).** Tested on an NVIDIA SHIELD so far. Tell us how it goes with your TV.
+> **Beta.** Tested on an NVIDIA SHIELD so far. Tell us how it goes with your TV.
 
 Astrion can **pair with an Android TV or Google TV directly**, like the Google TV app on a phone: no Home Assistant, no ADB, no Harmony hub. You get the remote keys, app launching, power, and the TV's state (on/off, current app, volume).
 

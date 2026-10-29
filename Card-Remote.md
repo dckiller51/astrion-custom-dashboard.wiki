@@ -30,13 +30,13 @@ A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typica
 
 - Header with the TV's name and a **power** button.
 - **D-pad** with OK, then **Back**, **Home** and **Menu**.
-- **Volume row** *(since 1.2.9)*: − / mute / +, sent to the TV, or to another `remote` entity such as your soundbar's (`mute_entity`). Can be hidden.
-- **Now playing strip** *(since 1.3.6)*: the app in front, with the icon you gave it in the card, and a play/pause button. With a player that knows more (Cast, Plex, Kodi… from Home Assistant, set in `now_playing_entity`): title, cover and progress. Hidden while the TV is off.
-- **Playback row** *(since 1.3.6, optional)*: rewind / play-pause / fast forward.
-- **Full layout** *(since 1.3.6)*: like the Apple TV card's — large cover, title, a progress bar you drag to move in the video, −10 s / Play-Pause / +10 s (can be hidden for a bigger D-pad), app icons, and a round D-pad between back / home / menu and the volume buttons, sized to fit the screen.
-- **App shortcuts**: each launches an app on the TV (`media_player.play_media` with `media_content_type: app`) or calls any service you give it. As text buttons, two per row, or *(since 1.3.6)* as **icons** with their name: your own icon (uploaded to the remote, or a URL), or the app's initials on a colored tile.
+- **Volume row**: − / mute / +, sent to the TV, or to another `remote` entity such as your soundbar's (`mute_entity`). Can be hidden.
+- **Now playing strip**: the app in front, with the icon you gave it in the card, and a play/pause button. With a player that knows more (Cast, Plex, Kodi… from Home Assistant, set in `now_playing_entity`): title, cover and progress. Hidden while the TV is off.
+- **Playback row** *(optional)*: rewind / play-pause / fast forward.
+- **Full layout**: like the Apple TV card's — large cover, title, a progress bar you drag to move in the video, −10 s / Play-Pause / +10 s (can be hidden for a bigger D-pad), app icons, and a round D-pad between back / home / menu and the volume buttons, sized to fit the screen.
+- **App shortcuts**: each launches an app on the TV (`media_player.play_media` with `media_content_type: app`) or calls any service you give it. As text buttons, two per row, or as **icons** with their name: your own icon (uploaded to the remote, or a URL), or the app's initials on a colored tile.
 - **Every command can be renamed** with `commands`, for TVs whose `remote` entity uses other names.
-- **Builder** *(since 1.2.9)*: the app buttons are picked from a list of common Android TV apps (or any package name), the commands from the Android TV command list.
+- **Builder**: the app buttons are picked from a list of common Android TV apps (or any package name), the commands from the Android TV command list.
 
 ### ⚙️ Options Reference
 
@@ -109,7 +109,7 @@ An Apple TV remote with a touch-style clickpad, what's playing, and app shortcut
 - **Now playing** (compact and full): artwork and title. In the full layout, **drag the progress bar** to seek, when the app allows it.
 - **Buttons of your choice**, see the list below.
 - **App shortcuts** (needs a `media_player`, see `entity`): up to 5 (6 in compact). Each opens an app by its source name; shows its icon, or its initials on a colour. The full layout shows their labels.
-- The builder preview shows the layout you chose *(since 1.2.8)*.
+- The builder preview shows the layout you chose.
 
 ### ⚙️ Options Reference
 

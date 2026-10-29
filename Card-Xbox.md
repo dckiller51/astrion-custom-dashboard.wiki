@@ -1,4 +1,4 @@
-## 🎮 Xbox Card (`xbox`) *(since 1.3.7)*
+## 🎮 Xbox Card (`xbox`)
 
 The game you're playing and your counters (gamerscore, achievements…), from one of two sources you choose in the builder:
 

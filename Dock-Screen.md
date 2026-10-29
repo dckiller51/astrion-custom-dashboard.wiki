@@ -1,4 +1,4 @@
-What the remote shows while it sits on its **charging dock**. Set it in builder › **4. Dock screen**, or on the remote in **Settings › Display › Dock screen**. Both write the same setting. *(Since 1.2.4)*
+What the remote shows while it sits on its **charging dock**. Set it in builder › **4. Dock screen**, or on the remote in **Settings › Display › Dock screen**. Both write the same setting.
 
 ## The three modes
 
@@ -26,7 +26,7 @@ Black and quiet: a big thin clock, then a line with the **date**, the **weather*
 | **Brightness when idle, day** | 20 % | Backlight while dimmed or on the clock, by day… |
 | **Night** | 5 % | …and at night: when `sun.sun` is below the horizon, or 21:00 to 07:00 without Home Assistant. |
 | **Time format** | like the remote | 12 h or 24 h. |
-| **Weather** | none | A `weather.*` entity for the clock, or **Built-in weather** (`weather.astrion`, no Home Assistant needed, see [Clock & weather](Card-ClockWeather#-weather-without-home-assistant-since-132)). |
+| **Weather** | none | A `weather.*` entity for the clock, or **Built-in weather** (`weather.astrion`, no Home Assistant needed, see [Clock & weather](Card-ClockWeather#-weather-without-home-assistant)). |
 | **Show the battery level** | on | On the clock line. |
 | **Room of this remote** *(1.2.8)* | none | See *Now playing* below. |
 | **Now playing from** | any player | Which media players the clock may show. None ticked = any one that is playing. |

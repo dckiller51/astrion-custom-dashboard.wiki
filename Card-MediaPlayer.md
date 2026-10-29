@@ -19,8 +19,8 @@ Works with any Home Assistant `media_player`, and with an [Apple TV paired direc
 - **Only what the player supports** is shown: every button is checked live against the entity's `supported_features`, so a button the player can't do never appears, even if you asked for it.
 - **Artwork**: crop to fill, or show the whole image (`contain`). Use a **portrait** (2:3) tile for movie posters.
 - States are shown in the remote's language (Playing, Paused, Idle…).
-- **Music search** *(since 1.3.9)*: a **Search music** button next to **Browse**, in the full variant and in the compact one's details. Type a title, an artist, an album: the player answers as you type, and filters narrow it to artists, albums, tracks or playlists. **Tap** a result to play it now, **+** to add it to the queue, **›** to open it (an artist's albums, an album's tracks…). It uses Home Assistant's own media search, so it works with every player that offers it: **Lyrion Music Server** (Squeezebox), **Music Assistant**… Nothing to set up.
-- **Queue** *(since 1.4.0)*: a **Queue** button next to **Browse**, shown only when the player shares its queue or can clear it (see below). The list follows the player: it reloads when the track changes.
+- **Music search**: a **Search music** button next to **Browse**, in the full variant and in the compact one's details. Type a title, an artist, an album: the player answers as you type, and filters narrow it to artists, albums, tracks or playlists. **Tap** a result to play it now, **+** to add it to the queue, **›** to open it (an artist's albums, an album's tracks…). It uses Home Assistant's own media search, so it works with every player that offers it: **Lyrion Music Server** (Squeezebox), **Music Assistant**… Nothing to set up.
+- **Queue**: a **Queue** button next to **Browse**, shown only when the player shares its queue or can clear it (see below). The list follows the player: it reloads when the track changes.
 
 ### Queue: what each player shares
 
@@ -51,9 +51,9 @@ Some speakers can't search by themselves, e.g. a Sonos taken over by Music Assis
 | `artwork_fit` | string | crop | `contain` shows the whole artwork without cropping. |
 | `artwork_ratio` | string | square-ish | `portrait` (2:3) for movie and TV posters. |
 | `top_buttons` | list | — | *Full variant only.* Buttons above the artwork: `{ "name", "service", "entity_id", "data" }`. |
-| `music_search` | bool | `false` | The **Search music** button *(since 1.3.9)*. |
+| `music_search` | bool | `false` | The **Search music** button. |
 | `search_player` | string | the card's `entity_id` | The player that searches, plays the results and holds the queue. |
-| `show_queue` | bool | `true` | The **Queue** button *(since 1.4.0)*, when the player shares its queue or can clear it. |
+| `show_queue` | bool | `true` | The **Queue** button, when the player shares its queue or can clear it. |
 
 ## 📄 JSON Configuration Example
 

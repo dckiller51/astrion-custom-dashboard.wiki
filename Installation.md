@@ -70,7 +70,7 @@ http://<remote-ip>:8080
 
 - your router's list of connected devices;
 - with the cable still plugged in: `adb shell ip -f inet addr show wlan0`;
-- on the remote itself: on a new remote, the **banner at the top** of the starter page shows `http://<ip>:8080` *(since 1.2.9)*, and **Settings** (hold the **Menu** key) shows it too.
+- on the remote itself: on a new remote, the **banner at the top** of the starter page shows `http://<ip>:8080`, and **Settings** (hold the **Menu** key) shows it too.
 
 > 💡 Give the remote a **fixed IP** (DHCP reservation) in your router, so this address never changes.
 

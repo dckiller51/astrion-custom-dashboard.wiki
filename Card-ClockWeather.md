@@ -16,7 +16,7 @@ A big clock, the date, today's weather and a forecast for the next days. A good 
 
 - **Clock** from the remote itself (works even without Home Assistant), in **12 h or 24 h**, and the **date**.
 - **Current weather** from a `weather.*` entity: an icon for the condition, its name in the remote's language, the temperature.
-- **No Home Assistant?** Use the [built-in weather](#-weather-without-home-assistant-since-132): `weather.astrion`.
+- **No Home Assistant?** Use the [built-in weather](#-weather-without-home-assistant): `weather.astrion`.
 - **Forecast**: one row per day, with a bar from the minimum to the maximum temperature, like Home Assistant's clock-weather-card. Read with `weather.get_forecasts` and refreshed every 30 minutes.
 - **Today's event** *(optional)*: give a `calendar.*` entity and the card shows its event of the day on one thin line, e.g. *Dentist · 2:30 PM–3:00 PM*. Nothing shown when the next event isn't today.
 
@@ -44,7 +44,7 @@ A big clock, the date, today's weather and a forecast for the next days. A good 
 }
 ```
 
-## 🌍 Weather without Home Assistant *(since 1.3.2)*
+## 🌍 Weather without Home Assistant
 
 The remote can fetch the weather itself from **[Open-Meteo](https://open-meteo.com)**: free, no account, no key.
 

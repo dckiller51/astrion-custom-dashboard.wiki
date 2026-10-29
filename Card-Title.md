@@ -40,7 +40,7 @@ Prefix any field with `title_` (for the title) or `subtitle_` (for the subtitle)
 | `…_activityId` (+ `…_hub`) | Start a Harmony activity. |
 | `…_harmonyDevice` + `…_harmonyCommand` (+ `…_hub`) | Send a Harmony command. |
 | `…_irDevice` + `…_irCommand` | Send an IR command. |
-| `…_irCommands` (+ `…_irDelayMs`) | Several IR commands in a row, e.g. `["8", "0", "1"]` (since 1.3.7). |
+| `…_irCommands` (+ `…_irDelayMs`) | Several IR commands in a row, e.g. `["8", "0", "1"]`. |
 
 ## 📄 JSON Configuration Example
 

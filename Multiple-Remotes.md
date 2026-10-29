@@ -1,4 +1,4 @@
-One remote per room works well. Each remote is independent, but they can share the same devices and the same Home Assistant, and Home Assistant can tell them apart. *(Since 1.2.7)*
+One remote per room works well. Each remote is independent, but they can share the same devices and the same Home Assistant, and Home Assistant can tell them apart.
 
 ## Each remote has an identity
 
@@ -55,7 +55,7 @@ With the integration, `astrion_event` also carries the Home Assistant **device_i
 
 ## The dock clock in each room
 
-On the [dock screen](Dock-Screen), "Now playing" can follow the Activity running in **the remote's own room** *(since 1.2.8)*. Set **Room of this remote** in builder › *4. Dock screen*. The bedroom remote then never shows what's playing in the living room. Give each Activity its content source in the Activity wizard's last step.
+On the [dock screen](Dock-Screen), "Now playing" can follow the Activity running in **the remote's own room**. Set **Room of this remote** in builder › *4. Dock screen*. The bedroom remote then never shows what's playing in the living room. Give each Activity its content source in the Activity wizard's last step.
 
 ## Changing or replacing a remote
 

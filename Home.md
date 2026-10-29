@@ -46,4 +46,4 @@ The builder writes `dashboard.json` for you. If you prefer editing it by hand, t
 2. Search the [issues](https://github.com/dckiller51/astrion-custom-dashboard/issues), or open a new one. Include your app version and, if you can, the logs from `http://<remote-ip>:8080/logs`.
 3. Come and chat on [Discord](https://discord.gg/jqsSAAXSxB): questions, ideas, beta news.
 
-> 💡 Features marked **"Since 1.2.x"** in a page need at least that version. The version you run is shown in the remote's Settings › About and on its web page.
+> 💡 Everything here is in the current official release. A feature marked **"since 1.4.x"** is newer: it is in the beta until the next official release. The version you run is shown in the remote's Settings › About and on its web page.

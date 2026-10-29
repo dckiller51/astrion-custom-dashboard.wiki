@@ -32,7 +32,7 @@ In the [builder](Builder), **2. Activities › + New Activity**. A wizard guides
    - **Keep this device on when switching to another Activity** *(1.3.5+)*: a setting of the device, shared by every Activity that uses it. For a TV that Home Assistant sees as two entities (Bravia for power and HDMI, Android TV / ADB for the apps), tick it on the Android TV one: going from Netflix back to Watch TV won't switch the TV off through it. "Off" still switches it off if the box above is ticked;
    - **Delay** after power on, for slow TVs.
 5. **Volume**: which device the VOLUME / MUTE keys control while this Activity runs, and its commands.
-6. **Review**, plus **Now playing on the dock clock**: the device whose title and artwork the [dock screen](Dock-Screen) shows *(since 1.2.8)*. Then **Save Activity**.
+6. **Review**, plus **Now playing on the dock clock**: the device whose title and artwork the [dock screen](Dock-Screen) shows. Then **Save Activity**.
 
 ### Putting it on the dashboard
 
@@ -73,7 +73,7 @@ Every device with **Power off when this Activity ends** ticked is turned off; th
 
 ## Pages that follow the Activity
 
-In a page's settings (⚙ in the builder):
+In a page's settings (✎ on the page's tab in the builder):
 
 - **Hide unless this Activity is running**: the page's dot appears only while the Activity runs. Tick **Hide completely** to also skip it when swiping, and leave it automatically when the Activity stops.
 - A hotkey **Return to current Activity** jumps to the page of whatever runs in a room.
@@ -84,7 +84,7 @@ On a scene_grid tile with **Track as Activity**:
 
 - **Room**: required.
 - **Devices** (optional): the catalogue ids of the devices this tile turns on. A later composed Activity in the same room then knows they're already on and won't toggle them needlessly. Useful for Harmony activities, whose devices Astrion can't see.
-- **Now playing on the dock clock** (optional, *since 1.2.8*).
+- **Now playing on the dock clock** (optional).
 
 Hotkeys can be tracked too, in the JSON: `"track": true`, `"room": "Living room"`.
 

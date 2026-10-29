@@ -12,7 +12,7 @@ Step-by-step guides for common setups. Each recipe says what to click in the [bu
 
 ## Open an AV popup with one key
 
-*Since 1.2.8.* A long press on **Menu** floats your "AV" page over whatever you're doing. Press it again to close.
+A long press on **Menu** floats your "AV" page over whatever you're doing. Press it again to close.
 
 1. ⚙ on the **AV** page › **Popup size & position**: e.g. 90 % × 60 %, bottom.
 2. **1. Hotkeys**: scope *Global*, *Long press*, key **Menu (MAIN)**, action **Go to page** › **AV**, tick **Open as a popup** › *Add hotkey*.

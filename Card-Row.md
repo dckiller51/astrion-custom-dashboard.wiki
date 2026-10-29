@@ -2,7 +2,7 @@
 
 Puts several cards **side by side** on one line, each taking the same width. Two switches, two blinds, a light next to a fan…
 
-In the builder *(since 1.2.9)*: **+ Add a card to the row** opens the normal card form; its button **Save in the row** puts the card back in the row, and **✕ Close** returns to the row. ✎ edits a card of the row, ↑ ↓ reorder them.
+In the builder: **+ Add a card to the row** opens the normal card form; its button **Save in the row** puts the card back in the row, and **✕ Close** returns to the row. ✎ edits a card of the row, ↑ ↓ reorder them.
 
 ## 📸 Preview
 

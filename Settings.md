@@ -19,7 +19,7 @@ The remote's own **Settings** panel: brightness, screen timeout, Wi-Fi, language
 
 ## Opening it
 
-**Hold the Menu key** (long press on MAIN). *(Since 1.2.9)* this works out of the box: as long as no hotkey of your dashboard opens Settings and Menu's long press isn't used for something else, the remote binds it by itself.
+**Hold the Menu key** (long press on MAIN). This works out of the box: as long as no hotkey of your dashboard opens Settings and Menu's long press isn't used for something else, the remote binds it by itself.
 
 You can also choose another key: builder › **1. Hotkeys** › Action **Open overlay** › **Settings** (see [Hotkeys](Hotkeys)). Once a hotkey opens Settings, the automatic Menu long press is no longer added.
 
@@ -67,9 +67,9 @@ The panel shows a short summary next to each group. Tap one to open it.
 - **Remote ID**, **Version**, **Channel** (official or beta) and **Update**.
 - **Device**, **Battery**, **IP address**, **Package**, **Project** link.
 - **Logs**: where to download them (`http://<remote-ip>:8080/logs`).
-- **Save the log on the remote** *(since 1.3.8)*: writes the log to `astrion/logs/` on the remote (the last 5 are kept), for when the web page doesn't answer. Get the file over USB or with a file manager. The log also starts with the network as the remote sees it: Wi-Fi signal, speed and band, IP, gateway, DNS, and whether Android sees internet.
+- **Save the log on the remote**: writes the log to `astrion/logs/` on the remote (the last 5 are kept), for when the web page doesn't answer. Get the file over USB or with a file manager. The log also starts with the network as the remote sees it: Wi-Fi signal, speed and band, IP, gateway, DNS, and whether Android sees internet.
 - **Reload dashboard**: re-reads `dashboard.json`.
-- **Restart the app**: it saves the log to `astrion/logs/` first *(since 1.3.9)*, so a problem that made you restart can still be looked at.
+- **Restart the app**: it saves the log to `astrion/logs/` first, so a problem that made you restart can still be looked at.
 
 ### Android system
 
@@ -77,4 +77,4 @@ Opens Android's own settings.
 
 ## Update available
 
-When a new version is out, a line at the top of Settings says so (*Update available: v1.x.y*). Tap it to install. Beta users see *Beta available*. See [Updates & beta](Updates-and-Beta).
+When a new version is out, a line at the top of Settings says so (*Update available: v1.x.y*). Tap it to install: the line shows the download's progress (*Downloading the update… 42%*), then Android's install screen opens. Tap **once**: more taps are ignored while it downloads *(since 1.4.1; before, several taps could give "App not installed")*. Beta users see *Beta available*. See [Updates & beta](Updates-and-Beta).

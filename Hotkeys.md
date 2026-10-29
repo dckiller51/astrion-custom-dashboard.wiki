@@ -24,13 +24,13 @@ Hover a key on the remote picture in the builder's preview to see its name.
 3. **Physical key**.
 4. **Action** (see below), then **Add hotkey**, then **Save to device**.
 
-The preview lists the hotkeys active on the page you're looking at (⚡): only the ones that really apply. A global key that this page overrides isn't listed *(since 1.4.0)*.
+The preview lists the hotkeys active on the page you're looking at (⚡): only the ones that really apply. A global key that this page overrides isn't listed.
 
 ## Actions
 
 | Action | What it does |
 | :--- | :--- |
-| **Go to page** | Jumps to a page. Tick **Open as a popup** to float the page over the current one instead; press the key again to close it. *(Since 1.2.8)* |
+| **Go to page** | Jumps to a page. Tick **Open as a popup** to float the page over the current one instead; press the key again to close it. |
 | **Open overlay** | Opens **Settings** or **Active Activities**. Give Settings a key: it's the only way to open it on the remote. |
 | **Return to current Activity** | Jumps to the page of whatever Activity is running in a room. |
 | **Turn off a room's Activity** | The Harmony-style "Off": stops the room's [Activity](Activities). `*` stops every room. |
@@ -48,7 +48,7 @@ The preview lists the hotkeys active on the page you're looking at (⚡): only t
 
 ## Examples
 
-Long press on Menu opens Settings, on every page (*since 1.2.9* the remote adds this one by itself when no hotkey opens Settings):
+Long press on Menu opens Settings, on every page (the remote adds this one by itself when no hotkey opens Settings):
 
 ```json
 "longHotkeys": [
@@ -56,7 +56,7 @@ Long press on Menu opens Settings, on every page (*since 1.2.9* the remote adds 
 ]
 ```
 
-Long press on Menu opens the "AV" page as a popup *(since 1.2.8)*:
+Long press on Menu opens the "AV" page as a popup:
 
 ```json
 { "key": "MAIN", "page": "AV", "pageMode": "popup" }

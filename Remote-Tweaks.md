@@ -4,7 +4,7 @@ Optional system tweaks for the HA100, installed once with adb:
 
 - **adb over Wi-Fi at every boot**, so you no longer need the USB cable to install an update or take a log. Only **your computer** can use it.
 - **Wi-Fi power save off**: the remote answers much faster on the network. On a test remote, ping went from **40–50 ms to 11 ms**. Home Assistant, Apple TV, Android TV and the web page all feel quicker.
-- **Wake keys** *(optional, since 1.4.0)*: with the screen off, the **first key press works** instead of only waking the screen. See [below](#wake-keys-the-first-press-works).
+- **Wake keys** *(optional)*: with the screen off, the **first key press works** instead of only waking the screen. See [below](#wake-keys-the-first-press-works).
 
 They are **not** part of the app: they are small system files. Everything here can be undone, see [Remove](#remove).
 
@@ -109,7 +109,7 @@ A held key is replayed as one short press.
 
 ## `adb connect` fails (timeout, error 10060)
 
-The firewall doesn't know this computer. Most often: the **remote's** IP was given to `--adb-allow` instead of the **computer's** (since 1.4.0, `install.sh` refuses it). Plug the USB cable back in and run step 3 and 4 again with the computer's IP (Windows: `ipconfig`, "IPv4 Address"). USB adb always works.
+The firewall doesn't know this computer. Most often: the **remote's** IP was given to `--adb-allow` instead of the **computer's** (`install.sh` refuses it). Plug the USB cable back in and run step 3 and 4 again with the computer's IP (Windows: `ipconfig`, "IPv4 Address"). USB adb always works.
 
 ## Change the allowed computers
 

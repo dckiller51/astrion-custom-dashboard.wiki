@@ -3,10 +3,10 @@ Can't find your answer? Ask on [GitHub issues](https://github.com/dckiller51/ast
 ## Getting started
 
 **How do I open the Settings?**
-**Hold the Menu key.** *(Since 1.2.9)* the remote does it by itself when no hotkey of yours opens Settings. You can pick another key in builder › *1. Hotkeys* › action **Open overlay › Settings**. Swiping down from the top opens *Active Activities* instead. See [Settings](Settings).
+**Hold the Menu key.** The remote does it by itself when no hotkey of yours opens Settings. You can pick another key in builder › *1. Hotkeys* › action **Open overlay › Settings**. Swiping down from the top opens *Active Activities* instead. See [Settings](Settings).
 
 **What's the remote's address?**
-Remote: on a new remote (starter page) or when Home Assistant can't be reached, the **banner at the top** shows it *(since 1.2.9)*; otherwise **Settings › Connections** (IP address) or **Settings › Web configuration**. Otherwise look in your router's device list. Then open `http://<ip>:8080`. Give the remote a fixed IP in your router.
+Remote: on a new remote (starter page) or when Home Assistant can't be reached, the **banner at the top** shows it; otherwise **Settings › Connections** (IP address) or **Settings › Web configuration**. Otherwise look in your router's device list. Then open `http://<ip>:8080`. Give the remote a fixed IP in your router.
 
 **Do I need Home Assistant?**
 No. Harmony, the built-in IR blaster, IR extenders and Apple TV all work without it. Home Assistant adds every other kind of device.
@@ -54,10 +54,10 @@ Restore your last backup: web page › **Backup & restore**. Download a full bac
 Open the builder **from the remote** (`http://<remote-ip>:8080/builder/`), not a saved copy, and check that Home Assistant is connected.
 
 **I renamed an entity in Home Assistant and the builder still shows the old name**
-Since 1.4.0 the builder re-reads every entity from Home Assistant when it opens; if it's already open, click **🔄** above the preview. Cards still pointing at the old entity ID must be edited to the new one.
+The builder re-reads every entity from Home Assistant when it opens; if it's already open, click **🔄** above the preview. Cards still pointing at the old entity ID must be edited to the new one.
 
 **My changes to a grid weren't saved**
-In a scene or button grid, click **+ Add … to this card** for each scene or button, then **Save changes**, then **Save to device**. Since 1.4.0, **Save changes** offers to add a forgotten one.
+In a scene or button grid, click **+ Add … to this card** for each scene or button, then **Save changes**, then **Save to device**. **Save changes** offers to add a forgotten one.
 
 **A page doesn't appear when I swipe**
 It's probably set to *Hide unless this Activity is running* (page settings ⚙). See [Builder](Builder#page-settings-).

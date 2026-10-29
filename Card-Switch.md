@@ -19,7 +19,7 @@ For a light with brightness and colour, use the [Light card](Card-Light) instead
 - **Tap anywhere** on the tile: calls `<domain>.toggle` on the entity.
 - **Name and state** (*On* / *Off*, in the remote's language).
 - **Colour when on**: the whole tile takes the `on_color` background, green by default. A dark red for a heater, a blue for a fan…
-- **Icon**: power (default), heater, fan or bulb, or one of your **PNG icons** *(since 1.2.9)*.
+- **Icon**: power (default), heater, fan or bulb, or one of your **PNG icons**.
 
 ## ⚙️ Options Reference
 

@@ -16,7 +16,7 @@ A grid of smaller buttons, each firing any action: a Home Assistant service, a H
 - **Close the popup** after the press: ideal for an *Inputs* page opened as a popup.
 - **Active state**: colour or outline a button while an entity has a given state, e.g. the current source.
 - **Icons**, above, below, left or right of the label.
-- **Size and placement** *(since 1.3.7)*: bigger buttons and text (`tile_height`, `font_size`), **empty cells** to place buttons where you want, and a centred last row. In the builder: the card's size fields and **+ Empty cell**.
+- **Size and placement**: bigger buttons and text (`tile_height`, `font_size`), **empty cells** to place buttons where you want, and a centred last row. In the builder: the card's size fields and **+ Empty cell**.
 
 ### Scene grid or button grid?
 
@@ -36,11 +36,11 @@ A grid of smaller buttons, each firing any action: a Home Assistant service, a H
 | `type` | string | — | `button_grid` |
 | `columns` | int | `3` | Buttons per row. |
 | `iconPosition` | string | `top` | `top`, `bottom`, `left`, `right`. |
-| `show_labels` | bool | `true` | `false`: a button with an icon shows only the icon; buttons without one keep their name (since 1.4.0). The name stays as the icon's description. |
-| `tile_height` | int | `48` (`68` with an icon above) | Button height in dp (since 1.3.7). |
-| `font_size` | int | `15` (`12` under an icon) | Label size in sp (since 1.3.7). |
-| `center_last_row` | bool | `false` | Center an incomplete last row instead of aligning it left (since 1.3.7). |
-| `buttons` | list | — | The buttons, see below. An empty cell is `{ "spacer": true }` (since 1.3.7). |
+| `show_labels` | bool | `true` | `false`: a button with an icon shows only the icon; buttons without one keep their name. The name stays as the icon's description. |
+| `tile_height` | int | `48` (`68` with an icon above) | Button height in dp. |
+| `font_size` | int | `15` (`12` under an icon) | Label size in sp. |
+| `center_last_row` | bool | `false` | Center an incomplete last row instead of aligning it left. |
+| `buttons` | list | — | The buttons, see below. An empty cell is `{ "spacer": true }`. |
 
 ### Each button (`buttons[]`)
 
@@ -55,10 +55,11 @@ A grid of smaller buttons, each firing any action: a Home Assistant service, a H
 | `activityId` | string | A Harmony activity to start. |
 | `hub` | string | Which Harmony hub, if you have several. |
 | `irDevice` / `irCommand` | string | An IR command (see [IR devices](IR-Devices)). |
-| `irCommands` / `irDelayMs` | list / number | Several commands sent one after the other (since 1.3.7), e.g. `["8", "0", "1"]` for channel 801; in the builder, commas in the command field. `irDelayMs`: gap between them (default: the device's inter-key delay, else 300 ms). |
+| `irCommands` / `irDelayMs` | list / number | Several commands sent one after the other, e.g. `["8", "0", "1"]` for channel 801; in the builder, commas in the command field. `irDelayMs`: gap between them (default: the device's inter-key delay, else 300 ms). |
 | `stopActivity` | string | Turn off the Activity of this room, or `*`. |
 | `closePopup` | bool | Close the popup on screen after the press. |
 | `long_press` | object | A second action on hold, same fields as a [scene grid tile](Card-SceneGrid#each-tile-scenes). |
+| `long_press_only` | bool | `true`: a tap does nothing, **holding** sends the button's action (since 1.4.1). For a key you don't want to press by mistake, e.g. **Record** next to a number pad. Builder: *Only on a long press*. `long_press` is then not used. |
 | `state_entity` | string | Entity to watch for the active state. |
 | `state_value` | string or list | State(s) that count as active. |
 | `active_color` | string | Button colour while active. |

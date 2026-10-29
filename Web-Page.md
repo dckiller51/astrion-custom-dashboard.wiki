@@ -18,7 +18,7 @@ Below, one tile per kind of device, each with a count (e.g. *3 devices*, *1 hub*
 | **IR Extenders** | Network IR blasters, for devices the remote can't see |
 | **Apple TV** | Apple TVs paired directly over the network |
 | **Android TV** | Android TVs / Google TVs paired directly over the network *(1.3.6+)* |
-| **Weather** | Your town, for the built-in weather without Home Assistant *(since 1.3.2)* |
+| **Weather** | Your town, for the built-in weather without Home Assistant |
 
 At the bottom: **Backup & restore** · **IR database** · **Icons** · **Find my remote** · **Dashboard builder**.
 
@@ -65,7 +65,7 @@ Network IR blasters ([astrion-ir-extender](https://github.com/dckiller51/astrion
 
 Each Apple TV becomes a `media_player.appletv_…` entity that cards, hotkeys and Activities can use, without Home Assistant. See [Apple TV (direct)](Apple-TV).
 
-## Android TV *(since 1.3.6)*
+## Android TV
 
 **+ Add Android TV** searches your network, or takes the TV's IP address:
 
@@ -74,21 +74,21 @@ Each Apple TV becomes a `media_player.appletv_…` entity that cards, hotkeys an
 
 Each TV becomes a `media_player.androidtv_…` and a `remote.androidtv_…` entity that the TV remote card, other cards, hotkeys and Activities can use, without Home Assistant. See [Android TV (direct)](Android-TV).
 
-## Weather *(since 1.3.2)*
+## Weather
 
 The remote can fetch the weather itself from [Open-Meteo](https://open-meteo.com), with no Home Assistant and no account. Type your town or postcode, **Search**, pick it in the list: it's saved right away. Choose the forecast (**Automatic**, 7 days, or **Météo-France**, 4 days) and °C or °F.
 
-The remote then publishes `weather.astrion`: in the builder, pick **Built-in weather** in a [clock & weather card](Card-ClockWeather#-weather-without-home-assistant-since-132) or the [dock screen](Dock-Screen).
+The remote then publishes `weather.astrion`: in the builder, pick **Built-in weather** in a [clock & weather card](Card-ClockWeather#-weather-without-home-assistant) or the [dock screen](Dock-Screen).
 
 ## Backup and restore
 
 Open **Backup & restore**:
 
-- **Full backup of the remote** *(since 1.3.9)*: one `.zip` with **everything** on the remote: the Home Assistant connection (address, token, webhook), Harmony hubs, IR extenders, Apple TV and Android TV pairings (no need to pair again), the remote's name and every setting, the Activities' device states, `dashboard.json`, icons, IR database and floor plan. Logs are left out. **Keep one before updating the firmware**: a reflash wipes the remote, and restoring this file brings it back as it was. It holds your Home Assistant token and pairing keys: keep it private.
+- **Full backup of the remote**: one `.zip` with **everything** on the remote: the Home Assistant connection (address, token, webhook), Harmony hubs, IR extenders, Apple TV and Android TV pairings (no need to pair again), the remote's name and every setting, the Activities' device states, `dashboard.json`, icons, IR database and floor plan. Logs are left out. **Keep one before updating the firmware**: a reflash wipes the remote, and restoring this file brings it back as it was. It holds your Home Assistant token and pairing keys: keep it private.
 - **Dashboard only**: `dashboard.json`, the pages, cards, hotkeys, Activities, theme and device catalogue.
 - **Restore a backup**: pick a `.zip` (full backup: everything is replaced, then the app restarts) or a `dashboard.json` (the dashboard only).
 
-> 💡 Download a backup before any big change. *Since 1.3.0* the remote also keeps every saved version: **Version history** opens the list in the [builder](Builder#undo-and-version-history-since-130).
+> 💡 Download a backup before any big change. The remote also keeps every saved version: **Version history** opens the list in the [builder](Builder#undo-and-version-history).
 
 The Home Assistant token and hub settings are only in the **full** backup, not in `dashboard.json`.
 
@@ -98,7 +98,7 @@ Category / brand / model files for the IR device picker. Choose your device in t
 
 ## Icons
 
-Upload PNG (or JPEG/WebP) icons for your tiles and buttons: pick **several at once** *(since 1.4.0)*, e.g. every channel logo for a set-top box. In the builder, click **Choose…** next to an icon field to use them. Deleting an icon warns you if `dashboard.json` still uses it.
+Upload PNG (or JPEG/WebP) icons for your tiles and buttons: pick **several at once**, e.g. every channel logo for a set-top box. In the builder, click **Choose…** next to an icon field to use them. Deleting an icon warns you if `dashboard.json` still uses it.
 
 ## Find my remote
 

@@ -2,7 +2,7 @@
 
 A **floor plan** of your home with buttons placed on it: tap a lamp on the plan to switch it. It can also show your **robot vacuum** where it is, and the people detected by an **mmWave radar** (e.g. LD2450).
 
-In the builder *(since 1.2.9)*: pick the plan among your icons, add buttons, and — when the builder is opened from the remote — **click the plan** to place the selected button. The vacuum and radar blocks are under *Advanced*, as JSON.
+In the builder: pick the plan among your icons, add buttons, and — when the builder is opened from the remote — **click the plan** to place the selected button. The vacuum and radar blocks are under *Advanced*, as JSON.
 
 ## 📸 Preview
 
