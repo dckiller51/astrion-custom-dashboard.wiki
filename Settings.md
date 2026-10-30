@@ -50,7 +50,7 @@ The panel shows a short summary next to each group. Tap one to open it.
 ### Web configuration
 
 - **Local config server**: turns the remote's [web page](Web-Page) on or off. Turning it off also disables the builder, icon uploads and backups. Turn it back on here to reconfigure.
-- Shows the address, e.g. `http://192.168.1.50:8080`.
+- Shows the address, e.g. `http://192.168.1.50:8080`, and a **QR code** of it *(since 1.4.3)*: scan it with your phone's camera to open the web page without typing anything.
 
 ### Sound & touch
 

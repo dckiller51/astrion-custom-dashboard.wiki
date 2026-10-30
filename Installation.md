@@ -74,6 +74,14 @@ http://<remote-ip>:8080
 
 > 💡 Give the remote a **fixed IP** (DHCP reservation) in your router, so this address never changes.
 
+**From a phone** *(since 1.4.3)*:
+
+1. On the remote, open **Settings** (hold the **Menu** key) › **Web configuration**.
+2. Scan the **QR code** with the phone's camera: the web page opens.
+3. In the browser's menu, choose **Add to Home screen**: an **Astrion** icon opens the page next time.
+
+> On Android, Chrome opens that icon in a browser tab: a full-screen app needs HTTPS, which the remote's local page doesn't have. On an iPhone, Safari usually opens it full screen.
+
 ## 6. Connect your devices
 
 On the web page (more in [The remote's web page](Web-Page)):

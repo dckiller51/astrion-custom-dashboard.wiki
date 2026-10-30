@@ -21,6 +21,18 @@ Every tile, hotkey and Activity using that device now goes through the extender.
 
 > **Current limit**: only devices referenced from the **IR database** can use an extender. Hand-pasted codes always use the remote's own blaster.
 
+## Extenders with several IR outputs *(since 1.4.3)*
+
+Some extenders have more than one IR output. The **KinCony KC868-AGv3** (ready-made box, about €55 with two IR cables) has three: its **built-in IR LEDs**, plus **two extension cables** whose emitter you stick on a device inside a closed cabinet.
+
+1. Flash it with the astrion-ir-extender firmware for this box (`astrion-ir-extender-kc868-agv3`, see the project page).
+2. On **IR Extenders**, add it as usual and set **IR outputs** to **3: KinCony KC868-AGv3**.
+3. On **IR Devices**, edit each device › pick this extender › **IR output**: **Built-in IR LEDs**, **Extension cable 1** or **Extension cable 2**.
+
+Each device's commands then leave from the right output. The output is sent to the extender as `/pronto?out=N`: an extender with a single output ignores it.
+
+> The KC868-AGv3 firmware is new and still being tested on a real box.
+
 ## Tips
 
 - Give the extender a **fixed IP**, or use its hostname.
@@ -34,3 +46,5 @@ Every tile, hotkey and Activity using that device now goes through the extender.
 | "Another extender already uses that MAC address" | You added it twice: edit the existing one instead. |
 | Nothing happens | Can the remote reach the extender's IP? Is the device set to use this extender? Is it an IR-database device? |
 | Works from the extender's page, not from Astrion | Check the remote's logs (`http://<remote-ip>:8080/logs`) for "NOT SENT" lines. |
+| An Activity sends only part of its commands to the extender | Update the extender's firmware: older versions sent a group of commands (several devices in one go) as a single, broken code. Fixed in the astrion-ir-extender firmware released with the KC868-AGv3. |
+| The device reacts on the wrong output (KC868-AGv3) | Check the device's **IR output**, and which jack the cable is plugged into. |

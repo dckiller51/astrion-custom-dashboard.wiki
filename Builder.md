@@ -8,6 +8,8 @@ You edit visually, a live preview of the remote shows the result, and **Save to 
 
 The builder follows your browser's language: English, French, German, Italian or Spanish.
 
+**On a phone** *(since 1.4.3)*, the builder fits the screen: the preview and the page list come first, the settings below, one column. Scan the QR code in the remote's **Settings › Web configuration** to open it, and add it to your home screen (see [Installation](Installation#5-open-the-remotes-web-page)). A computer stays more comfortable for big dashboards.
+
 > 💡 Open it **from the remote**, not from a saved copy. That way it loads the remote's current `dashboard.json`, shows live Home Assistant data in the preview, offers your entities and icons in the pickers, and can save straight to the device.
 
 ## The screen at a glance
@@ -59,17 +61,18 @@ Card types are grouped: **Common**, **Media**, **Grids**, **Remotes**, **Home & 
 
 | Section | What's there |
 | :--- | :--- |
-| **Load an existing dashboard.json** | Paste a file to edit it, or **Start over**. Opened from the remote, the current dashboard is already loaded. |
-| **1. Hotkeys** | What every physical key does: [Physical keys & hotkeys](Hotkeys). |
+| **1. Hotkeys** | What every physical key does: [Physical keys & hotkeys](Hotkeys). In the list, the **Global** / **Page** label is **green** when the key works on the page shown, **amber** when it doesn't there (a global key replaced by this page's own key). |
 | **2. Activities** | Multi-device "Watch TV" scenes: [Activities](Activities). |
-| **3. Theme & Colors** | Every colour of the dashboard (backgrounds, text, accents, status), with a live preview and *Reset to defaults*. |
-| **4. Dock screen** | What the remote shows on its charger: [Dock screen](Dock-Screen). |
-| **5. Standby & battery** | Quiet mode, motion wake, screen timeout: [Standby & battery](Standby-and-Battery). |
-| **6. Generated JSON** | The resulting `dashboard.json`: **Copy JSON** (fixed in 1.4.0: it never copied on the remote's page), **Download dashboard.json**. |
+| **3. Theme & Colors** ▸ | Every colour of the dashboard (backgrounds, text, accents, status), with a live preview and *Reset to defaults*. |
+| **4. Dock screen** ▸ | What the remote shows on its charger: [Dock screen](Dock-Screen). |
+| **5. Standby & battery** ▸ | Quiet mode, motion wake, screen timeout: [Standby & battery](Standby-and-Battery). |
+| **6. Import / export JSON** ▸ | The resulting `dashboard.json` (**Copy JSON**, **Download dashboard.json**), and **Load an existing dashboard.json**: paste a file to edit it, or **Start over**. Opened from the remote, the current dashboard is already loaded. |
+
+Sections 3 to 6 are **folded** *(since 1.4.3)*: you set them once. Click a title to open it; the builder remembers which ones you left open.
 
 ## Saving
 
-- **Save to device** (next to *Preview*, or under the JSON): the remote reloads the dashboard right away. Nothing else to do. Add a **note** in the field under the JSON (*"new Apple TV page"*) to find this version later.
+- **Save to device** (next to *Preview*, or at the bottom of the left side): the remote reloads the dashboard right away. Nothing else to do. Add a **note** in the field at the bottom (*"new Apple TV page"*) to find this version later.
 - **In a card's editor**, **Save changes** saves the **card**. In a scene or button grid, a scene or button you filled in is only in the card once you click **+ Add … to this card**. Forgot? **Save changes** asks whether to add it first. While you edit one, its **Save** button is green and **Cancel edit** red.
 - **Entities renamed or added in Home Assistant**: the builder re-reads them from Home Assistant when it opens. Already open? **🔄** above the preview reloads them.
 - **Download dashboard.json**: keep a copy, or edit it by hand. The [web page](Web-Page) can restore it later.
