@@ -48,6 +48,8 @@ A grid of smaller buttons, each firing any action: a Home Assistant service, a H
 | :--- | :--- | :--- |
 | `name` | string | Label. |
 | `icon` | string | Path of an uploaded icon. |
+| `color` | string | Button colour, `#RRGGBB` or `#AARRGGBB`, over the theme's *(since 1.4.4)*. Builder: *Button color*. |
+| `text_color` | string | Label colour, over the theme's *(since 1.4.4)*. Builder: *Text color*. |
 | `service` | string | Home Assistant service, e.g. `media_player.select_source`. |
 | `entity_id` | string | Target entity of the service. |
 | `data` | object | Extra service data. |
@@ -62,8 +64,8 @@ A grid of smaller buttons, each firing any action: a Home Assistant service, a H
 | `long_press_only` | bool | `true`: a tap does nothing, **holding** sends the button's action (since 1.4.1). For a key you don't want to press by mistake, e.g. **Record** next to a number pad. Builder: *Only on a long press*. `long_press` is then not used. |
 | `state_entity` | string | Entity to watch for the active state. |
 | `state_value` | string or list | State(s) that count as active. |
-| `active_color` | string | Button colour while active. |
-| `active_border` | bool or string | `true` for an accent outline, or a colour. |
+| `active_color` | string | Button colour while active. Needs `state_entity` (the builder says so since 1.4.4, instead of silently dropping it). |
+| `active_border` | bool or string | `true` for an accent outline, or a colour. Needs `state_entity` too. |
 
 ## 📄 JSON Configuration Example
 

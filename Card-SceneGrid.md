@@ -60,6 +60,7 @@ If any tile has an icon, every tile of the card uses the taller icon layout, so 
 | `name` | string | Label. Defaults to the entity's name, or the page name. |
 | `icon` | string | Path of an uploaded icon, e.g. `/sdcard/astrion/icons/netflix.png`. |
 | `color` | string | Tile colour, `#RRGGBB` or `#AARRGGBB`. |
+| `text_color` | string | Label colour *(since 1.4.4)*. Default: black or white, whichever reads best on the tile colour. |
 | `entity_id` | string | Scene or script to turn on. |
 | `activity` | string | Id of a composed [Activity](Activities) to start. Its own page opens; the tile's `page` is ignored. |
 | `activityId` | string | Harmony activity id. |
@@ -90,6 +91,8 @@ If any tile has an icon, every tile of the card uses the taller icon layout, so 
 | `state_value` | string or list | State(s) that count as active, e.g. `"on"` or `["playing", "paused"]`. |
 | `active_color` | string | Tile colour while active. |
 | `active_border` | bool or string | `true` for an outline in the accent colour, or a colour like `#FFFFC107`. |
+
+"Active" means: `state_entity` is in `state_value`, or, for a tile **without** `state_entity`, while its **Activity** runs (`activity`, or `track` with `room`) *(since 1.4.4)*. A tile with neither can't be active: the builder then asks for one instead of dropping the two settings.
 
 ## 📄 JSON Configuration Example
 

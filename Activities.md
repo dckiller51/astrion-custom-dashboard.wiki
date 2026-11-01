@@ -34,6 +34,8 @@ In the [builder](Builder), **2. Activities › + New Activity**. A wizard guides
 5. **Volume**: which device the VOLUME / MUTE keys control while this Activity runs, and its commands.
 6. **Review**, plus **Now playing on the dock clock**: the device whose title and artwork the [dock screen](Dock-Screen) shows. Then **Save Activity**.
 
+**Order** *(since 1.4.4)*: in the list, **↑** / **↓** move an Activity within its room, e.g. *Watch TV* then *Watch TV - Movies*. The builder's Activity pickers follow that order.
+
 ### Putting it on the dashboard
 
 A composed Activity starts from a **scene_grid tile**:
