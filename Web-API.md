@@ -1,6 +1,6 @@
 The remote's web server (port `8080`) is also an API: the [builder](Builder), the [Home Assistant integration](HA-Integration) and the [Astrion Config Manager](Astrion-Config-Manager) add-on all use it. This page is the contract for tools that read or write a remote's dashboard.
 
-> 🔒 The API has **no authentication**: anyone on your network can use it. Turn **Web page** off in **Settings › Web configuration** once you're done setting up if that matters to you.
+> 🔒 **Password** *(since 1.4.6)*: when one is set on the remote (**Settings › Web configuration**), every route needs it as **HTTP Basic** auth (any user name), e.g. `curl -u astrion:<password> http://<remote-ip>:8080/info`; without it, `401`. Without a password, the API is open to your network. `GET /devices-config` never returns the Home Assistant token nor the Apple TV pairing keys (`tokenSet` / `credentialsSet` say whether they're saved), and `POST /save-connection` keeps the saved ones when they come back empty.
 
 ## Which version am I talking to?
 

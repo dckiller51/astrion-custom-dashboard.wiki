@@ -7,7 +7,7 @@ Two on-screen remotes: one for an **Android / Google TV** (through Home Assistan
 
 ## 📺 TV Remote Card (`tv_remote`)
 
-A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typically the **Android TV Remote** integration. Every key calls `remote.send_command` on that entity.
+A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typically the **Android TV Remote** integration, an [Android TV](Android-TV) or a [Zidoo](Zidoo) added in Astrion. Every key calls `remote.send_command` on that entity.
 
 > This card works with a `remote.*` entity: from Home Assistant, or from an Android TV [paired directly with Astrion](Android-TV) *(1.3.6+, no Home Assistant needed)*. For an IR or Harmony TV, use a [Button grid](Card-ButtonGrid) and the remote's physical keys ([Hotkeys](Hotkeys)).
 
@@ -51,6 +51,7 @@ A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typica
 | `apps` | list | Netflix, YouTube, Prime Video, Plex | `{ "name", "app" }` (Android package name), or `{ "name", "service", "entity_id", "data" }`. Optional `icon` (`/sdcard/astrion/icons/xxx.png` or a URL) and `color` (`#RRGGBB`, the tile behind the initials) *(1.3.6+)*. `[]` for none. |
 | `layout` | string | `classic` | `classic`: the remote first, now playing on one line. `full`: large cover, progress bar to drag, −10 s / Play-Pause / +10 s, app icons, then a round D-pad between back / home / menu and the volume buttons, sized to fit the screen *(1.3.6+)*. |
 | `show_skip` | bool | `true` | Full layout: the −10 s / Play-Pause / +10 s row. Without it the D-pad gets bigger; the progress bar still seeks *(1.3.6+)*. |
+| `show_dpad` | bool | `true` | `false` hides the D-pad, e.g. when the remote's own arrow keys drive the TV through [hotkeys](Hotkeys). Back / home / menu and the volume stay, as rows *(1.4.6+)*. |
 | `apps_style` | string | `buttons` | `buttons`: text buttons, two per row. `icons`: icons with their name, up to 5 per row *(1.3.6+)*. |
 | `show_now_playing` | bool | `true` | The now-playing strip *(1.3.6+)*. |
 | `now_playing_entity` | string | `media_entity` | The `media_player` the strip shows, e.g. the TV's Cast or Plex player from Home Assistant *(1.3.6+)*. |
@@ -124,6 +125,7 @@ An Apple TV remote with a touch-style clickpad, what's playing, and app shortcut
 | `showArtwork` | bool | `true` | Show the artwork. |
 | `showProgress` | bool | `true` | Show the progress bar. |
 | `showSkip` | bool | `true` | ±10 s buttons and clickpad holds. Direct mode only. |
+| `showClickpad` | bool | `true` | `false` hides the clickpad, e.g. when the remote's own arrow keys drive the Apple TV, or for a card used only for what's playing and the apps. In the full layout, the buttons that sat beside it become one row *(1.4.6+)*. |
 | `buttons` | list | see below | Ids of the buttons to show, in order. |
 | `apps` | list | — | `{ "source", "label", "icon", "color" }`. `source` is the app name exactly as the Apple TV lists it (its *source list*). |
 

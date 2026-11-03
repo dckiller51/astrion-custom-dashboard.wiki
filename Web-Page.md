@@ -4,6 +4,8 @@ Every remote runs a small web server. Open **`http://<remote-ip>:8080`** from an
 
 The page follows your browser's language (English, French, German, Italian, Spanish).
 
+> 🔒 **Password** *(since 1.4.6)*: without one, any device on your network can open this page, read the Home Assistant address and change the remote's settings. Set one on the remote in [Settings › Web configuration](Settings#web-configuration): the browser then asks for it (any user name). The remote never sends back the Home Assistant token or the Apple TV pairing keys once saved, password or not: the token field shows *Saved on the remote*, leave it empty to keep it.
+
 ## Home
 
 The top shows **this remote's name**, with **Rename** next to it. The name is what Home Assistant and its events use to tell your remotes apart (see [Several remotes](Multiple-Remotes)).
@@ -18,6 +20,7 @@ Below, one tile per kind of device, each with a count (e.g. *3 devices*, *1 hub*
 | **IR Extenders** | Network IR blasters, for devices the remote can't see |
 | **Apple TV** | Apple TVs paired directly over the network |
 | **Android TV** | Android TVs / Google TVs paired directly over the network *(1.3.6+)* |
+| **Zidoo** | Zidoo media players, added by IP address *(1.4.6+)* |
 | **Weather** | Your town, for the built-in weather without Home Assistant |
 
 At the bottom: **Backup & restore** · **IR database** · **Icons** · **Find my remote** · **Dashboard builder**.
@@ -26,13 +29,13 @@ At the bottom: **Backup & restore** · **IR database** · **Icons** · **Find my
 
 1. **Connection settings**:
    - **URL**: e.g. `http://192.168.1.10:8123` (or your https address);
-   - **Long-lived access token**: create it in Home Assistant › your profile › *Security*;
+   - **Long-lived access token**: create it in Home Assistant › your profile › *Security*. Once saved, the page doesn't show it again *(since 1.4.6)*: leave the field empty to keep it, type a new one to replace it;
    - **Webhook id** (optional): lets the remote **push** its battery, button events and state to Home Assistant instantly instead of being polled. Use the id given by the [Home Assistant integration](HA-Integration).
 2. **+ Add device**: pick a type (light, switch, cover, climate, media player, camera, fan, vacuum, weather, select), choose the entity, give it a name.
 
    These named devices are what the builder offers in each card's entity picker, so you choose "Living room TV" instead of typing `media_player.lg_oled_65`.
 
-> Saving the connection makes the remote reconnect. Paired Apple TVs and Android TVs are added to this catalogue automatically as media players.
+> Saving the connection makes the remote reconnect. Paired Apple TVs and Android TVs, and Zidoo players, are added to this catalogue automatically as media players.
 
 ## Harmony
 
@@ -73,6 +76,12 @@ Each Apple TV becomes a `media_player.appletv_…` entity that cards, hotkeys an
 2. Give it a name.
 
 Each TV becomes a `media_player.androidtv_…` and a `remote.androidtv_…` entity that the TV remote card, other cards, hotkeys and Activities can use, without Home Assistant. See [Android TV (direct)](Android-TV).
+
+## Zidoo
+
+*(1.4.6+)* **+ Add Zidoo**: turn the player on, type its **IP address** and a name, then **Add**. No code to type: the remote asks the player for its model and MAC address.
+
+Each player becomes a `media_player.zidoo_…` and a `remote.zidoo_…` entity that the TV remote card, other cards, hotkeys and Activities can use, without Home Assistant. See [Zidoo (direct)](Zidoo).
 
 ## Weather
 
