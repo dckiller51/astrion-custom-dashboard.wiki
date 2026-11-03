@@ -39,6 +39,7 @@ The order of the list is the order you swipe through the pages on the remote.
 | :--- | :--- |
 | **Name** | Shown in the tabs; also what hotkeys and tiles use to open the page. |
 | **Start page** | Shown when the remote starts. |
+| **Move between the page's buttons with the arrow keys** | On by default: arrow keys without a [hotkey](Hotkeys) on this page move a highlight from button to button, and OK presses it. Untick it if you only use the touch screen: those keys then do nothing on this page, and no highlight appears *(1.4.7+)*. |
 | **Parent page** + **Return-to-parent button** | Makes this a "child" page (e.g. *TV › Inputs*): a key (BACK by default) jumps back to the parent. |
 | **Linked page** + **How it opens** | Swiping **up** from the page dots opens another page, full screen or as a **popup** over the current one. Handy for a "more controls" page. |
 | **Auto-open when this entity's state is…** | Jumps to this page (or pops it up) when an entity changes, e.g. a doorbell. **…and auto-close when** closes it again. |
