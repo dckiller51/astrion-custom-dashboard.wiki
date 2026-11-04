@@ -36,7 +36,7 @@ A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typica
 - **Full layout**: like the Apple TV card's — large cover, title, a progress bar you drag to move in the video, −10 s / Play-Pause / +10 s (can be hidden for a bigger D-pad), app icons, and a round D-pad between back / home / menu and the volume buttons, sized to fit the screen.
 - **App shortcuts**: each launches an app on the TV (`media_player.play_media` with `media_content_type: app`) or calls any service you give it. As text buttons, two per row, or as **icons** with their name: your own icon (uploaded to the remote, or a URL), or the app's initials on a colored tile.
 - **Every command can be renamed** with `commands`, for TVs whose `remote` entity uses other names.
-- **Builder**: the app buttons are picked from a list of common Android TV apps (or any package name), the commands from the Android TV command list.
+- **Builder**: the app buttons are picked from the device's own apps first, then a list of common Android TV apps (or any package name); **This device's apps** fills them in one click *(1.4.8+, when the builder is opened from the remote)*. The commands come from the Android TV command list.
 
 ### ⚙️ Options Reference
 
@@ -48,7 +48,7 @@ A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typica
 | `media_entity` | string | `media_player.<same name as remote_entity>` | The TV's `media_player`, used by the `{ name, app }` buttons. The default is what the Android TV Remote integration creates *(1.2.9+)*. |
 | `show_volume` | bool | `true` | The volume row *(1.2.9+)*. |
 | `mute_entity` | string | `remote_entity` | The `remote.*` entity the volume row is sent to, e.g. a soundbar's. |
-| `apps` | list | Netflix, YouTube, Prime Video, Plex | `{ "name", "app" }` (Android package name), or `{ "name", "service", "entity_id", "data" }`. Optional `icon` (`/sdcard/astrion/icons/xxx.png` or a URL) and `color` (`#RRGGBB`, the tile behind the initials) *(1.3.6+)*. `[]` for none. |
+| `apps` | list | Netflix, YouTube, Prime Video, Plex (a [Zidoo](Zidoo)'s own apps for a Zidoo, 1.4.8+) | `{ "name", "app" }` (Android package name), or `{ "name", "service", "entity_id", "data" }`. Optional `icon` (`/sdcard/astrion/icons/xxx.png` or a URL) and `color` (`#RRGGBB`, the tile behind the initials) *(1.3.6+)*. `[]` for none. |
 | `layout` | string | `classic` | `classic`: the remote first, now playing on one line. `full`: large cover, progress bar to drag, −10 s / Play-Pause / +10 s, app icons, then a round D-pad between back / home / menu and the volume buttons, sized to fit the screen *(1.3.6+)*. |
 | `show_skip` | bool | `true` | Full layout: the −10 s / Play-Pause / +10 s row. Without it the D-pad gets bigger; the progress bar still seeks *(1.3.6+)*. |
 | `show_dpad` | bool | `true` | `false` hides the D-pad, e.g. when the remote's own arrow keys drive the TV through [hotkeys](Hotkeys). Back / home / menu and the volume stay, as rows *(1.4.6+)*. |

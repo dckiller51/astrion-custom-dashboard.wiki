@@ -107,7 +107,7 @@ Category / brand / model files for the IR device picker. Choose your device in t
 
 ## Icons
 
-Upload PNG (or JPEG/WebP) icons for your tiles and buttons: pick **several at once**, e.g. every channel logo for a set-top box. In the builder, click **Choose…** next to an icon field to use them. Deleting an icon warns you if `dashboard.json` still uses it.
+Upload PNG (or JPEG/WebP) icons for your tiles and buttons: pick **several at once**, e.g. every channel logo for a set-top box. In the builder, click **Choose…** next to an icon field to use them. Deleting an icon warns you if `dashboard.json` still uses it. To delete **several**, tick them (or **Select all**) and click **Delete selected**: one confirmation for all *(1.4.8+)*. To **replace** an icon, upload a file with the same name: it overwrites the old one, and every card using it shows the new one.
 
 ## Find my remote
 

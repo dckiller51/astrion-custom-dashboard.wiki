@@ -7,6 +7,7 @@ Step-by-step guides for common setups. Each recipe says what to click in the [bu
 - [Show your amplifier's audio/video info](#show-your-amplifiers-audiovideo-info)
 - [Doorbell: pop up the camera](#doorbell-pop-up-the-camera)
 - [One remote per room](#one-remote-per-room)
+- [Step a set-point up and down (subwoofer level…)](#step-a-set-point-up-and-down-subwoofer-level)
 
 ---
 
@@ -138,6 +139,62 @@ action:
 ```
 
 See [Several remotes](Multiple-Remotes).
+
+## Step a set-point up and down (subwoofer level…)
+
+Some devices have no "+" / "−" for a setting, only a value to set: a soundbar's subwoofer level is a Home Assistant `number` entity (e.g. `number.living_room_ysp_2700_subwoofer_volume`). A small script turns it into up / down steps, which buttons and physical keys can call. Shared by a user with a Yamaha YSP-2700.
+
+1. In Home Assistant, create this script (*Settings › Automations & scenes › Scripts › Add › Edit in YAML*), with your entity in `volume_entity`:
+
+```yaml
+alias: Subwoofer Adjust
+mode: queued
+max: 20
+fields:
+  direction:
+    name: Direction
+    required: true
+    selector:
+      select:
+        options: [up, down]
+sequence:
+  - variables:
+      volume_entity: number.living_room_ysp_2700_subwoofer_volume
+  - condition: template
+    value_template: >
+      {{ is_number(states(volume_entity)) and direction | default('') in ['up', 'down'] }}
+  - variables:
+      current: "{{ states(volume_entity) | float }}"
+      step: "{{ state_attr(volume_entity, 'step') | float(1) }}"
+      minimum: "{{ state_attr(volume_entity, 'min') | float }}"
+      maximum: "{{ state_attr(volume_entity, 'max') | float }}"
+  - variables:
+      new_value: >
+        {% set change = step if direction == 'up' else -step %}
+        {{ [minimum, [current + change, maximum] | min] | max }}
+  - action: number.set_value
+    target:
+      entity_id: "{{ volume_entity }}"
+    data:
+      value: "{{ new_value }}"
+  - wait_template: "{{ states(volume_entity) | float(none) == new_value }}"
+    timeout: "00:00:02"
+```
+
+It steps by the entity's own `step` and stays between its `min` and `max`; `mode: queued` keeps quick presses in order, and the short wait lets each step land before the next.
+
+2. In the builder, add two buttons (a **Button grid** card), e.g. *+ Sub* and *− Sub*:
+   - **Service**: `script.subwoofer_adjust` (your script's entity id);
+   - **Extra data**: `{"direction": "up"}` for one, `{"direction": "down"}` for the other.
+
+```json
+{ "type": "button_grid", "options": { "columns": 2, "buttons": [
+  { "name": "+ Sub", "service": "script.subwoofer_adjust", "data": { "direction": "up" } },
+  { "name": "− Sub", "service": "script.subwoofer_adjust", "data": { "direction": "down" } }
+] } }
+```
+
+The same call works on a [physical key](Hotkeys) (action *Call a service*), e.g. on a page's colour keys.
 
 ---
 

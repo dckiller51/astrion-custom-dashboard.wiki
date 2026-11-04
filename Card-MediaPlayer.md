@@ -13,7 +13,7 @@ Works with any Home Assistant `media_player`, and with an [Apple TV paired direc
 - **Compact** *(default)*: a Mushroom-style tile with a round artwork/icon, name and state, and a control row. A small swap button switches the row between **transport** (previous / play-pause / next / shuffle / repeat / power) and **volume** (mute, − / +, or a slider).
   - **Tap** the tile: play/pause.
   - **Long press**: a detail window with all controls, the volume slider and power.
-- **Full**: big artwork, title and artist, a **live progress bar**, then the transport and volume rows. Optional **top buttons** fire any service, e.g. group / ungroup speakers.
+- **Full**: big artwork, title and artist, a **live progress bar** (tap or drag it to jump, when the player can seek *(1.4.8+)*), then the transport and volume rows. Optional **top buttons** fire any service, e.g. group / ungroup speakers.
 - **What's playing** instead of just the player's name: title, artist, app (`use_media_info`).
 - **Volume level** at the end of the state line: `Playing ⸱ 35%`.
 - **Only what the player supports** is shown: every button is checked live against the entity's `supported_features`, so a button the player can't do never appears, even if you asked for it.

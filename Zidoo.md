@@ -4,6 +4,8 @@ Astrion can **drive a Zidoo media player directly** over your network, the way Z
 
 Works with Zidoo players that have Zidoo's **control center** (port 9529): Z9X / Z9X Pro, Z10 Pro, Z20 Pro, Z1000 Pro, UHD3000, UHD5000, UHD8000, NEO… Older ones (Z9S, X9S) answer too, but can't be turned on over the network.
 
+**Eversolo** players (DMP-A6…) use the same control API: add one the same way, by its IP. What its built-in player or a streaming app (Apple Music, Qobuz…) plays shows with its cover *(1.4.8+)*.
+
 The Zidoo and the remote must be on the **same network**.
 
 ## Add it
@@ -31,7 +33,7 @@ They're added to the device catalogue automatically, so the builder offers them 
 
 | Where | |
 | :--- | :--- |
-| **[TV remote card](Card-Remote)** (`tv_remote`) | Pick `remote.zidoo_…`: D-pad, back, home, menu, volume, power, play / pause and ±10 s work as is (Astrion translates the card's Android key names). App buttons: put the app's name or package in `app` |
+| **[TV remote card](Card-Remote)** (`tv_remote`) | Pick `remote.zidoo_…`: D-pad, back, home, menu, volume, power, play / pause and ±10 s work as is (Astrion translates the card's Android key names). App buttons: **This device's apps** in the builder fills them with the Zidoo's apps (Home Theater, Music Player, ZDMC…), and a new card gets them instead of Netflix & co. *(1.4.8+)* |
 | **[Media player card](Card-MediaPlayer)** | State, title, cover, progress bar you can drag, play / pause, previous / next |
 | **[Source select card](Card-SourceSelect)** | Open one of its apps |
 | **Buttons, [hotkeys](Hotkeys)** | Action *Call a service*: `remote.send_command` on `remote.zidoo_…` with a key (repeated while held, like IR) |
@@ -44,7 +46,9 @@ Any of the Zidoo's own keys can be sent as is (`remote.send_command`, `command: 
 | Zidoo key | Android name that also works |
 | :--- | :--- |
 | `Key.Up` / `Key.Down` / `Key.Left` / `Key.Right` / `Key.Ok` | `DPAD_UP` / `DPAD_DOWN` / `DPAD_LEFT` / `DPAD_RIGHT` / `DPAD_CENTER` |
-| `Key.Back`, `Key.Home`, `Key.Menu`, `Key.Info` | `BACK`, `HOME`, `MENU`, `INFO` |
+| `Key.Back`, `Key.Home` | `BACK`, `HOME` |
+| `Key.Menu`: the menu (answers during playback) | `MENU` |
+| `Key.Info`: what's playing, the Info key of the Zidoo's remote | `INFO` |
 | `Key.VolumeUp`, `Key.VolumeDown`, `Key.Mute` | `VOLUME_UP`, `VOLUME_DOWN`, `MUTE` |
 | `Key.MediaPlay`, `Key.MediaPause`, `Key.MediaStop` | `MEDIA_PLAY`, `MEDIA_PAUSE`, `MEDIA_STOP` (`MEDIA_PLAY_PAUSE` follows what plays) |
 | `Key.MediaPrev`, `Key.MediaNext`, `Key.MediaBackward`, `Key.MediaForward` | `MEDIA_PREVIOUS`, `MEDIA_NEXT`, `MEDIA_REWIND`, `MEDIA_FAST_FORWARD` |
@@ -61,7 +65,7 @@ Any of the Zidoo's own keys can be sent as is (`remote.send_command`, `command: 
   - Wake-on-LAN allowed in the Zidoo's settings, if your model has the option;
   - the remote and the Zidoo on the same network (same subnet).
 
-Older models (Z9S…) can't be woken over the network: put the Zidoo's IR power code on an [IR device](IR-Devices) and use that in the Activity for *on*.
+Some models can't be woken over the network (the Z9S, and a Z9X 8K for one user): put the Zidoo's IR power code on an [IR device](IR-Devices) and use that in the Activity for *on*.
 
 ## How often it's read
 
