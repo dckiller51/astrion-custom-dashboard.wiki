@@ -7,7 +7,7 @@ Two on-screen remotes: one for an **Android / Google TV** (through Home Assistan
 
 ## 📺 TV Remote Card (`tv_remote`)
 
-A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typically the **Android TV Remote** integration, an [Android TV](Android-TV) or a [Zidoo](Zidoo) added in Astrion. Every key calls `remote.send_command` on that entity.
+A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typically the **Android TV Remote** integration, an [Android TV](Android-TV), a [Zidoo](Zidoo) or an [Apple TV](Apple-TV) *(1.4.9+)* added in Astrion. Every key calls `remote.send_command` on that entity.
 
 > This card works with a `remote.*` entity: from Home Assistant, or from an Android TV [paired directly with Astrion](Android-TV) *(1.3.6+, no Home Assistant needed)*. For an IR or Harmony TV, use a [Button grid](Card-ButtonGrid) and the remote's physical keys ([Hotkeys](Hotkeys)).
 
@@ -52,9 +52,17 @@ A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typica
 | `layout` | string | `classic` | `classic`: the remote first, now playing on one line. `full`: large cover, progress bar to drag, −10 s / Play-Pause / +10 s, app icons, then a round D-pad between back / home / menu and the volume buttons, sized to fit the screen *(1.3.6+)*. |
 | `show_skip` | bool | `true` | Full layout: the −10 s / Play-Pause / +10 s row. Without it the D-pad gets bigger; the progress bar still seeks *(1.3.6+)*. |
 | `show_dpad` | bool | `true` | `false` hides the D-pad, e.g. when the remote's own arrow keys drive the TV through [hotkeys](Hotkeys). Back / home / menu and the volume stay, as rows *(1.4.6+)*. |
+| `show_sources` | bool | `true` | A button in the header opens every source / app of `media_entity` in a pop-up (tiles with the card's app icons, or the icon [uploaded](Web-Page#icons) with the app's name, e.g. `Netflix.png`, `disney.png` for *Disney+*; the current one outlined). The card's own `apps` come first, in their order, then the player's other sources; a tap selects it; the remote's buttons (hotkeys) keep working while it is open, BACK closes it. Only shown when the player gives a `source_list` (Zidoo, Apple TV, Android TV, a TV's or amplifier's inputs…) *(1.4.9+)*. |
+| `show_apps` | bool | `true` | `false`: no app shortcuts on the card; its `apps` still set the order and icons of the sources pop-up *(1.4.9+)*. |
+| `show_keypad` | bool | `false` | A button in the header opens a 0–9 keypad, for channels or a Zidoo's skip speed. By default each digit goes to `remote_entity` and OK sends the card's `center` command; the `keypad_*` options below send it elsewhere *(1.4.9+)*. |
+| `keypad_entity` / `keypad_remote_device` | string | — | Another `remote` entity for the digits; `keypad_remote_device` adds `device` (Home Assistant's Harmony remote) *(1.4.9+)*. |
+| `keypad_ir_device` | string | — | An [IR device](IR-Devices) id: the digits go through the remote's blaster or its extender *(1.4.9+)*. |
+| `keypad_harmony_device` / `keypad_hub` | string | — | A Harmony device id (and its hub, else the first one) *(1.4.9+)*. |
+| `keypad_commands` | object | — | What each key sends, e.g. `{"1": "Num1", "ok": "Select"}`; a digit sends itself by default *(1.4.9+)*. |
 | `apps_style` | string | `buttons` | `buttons`: text buttons, two per row. `icons`: icons with their name, up to 5 per row *(1.3.6+)*. |
 | `show_now_playing` | bool | `true` | The now-playing strip *(1.3.6+)*. |
 | `now_playing_entity` | string | `media_entity` | The `media_player` the strip shows, e.g. the TV's Cast or Plex player from Home Assistant *(1.3.6+)*. |
+| `now_playing_tap` | string | — | A tap on the cover or title of what plays opens the **media player view** in a pop-up (large cover, progress bar, controls, browse); it closes by itself when playback ends (the strip goes away). `"none"`: the tap does nothing *(1.4.9+)*. |
 | `show_transport` | bool | `false` | The rewind / play-pause / fast-forward row *(1.3.6+)*. |
 | `commands` | object | Android TV names | Override a key's command: `power`, `up`, `down`, `left`, `right`, `center`, `back`, `home`, `menu`, `volume_up`, `volume_down`, `mute`, `play_pause`, `rewind`, `fast_forward`. Defaults: `POWER`, `DPAD_UP`, `DPAD_DOWN`, `DPAD_LEFT`, `DPAD_RIGHT`, `DPAD_CENTER`, `BACK`, `HOME`, `MENU`, `VOLUME_UP`, `VOLUME_DOWN`, `MUTE`, `MEDIA_PLAY_PAUSE`, `MEDIA_REWIND`, `MEDIA_FAST_FORWARD`. |
 
@@ -125,11 +133,12 @@ An Apple TV remote with a touch-style clickpad, what's playing, and app shortcut
 | `showArtwork` | bool | `true` | Show the artwork. |
 | `showProgress` | bool | `true` | Show the progress bar. |
 | `showSkip` | bool | `true` | ±10 s buttons and clickpad holds. Direct mode only. |
+| `showApps` | bool | `true` | `false`: no app shortcut row; `apps` still set the order and icons of the **Apps (pop-up)** button's pop-up *(1.4.9+)*. |
 | `showClickpad` | bool | `true` | `false` hides the clickpad, e.g. when the remote's own arrow keys drive the Apple TV, or for a card used only for what's playing and the apps. In the full layout, the buttons that sat beside it become one row *(1.4.6+)*. |
 | `buttons` | list | see below | Ids of the buttons to show, in order. |
 | `apps` | list | — | `{ "source", "label", "icon", "color" }`. `source` is the app name exactly as the Apple TV lists it (its *source list*). |
 
-**Button ids**: `Menu`, `Home`, `SeekBackward`, `SeekForward`, `Rewind`, `FastForward`, `Previous`, `Next`, `Siri`, `Screensaver`, `Guide`, `VolumeUp`, `VolumeDown`, `ControlCenter`.
+**Button ids**: `Menu`, `Home`, `SeekBackward`, `SeekForward`, `Rewind`, `FastForward`, `Previous`, `Next`, `Siri`, `Screensaver`, `Guide`, `VolumeUp`, `VolumeDown`, `ControlCenter`, and `AppPicker` *(1.4.9+)*: not a command, it opens every app of the Apple TV (`source_list`) in a pop-up.
 
 **Default buttons**: `Menu`, `Home` (classic and full) · `Menu`, `SeekBackward`, `SeekForward`, `Home` (compact).
 

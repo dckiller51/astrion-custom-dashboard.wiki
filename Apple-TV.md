@@ -19,6 +19,8 @@ Each paired Apple TV becomes a **`media_player.appletv_…` entity** that Astrio
 - state (playing / paused / idle), volume, the **list of installed apps**;
 - with Now Playing: title, artist, artwork, position.
 
+Beside it, a **`remote.appletv_…` entity** *(1.4.9+)*, like the [Android TV](Android-TV) and [Zidoo](Zidoo) ones: `remote.send_command` takes the Apple TV's command names (`Menu`, `Select`, `Up`…) and the Android TV names the TV remote card and hotkeys send (`DPAD_UP` → Up, `DPAD_CENTER` → Select, `BACK` → Menu, `MEDIA_PLAY_PAUSE`…); `POWER`, `turn_on` / `turn_off` / `toggle` wake it or put it to sleep.
+
 It's added to the device catalogue automatically, so the builder offers it everywhere a media player fits:
 
 | Where | |
@@ -26,7 +28,8 @@ It's added to the device catalogue automatically, so the builder offers it every
 | **[Apple TV remote card](Card-Remote)** | Trackpad, buttons, apps. *Classic*, *compact* (with a now-playing strip) or *full* (artwork, seek bar, ±10 s) layout |
 | **Media player card** | Now playing, play/pause, volume |
 | **Source select card** | Launch an app |
-| **Hotkeys** | *Apple TV command*: menu, home, play/pause, ±10 s, previous/next, Siri, screensaver, guide, volume, wake/sleep… (see [Hotkeys](Hotkeys)) |
+| **[TV remote card](Card-Remote)** | With `remote.appletv_…`: the D-pad, back, home and play / pause work as is *(1.4.9+)* |
+| **Hotkeys** | *Apple TV command*, or *Call a service* `remote.send_command` on `remote.appletv_…` *(1.4.9+)*: menu, home, play/pause, ±10 s, previous/next, Siri, screensaver, guide, volume, wake/sleep… (see [Hotkeys](Hotkeys)) |
 | **[Activities](Activities)** | Wakes the Apple TV when the Activity starts and puts it to sleep when it ends. Can open an app. Its player becomes the [dock clock](Dock-Screen)'s "Now playing" |
 
 ## Long presses on the trackpad *(direct pairing)*

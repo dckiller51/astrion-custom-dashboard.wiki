@@ -4,7 +4,7 @@ Astrion can **drive a Zidoo media player directly** over your network, the way Z
 
 Works with Zidoo players that have Zidoo's **control center** (port 9529): Z9X / Z9X Pro, Z10 Pro, Z20 Pro, Z1000 Pro, UHD3000, UHD5000, UHD8000, NEO… Older ones (Z9S, X9S) answer too, but can't be turned on over the network.
 
-**Eversolo** players (DMP-A6…) use the same control API: add one the same way, by its IP. What its built-in player or a streaming app (Apple Music, Qobuz…) plays shows with its cover *(1.4.8+)*.
+**Eversolo** players (DMP-A6…) use the same control API: add one the same way, by its IP. What its built-in player or a streaming app (Apple Music, Qobuz…) plays shows with its cover *(1.4.8+)*, the official Apple Music app too, with its progress *(1.4.9+)*.
 
 The Zidoo and the remote must be on the **same network**.
 
@@ -26,7 +26,7 @@ Each Zidoo becomes **two entities** that Astrion answers itself, shaped like the
 
 | Entity | |
 | :--- | :--- |
-| `media_player.zidoo_<name>` | **Off** (it doesn't answer: off or standby), **on**, **playing** or **paused**. While its own video or music player plays: title (the film or episode name when it's on the poster wall), artist and album, series / season / episode, progress, and the backdrop or album cover as `entity_picture`. Its installed apps as `source_list` |
+| `media_player.zidoo_<name>` | **Off** (it doesn't answer: off or standby), **on**, **playing** or **paused**. While its own video or music player plays: title (the film or episode name when it's on the poster wall), artist and album, series / season / episode, progress, and the backdrop or album cover as `entity_picture` (an episode gets its series' backdrop, else its season's, else their posters *(1.4.9+)*). Its installed apps as `source_list` |
 | `remote.zidoo_<name>` | `remote.send_command` with the Zidoo's key names (`Key.PopMenu`, `Key.Subtitle`…) or Android key names (`DPAD_UP`, `BACK`…) |
 
 They're added to the device catalogue automatically, so the builder offers them everywhere:

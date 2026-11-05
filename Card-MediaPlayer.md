@@ -54,6 +54,10 @@ Some speakers can't search by themselves, e.g. a Sonos taken over by Music Assis
 | `music_search` | bool | `false` | The **Search music** button. |
 | `search_player` | string | the card's `entity_id` | The player that searches, plays the results and holds the queue. |
 | `show_queue` | bool | `true` | The **Queue** button, when the player shares its queue or can clear it. |
+| `show_sources` | bool | `false` | Full view: a **Sources** button opening every source / app of the player in a pop-up; a tap selects it *(1.4.9+)*. |
+| `keypad_entity` / `keypad_ir_device` / `keypad_harmony_device` | string | — | Full view: a **123** button opening a 0–9 keypad, sent to that `remote` entity (e.g. `remote.zidoo_zidoo`), [IR device](IR-Devices) or Harmony device. Same `keypad_*` options as the [TV remote card](Card-Remote) (`keypad_commands`, `keypad_remote_device`, `keypad_hub`); OK only when `keypad_commands` has `ok` *(1.4.9+)*. |
+| `apps` | list | — | Full view: app shortcuts under the controls, same entries as the [TV remote card](Card-Remote)'s `apps` (`{ "name", "app", "icon" }` opened on this player, or `{ "name", "service", "entity_id", "data" }`). They also order the Sources pop-up and give it their icons *(1.4.9+)*. |
+| `apps_style` | string | `"buttons"` | `"buttons"`: text buttons, two a row; `"icons"`: labelled icons, five a row *(1.4.9+)*. |
 
 ## 📄 JSON Configuration Example
 

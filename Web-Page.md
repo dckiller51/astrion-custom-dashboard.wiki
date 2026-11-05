@@ -18,9 +18,7 @@ Below, one tile per kind of device, each with a count (e.g. *3 devices*, *1 hub*
 | **Harmony** | Your Harmony hub(s), and an alias for any Harmony command |
 | **IR Devices** | Devices controlled with the remote's own IR blaster |
 | **IR Extenders** | Network IR blasters, for devices the remote can't see |
-| **Apple TV** | Apple TVs paired directly over the network |
-| **Android TV** | Android TVs / Google TVs paired directly over the network *(1.3.6+)* |
-| **Zidoo** | Zidoo media players, added by IP address *(1.4.6+)* |
+| **Direct devices** | Devices the remote controls itself over the network, without Home Assistant, one tab per kind *(1.4.9+)*: **TV & box** (Apple TV, Android TV), **Players** (Zidoo, Eversolo), **Audio** and **Lighting** (to come) |
 | **Weather** | Your town, for the built-in weather without Home Assistant |
 
 At the bottom: **Backup & restore** · **IR database** · **Icons** · **Find my remote** · **Dashboard builder**.
@@ -59,7 +57,11 @@ See [IR devices & IR database](IR-Devices).
 
 Network IR blasters ([astrion-ir-extender](https://github.com/dckiller51/astrion-ir-extender)) for a closed cabinet or another room. Enter a name, the IP or hostname, and the **MAC address** (shown on the extender's own web page). The MAC keeps its identity stable, so you can rename it or change its IP without breaking the devices that use it.
 
-## Apple TV
+## Direct devices
+
+*(1.4.9+)* Apple TV, Android TV and Zidoo / Eversolo now share one view, one tab per kind of device; the tab chosen last opens again. Each device shows an icon for its kind; a Zidoo or Eversolo also shows its model and a **Video player** or **Audio streamer** badge (an Eversolo is recognised by its model, DMP-…).
+
+### Apple TV
 
 **+ Add Apple TV** searches your network:
 
@@ -68,7 +70,7 @@ Network IR blasters ([astrion-ir-extender](https://github.com/dckiller51/astrion
 
 Each Apple TV becomes a `media_player.appletv_…` entity that cards, hotkeys and Activities can use, without Home Assistant. See [Apple TV (direct)](Apple-TV).
 
-## Android TV
+### Android TV
 
 **+ Add Android TV** searches your network, or takes the TV's IP address:
 
@@ -77,9 +79,9 @@ Each Apple TV becomes a `media_player.appletv_…` entity that cards, hotkeys an
 
 Each TV becomes a `media_player.androidtv_…` and a `remote.androidtv_…` entity that the TV remote card, other cards, hotkeys and Activities can use, without Home Assistant. See [Android TV (direct)](Android-TV).
 
-## Zidoo
+### Zidoo / Eversolo
 
-*(1.4.6+)* **+ Add Zidoo**: turn the player on, type its **IP address** and a name, then **Add**. No code to type: the remote asks the player for its model and MAC address.
+*(1.4.6+)* **+ Add Zidoo / Eversolo**: turn the player on, type its **IP address** and a name, then **Add**. No code to type: the remote asks the player for its model and MAC address.
 
 Each player becomes a `media_player.zidoo_…` and a `remote.zidoo_…` entity that the TV remote card, other cards, hotkeys and Activities can use, without Home Assistant. See [Zidoo (direct)](Zidoo).
 

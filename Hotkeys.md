@@ -17,6 +17,8 @@ Set them up in the [builder](Builder), section **1. Hotkeys**. They are saved in
 
 Hover a key on the remote picture in the builder's preview to see its name.
 
+Only these names work. A hand-written dashboard may also use the Android names `MENU` (for `MAIN`), `FAST_FORWARD`, `MEDIA_PLAY_PAUSE` (for `PLAY`), `VOLUME_MUTE`, `PROG_RED`… *(1.4.9+)*. Any other name (`F4`, `NUM_0`, `CHANNEL_UP`, `PAUSE`…) is a button this remote doesn't have: that hotkey never fires, and the builder shows it with a ⚠.
+
 ## Adding a hotkey
 
 1. **Scope**: *Global (every page)* or *This page only*. A page binding **overrides** the global one while that page is on screen, so the same key can do different things on the TV page and the lights page.
@@ -38,7 +40,7 @@ The preview lists the hotkeys active on the page you're looking at (⚡): only t
 | **Home Assistant service call** | Any service, e.g. `light.toggle`, `script.turn_on`, with an optional entity and extra data (JSON). |
 | **Home Assistant remote command** | `remote.send_command` to a `remote.*` entity (Android TV, Broadlink…), with command suggestions. |
 | **Apple TV command** | Sent directly to an Apple TV paired with the remote: menu, home, play/pause, ±10 s, Siri, volume… No Home Assistant needed. |
-| **Android TV key or app** *(1.3.6+)* | Sent directly to an [Android TV paired with the remote](Android-TV): a key (`CHANNEL_UP`, `DPAD_UP`, `MEDIA_PLAY_PAUSE`…, repeated while held, as fast as IR) or an app to open (Netflix, myCANAL…, opened once even if held). No Home Assistant needed. |
+| **Android TV / Zidoo / Eversolo key or app** *(1.3.6+)* | Sent directly to an [Android TV paired with the remote](Android-TV), or a [Zidoo or Eversolo](Zidoo) added in it *(1.4.9+, its own apps suggested)*: a key (`CHANNEL_UP`, `DPAD_UP`, `MEDIA_PLAY_PAUSE`…, repeated while held, as fast as IR) or an app to open (Netflix, myCANAL…, opened once even if held). No Home Assistant needed. |
 | **Harmony IR command** | A command of a Harmony device, sent straight to the hub. |
 | **Start an Activity** *(1.3.4+)* | Starts one of your [Activities](Activities) exactly like its scene tile: devices on, inputs, then its page. No tile needed. |
 | **IR command** *(1.3.3+)* | A command of one of your [IR devices](IR-Devices), sent by the remote's own IR blaster or by the device's [IR extender](IR-Extenders). No hub, no Home Assistant. E.g. Channel +/- of a set-top box on the CH keys. |

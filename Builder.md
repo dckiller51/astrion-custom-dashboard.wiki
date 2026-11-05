@@ -31,7 +31,7 @@ The pages are listed **beside the remote**, as a tree *(since 1.4.2; tabs above 
 - **✎** opens the page settings, **+** on a page adds a sub-page to it, **+** at the top adds a page.
 - **🏠** marks the **start page** (shown when the remote boots), **⧉** a page opened as a popup, **🎬** a page shown only while its Activity runs.
 
-The order of the list is the order you swipe through the pages on the remote.
+The order of the list is the order you swipe through the pages on the remote. Under the list, **Swipe left / right to change page** *(1.4.9+)*: untick it and pages change only with buttons and tiles, hotkeys and the page dots, so a light touch never lands on another page by accident (`"swipePages": false` in `dashboard.json`).
 
 ### Page settings (✎)
 
@@ -42,7 +42,7 @@ The order of the list is the order you swipe through the pages on the remote.
 | **Move between the page's buttons with the arrow keys** | On by default: arrow keys without a [hotkey](Hotkeys) on this page move a highlight from button to button, and OK presses it. Untick it if you only use the touch screen: those keys then do nothing on this page, and no highlight appears *(1.4.7+)*. |
 | **Parent page** + **Return-to-parent button** | Makes this a "child" page (e.g. *TV › Inputs*): a key (BACK by default) jumps back to the parent. |
 | **Linked page** + **How it opens** | Swiping **up** from the page dots opens another page, full screen or as a **popup** over the current one. Handy for a "more controls" page. |
-| **Auto-open when this entity's state is…** | Jumps to this page (or pops it up) when an entity changes, e.g. a doorbell. **…and auto-close when** closes it again. |
+| **Auto-open when this entity's state is…** | Jumps to this page (or pops it up) when an entity changes, e.g. a doorbell. **…and auto-close when** closes it again. Several states can be given, separated by commas, e.g. `on, off, idle` *(1.4.9+)*. Example: a page with the media player card in full view that pops up while `media_player.zidoo_zidoo` is `playing` and closes when it is `on, off` (playback over or player off; it stays while paused). |
 | **Hide unless this Activity is running** | The page's dot only appears while that [Activity](Activities) is on. **Hide completely** also skips it when swiping. |
 | **Opened as a popup by a tile or a key** | Ticked by itself when a tile, a button or a [hotkey](Hotkeys) opens this page as a popup. Tick it yourself if something else does. |
 | **Popup size & position** | Width, height (% of screen) and position, used whenever this page opens as a popup: linked page, auto-open, a tile, or a [hotkey](Hotkeys). |
@@ -50,13 +50,16 @@ The order of the list is the order you swipe through the pages on the remote.
 
 ## Cards
 
-- **+ (bottom right of the preview screen)**: add a card. Pick its **type**, fill in the form, then **Add card to page**.
+- **+ (bottom right of the preview screen)**: add a card. A **gallery** opens *(1.4.9+)*: the card types as tiles with a line on what each does, in tabs (**Lights & home**, **Media & TV**, **Shortcuts & grids**, **Layout**, **Advanced**) and with a **search**. The **For a device** tab starts from a device of your [catalogue](Web-Page#home-assistant): pick it, and the builder offers the cards that suit it, already filled in (for a Zidoo: the media player in full view with its apps, its TV remote, its sources; for an Apple TV: its remote). Pick a tile, fill in the form, then **Add card to page**; **← Other card types** goes back to the gallery.
+- **⧉ on a card** *(1.4.9+)*: copies it to other pages. Tick the pages (or **All**), choose **At the top** or **At the bottom**, then **Copy**: e.g. a scene grid of page buttons (Home, Activities, Lights, Shutters…) at the top of every page, as a menu.
 - **✎** on a card: edit it. **✕**: delete it, after a confirmation.
 - **↑ / ↓**, or **drag** a card: reorder.
 
 Each card type has its own form, and its own wiki page in the sidebar. Entities are picked from the [device catalogue](Web-Page#home-assistant) you set up on the web page, so you choose names, not raw ids.
 
 Card types are grouped: **Common**, **Media**, **Grids**, **Remotes**, **Home & layout**. Every card type has its own form; **Advanced (raw options)** only holds *Other / custom type…*, where you type a card's type and options as JSON. A [Row](Card-Row)'s cards are edited with the same forms, one after the other.
+
+**Folding sections** *(1.4.9+)*: the big forms (media player, TV remote, Apple TV remote) are split into **Essentials** (open), **Display**, **Controls**, **Apps & sources**, **Search, queue** and **Advanced**. Each closed section shows how many of its settings differ from a new card's (and how many apps it has), so you see at a glance what a card changes.
 
 ## The sections on the left
 
