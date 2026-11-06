@@ -16,7 +16,7 @@
 - [Media player](Card-MediaPlayer) · [Source select](Card-SourceSelect) · [Speaker group](Card-SpeakerGroup)
 - [Select](Card-Select) · [Monitor](Card-Monitor)
 - [Camera](Card-Camera) · [Vacuum](Card-Vacuum) · [Clock & weather](Card-ClockWeather)
-- [Plex](Card-Plex) · [Xbox](Card-Xbox) · [Picture elements](Card-PictureElements)
+- [Plex](Card-Plex) · [Xbox](Card-Xbox) · [Zidoo / Eversolo](Card-Zidoo) · [Picture elements](Card-PictureElements)
 - [Title](Card-Title) · [Row](Card-Row)
 - [Button grid](Card-ButtonGrid) · [Scene grid](Card-SceneGrid)
 - [TV remote / Apple TV remote](Card-Remote)

@@ -32,6 +32,7 @@ They're added to the device catalogue automatically, so the builder offers them 
 | Where | |
 | :--- | :--- |
 | **[TV remote card](Card-Remote)** (`tv_remote`) | Pick `remote.zidoo_…`: D-pad, back, home, menu, volume, power, play / pause and ±10 s work as is (Astrion translates the card's Android key names). App buttons: **This device's apps** in the builder fills them with the Zidoo's apps (Home Theater, Music Player, ZDMC…), and a new card gets them instead of Netflix & co. |
+| **[Zidoo / Eversolo card](Card-Zidoo)** (`zidoo`, 1.5.1-beta) | Its own card: buttons that follow what plays — a film's subtitles, audio and chapters, music's queue, an Eversolo's input and output |
 | **[Media player card](Card-MediaPlayer)** | State, title, cover, progress bar you can drag, play / pause, previous / next. **Browse** opens the Zidoo's [library](#library) |
 | **[Source select card](Card-SourceSelect)** | Open one of its apps |
 | **Buttons, [hotkeys](Hotkeys)** | Action *Call a service*: `remote.send_command` on `remote.zidoo_…` with a key (repeated while held, like IR) |

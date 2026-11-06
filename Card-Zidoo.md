@@ -1,0 +1,66 @@
+## 🎬 Zidoo / Eversolo Card (`zidoo`)
+
+> 🧪 Beta: in Astrion 1.5.1-beta.
+
+One card for a [Zidoo or an Eversolo added in Astrion](Zidoo-and-Eversolo), whose buttons follow what plays: a film gets its subtitles, audio tracks and chapters, music its queue and repeat, an Eversolo its input and output. Everything comes from the player itself (its control API, port 9529): no Home Assistant.
+
+## ✨ What it shows
+
+| What plays | The card |
+| :--- | :--- |
+| **A film or an episode** (Zidoo) | Backdrop, title, *Series · Season · Episode*, a bar you can tap or drag, −10 s / previous / play-pause / next / +10 s, and **Subtitles**, **Audio**, **Chapters** (the current subtitle and audio track written under them) |
+| **Music** | Cover, *artist · album*, what plays as an audiophile reads it (*FLAC · 44.1 kHz · 16 bit*), **Repeat** / previous / play-pause / next, and **Queue** |
+| **An Eversolo** | **Input** (the active one written under it) and **Output**, even when nothing plays. The header says which app or stream plays: *Apple Music*, *AirPlay*… |
+| **Nothing** | *Nothing playing*, then the apps |
+| **Off** | The name and the power button |
+
+The header has the player's name and state, **Browse** (its [library](Zidoo-and-Eversolo#library)) and power. Below everything: the player's apps (its utilities left out), or the card's own `apps`.
+
+## 🪟 The pop-ups
+
+- **Subtitles / Audio / Chapters**: one pop-up, a tab each. A tap on a subtitle or audio track changes it on the Zidoo, and the list stays open to try another. **Chapters** has *Previous chapter* and *Next chapter* (the Zidoo doesn't list its chapters).
+- **Queue**: the tracks of the play queue, with their cover and length when the player gives them; the one playing is outlined. A tap plays that track:
+  - ✅ the Eversolo's own player (local files);
+  - ✅ Eversolo's own Apple Music (the one in its app list);
+  - 👁️ Apple's Apple Music only shows its queue: it doesn't take a track chosen from elsewhere, so the list is read-only there (and Apple gives neither lengths nor most covers).
+- **Input and output** (Eversolo): its inputs (internal player, Bluetooth, USB-C, coaxial, optical), the active one ticked; then its outputs, as the Eversolo lists them (an output it can't use now is greyed), or its output keys (XLR, RCA, XLR + RCA, HDMI, SPDIF, USB DAC) when it doesn't list them. **Changing the output asks a second tap**: a wrong output cuts the sound.
+
+The remote's own buttons keep working while a pop-up is open; BACK closes it.
+
+## 🛠️ In the builder
+
+**Add card** › **Media** › **Zidoo / Eversolo**, or the **For a device** tab › your Zidoo or Eversolo › **Zidoo / Eversolo** (recommended). Pick the player, then untick the buttons you don't want: the card still only shows those that suit what plays.
+
+## ⚙️ Options
+
+```json
+{
+  "type": "zidoo",
+  "options": {
+    "entity": "media_player.zidoo_z9x",
+    "name": "Living room"
+  }
+}
+```
+
+| Option | Default | What it does |
+| :--- | :--- | :--- |
+| `entity` | — | The player added in Astrion (`media_player.zidoo_…`) |
+| `name` | the player's name | The name in the header |
+| `show_tracks` | `true` | A film: Subtitles, Audio, Chapters |
+| `show_queue` | `true` | Music: Queue |
+| `show_io` | `true` | An Eversolo: Input, Output |
+| `show_skip` | `true` | A film: −10 s / +10 s |
+| `show_repeat` | `true` | Music: Repeat (the player's own repeat key) |
+| `show_volume` | `false` | − / mute / + (leave it off when an amplifier sets the volume) |
+| `show_quality` | `true` | *FLAC · 44.1 kHz · 16 bit* under the title |
+| `show_apps` | `true` | The apps at the bottom |
+| `apps` | the player's apps | `[{ "name": "Plex", "app": "com.plexapp.android" }]`, as on the [TV remote card](Card-Remote) |
+| `apps_style` | text buttons | `"icons"`: labelled icons |
+
+## ℹ️ Good to know
+
+- The card is for a player **added in Astrion** (Devices › Players). For Home Assistant's Zidoo integration (HACS), use the [media player card](Card-MediaPlayer).
+- **Repeat** sends the player's repeat key: its state isn't shown (the player doesn't say it).
+- **Shuffle** isn't there: the player has no call for it.
+- The queue's track playing is found by its title and artist (the player doesn't mark it).
