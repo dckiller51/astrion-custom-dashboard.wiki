@@ -87,6 +87,17 @@ Its **inputs** are also in the **Sources** pop-up, before its apps: the active o
 
 Only what the Zidoo has scanned on its poster wall is there. The posters are loaded as you scroll and kept in memory only, nothing is written to the remote's storage.
 
+<table>
+  <tr>
+    <td align="center"><img src="images/cards/zidoo/zidoo_library_all.png" width="240" alt="All: posters with 4K / HDR badges"><br><sub>All, with 4K / HDR badges and ticks</sub></td>
+    <td align="center"><img src="images/cards/zidoo/zidoo_library_series.png" width="240" alt="A series and its seasons"><br><sub>A series: its seasons</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="images/cards/zidoo/zidoo_library_film.png" width="240" alt="A film page"><br><sub>A film: where it stopped, Play</sub></td>
+    <td align="center"><img src="images/cards/zidoo/zidoo_library_search.png" width="240" alt="Search"><br><sub>Search</sub></td>
+  </tr>
+</table>
+
 ### Eversolo: music library
 
  On an **Eversolo**, **Browse** opens its music library instead:

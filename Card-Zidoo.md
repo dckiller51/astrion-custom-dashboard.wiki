@@ -4,6 +4,23 @@
 
 One card for a [Zidoo or an Eversolo added in Astrion](Zidoo-and-Eversolo), whose buttons follow what plays: a film gets its subtitles, audio tracks and chapters, music its queue and repeat, an Eversolo its input and output. Everything comes from the player itself (its control API, port 9529): no Home Assistant.
 
+## 📸 Preview
+
+Zidoo Z9X:
+
+<table>
+  <tr>
+    <td align="center"><img src="images/cards/zidoo/zidoo_card_film.png" width="240" alt="A film playing"><br><sub>A film</sub></td>
+    <td align="center"><img src="images/cards/zidoo/zidoo_card_episode.png" width="240" alt="An episode playing"><br><sub>An episode: series, season, episode</sub></td>
+    <td align="center"><img src="images/cards/zidoo/zidoo_card_tracks_subtitles.png" width="240" alt="Subtitles pop-up"><br><sub>Subtitles</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="images/cards/zidoo/zidoo_card_tracks_audio.png" width="240" alt="Audio tracks pop-up"><br><sub>Audio tracks</sub></td>
+    <td align="center"><img src="images/cards/zidoo/zidoo_card_tracks_chapters.png" width="240" alt="Chapters pop-up"><br><sub>Chapters</sub></td>
+    <td align="center"><img src="images/cards/zidoo/zidoo_library_all.png" width="240" alt="Browse: the library"><br><sub>Browse: its library</sub></td>
+  </tr>
+</table>
+
 ## ✨ What it shows
 
 | What plays | The card |
