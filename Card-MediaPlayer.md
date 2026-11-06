@@ -19,7 +19,7 @@ Works with any Home Assistant `media_player`, and with an [Apple TV paired direc
 - **Only what the player supports** is shown: every button is checked live against the entity's `supported_features`, so a button the player can't do never appears, even if you asked for it.
 - **Artwork**: crop to fill, or show the whole image (`contain`). Use a **portrait** (2:3) tile for movie posters.
 - States are shown in the remote's language (Playing, Paused, Idle…).
-- **Browse**: the player's library, in the full variant and in the compact one's details, when the player can be browsed. A [Zidoo added in Astrion](Zidoo#library) opens its own library instead: poster grid, In progress, Series, Recent, Favourites, Search, then **Play** on the Zidoo.
+- **Browse**: the player's library, in the full variant and in the compact one's details, when the player can be browsed. A [Zidoo added in Astrion](Zidoo-and-Eversolo#library) opens its own library instead: poster grid, In progress, Series, Recent, Favourites, Search, then **Play** on the Zidoo.
 - **Music search**: a **Search music** button next to **Browse**, in the full variant and in the compact one's details. Type a title, an artist, an album: the player answers as you type, and filters narrow it to artists, albums, tracks or playlists. **Tap** a result to play it now, **+** to add it to the queue, **›** to open it (an artist's albums, an album's tracks…). It uses Home Assistant's own media search, so it works with every player that offers it: **Lyrion Music Server** (Squeezebox), **Music Assistant**… Nothing to set up.
 - **Queue**: a **Queue** button next to **Browse**, shown only when the player shares its queue or can clear it (see below). The list follows the player: it reloads when the track changes.
 

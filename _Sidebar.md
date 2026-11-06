@@ -30,7 +30,7 @@
 - [IR extenders](IR-Extenders)
 - [Apple TV (direct)](Apple-TV)
 - [Android TV (direct)](Android-TV)
-- [Zidoo (direct)](Zidoo)
+- [Zidoo & Eversolo (direct)](Zidoo-and-Eversolo)
 
 **🏡 Home Assistant**
 

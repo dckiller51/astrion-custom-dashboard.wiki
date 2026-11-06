@@ -19,7 +19,7 @@ Each paired Apple TV becomes a **`media_player.appletv_…` entity** that Astrio
 - state (playing / paused / idle), volume, the **list of installed apps**;
 - with Now Playing: title, artist, artwork, position.
 
-Beside it, a **`remote.appletv_…` entity**, like the [Android TV](Android-TV) and [Zidoo](Zidoo) ones: `remote.send_command` takes the Apple TV's command names (`Menu`, `Select`, `Up`…) and the Android TV names the TV remote card and hotkeys send (`DPAD_UP` → Up, `DPAD_CENTER` → Select, `BACK` → Menu, `MEDIA_PLAY_PAUSE`…); `POWER`, `turn_on` / `turn_off` / `toggle` wake it or put it to sleep.
+Beside it, a **`remote.appletv_…` entity**, like the [Android TV](Android-TV) and [Zidoo](Zidoo-and-Eversolo) ones: `remote.send_command` takes the Apple TV's command names (`Menu`, `Select`, `Up`…) and the Android TV names the TV remote card and hotkeys send (`DPAD_UP` → Up, `DPAD_CENTER` → Select, `BACK` → Menu, `MEDIA_PLAY_PAUSE`…); `POWER`, `turn_on` / `turn_off` / `toggle` wake it or put it to sleep.
 
 It's added to the device catalogue automatically, so the builder offers it everywhere a media player fits:
 

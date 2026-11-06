@@ -83,7 +83,7 @@ Each TV becomes a `media_player.androidtv_…` and a `remote.androidtv_…` enti
 
  **+ Add Zidoo / Eversolo**: turn the player on, type its **IP address** and a name, then **Add**. No code to type: the remote asks the player for its model and MAC address.
 
-Each player becomes a `media_player.zidoo_…` and a `remote.zidoo_…` entity that the TV remote card, other cards, hotkeys and Activities can use, without Home Assistant. See [Zidoo (direct)](Zidoo).
+Each player becomes a `media_player.zidoo_…` and a `remote.zidoo_…` entity that the TV remote card, other cards, hotkeys and Activities can use, without Home Assistant. See [Zidoo (direct)](Zidoo-and-Eversolo).
 
 ## Weather
 

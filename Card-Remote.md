@@ -7,7 +7,7 @@ Two on-screen remotes: one for an **Android / Google TV** (through Home Assistan
 
 ## 📺 TV Remote Card (`tv_remote`)
 
-A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typically the **Android TV Remote** integration, an [Android TV](Android-TV), a [Zidoo](Zidoo) or an [Apple TV](Apple-TV) added in Astrion. Every key calls `remote.send_command` on that entity.
+A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typically the **Android TV Remote** integration, an [Android TV](Android-TV), a [Zidoo](Zidoo-and-Eversolo) or an [Apple TV](Apple-TV) added in Astrion. Every key calls `remote.send_command` on that entity.
 
 > This card works with a `remote.*` entity: from Home Assistant, or from an Android TV [paired directly with Astrion](Android-TV) *(no Home Assistant needed)*. For an IR or Harmony TV, use a [Button grid](Card-ButtonGrid) and the remote's physical keys ([Hotkeys](Hotkeys)).
 
@@ -48,11 +48,11 @@ A D-pad remote for a TV exposed in Home Assistant as a `remote.*` entity, typica
 | `media_entity` | string | `media_player.<same name as remote_entity>` | The TV's `media_player`, used by the `{ name, app }` buttons. The default is what the Android TV Remote integration creates. |
 | `show_volume` | bool | `true` | The volume row. Off, the now-playing pop-up has none either. |
 | `mute_entity` | string | `remote_entity` | The `remote.*` entity the volume row is sent to, e.g. a soundbar's. |
-| `apps` | list | Netflix, YouTube, Prime Video, Plex (a [Zidoo](Zidoo)'s own apps for a Zidoo) | `{ "name", "app" }` (Android package name), or `{ "name", "service", "entity_id", "data" }`. Optional `icon` (`/sdcard/astrion/icons/xxx.png` or a URL) and `color` (`#RRGGBB`, the tile behind the initials). `[]` for none. |
+| `apps` | list | Netflix, YouTube, Prime Video, Plex (a [Zidoo](Zidoo-and-Eversolo)'s own apps for a Zidoo) | `{ "name", "app" }` (Android package name), or `{ "name", "service", "entity_id", "data" }`. Optional `icon` (`/sdcard/astrion/icons/xxx.png` or a URL) and `color` (`#RRGGBB`, the tile behind the initials). `[]` for none. |
 | `layout` | string | `classic` | `classic`: the remote first, now playing on one line. `full`: large cover, progress bar to drag, −10 s / Play-Pause / +10 s, app icons, then a round D-pad between back / home / menu and the volume buttons, sized to fit the screen. |
 | `show_skip` | bool | `true` | Full layout: the −10 s / Play-Pause / +10 s row. Without it the D-pad gets bigger; the progress bar still seeks. |
 | `show_dpad` | bool | `true` | `false` hides the D-pad, e.g. when the remote's own arrow keys drive the TV through [hotkeys](Hotkeys). Back / home / menu and the volume stay, as rows. |
-| `show_browse` | bool | `true` | A **Browse** button in the header, for a [Zidoo or an Eversolo added in Astrion](Zidoo#library): the Zidoo's films and series, the Eversolo's music |
+| `show_browse` | bool | `true` | A **Browse** button in the header, for a [Zidoo or an Eversolo added in Astrion](Zidoo-and-Eversolo#library): the Zidoo's films and series, the Eversolo's music |
 | `show_sources` | bool | `true` | A button in the header opens every source / app of `media_entity` in a pop-up (tiles with the card's app icons, or the icon [uploaded](Web-Page#icons) with the app's name, e.g. `Netflix.png`, `disney.png` for *Disney+*; the current one outlined). The card's own `apps` come first, in their order, then the player's other sources; a tap selects it; the remote's buttons (hotkeys) keep working while it is open, BACK closes it. Only shown when the player gives a `source_list` (Zidoo, Apple TV, Android TV, a TV's or amplifier's inputs…). |
 | `show_apps` | bool | `true` | `false`: no app shortcuts on the card; its `apps` still set the order and icons of the sources pop-up. |
 | `show_keypad` | bool | `false` | A button in the header opens a 0–9 keypad, for channels or a Zidoo's skip speed. By default each digit goes to `remote_entity` and OK sends the card's `center` command; the `keypad_*` options below send it elsewhere. |

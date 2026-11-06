@@ -24,7 +24,7 @@ In the [builder](Builder), **2. Activities › + New Activity**. A wizard guides
    - Home Assistant entities;
    - Apple TVs paired [directly](Apple-TV);
    - Android TVs paired [directly](Android-TV);
-   - [Zidoo players](Zidoo) added in Astrion: they're in the Home Assistant section (`media_player.zidoo_…`).
+   - [Zidoo players](Zidoo-and-Eversolo) added in Astrion: they're in the Home Assistant section (`media_player.zidoo_…`).
 4. **Configure each device**:
    - **Power on** / **Power off** commands;
    - **Input** to select, a single command or a full input sequence from a Harmony profile;
