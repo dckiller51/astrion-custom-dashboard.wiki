@@ -23,19 +23,19 @@ In the [builder](Builder), **2. Activities › + New Activity**. A wizard guides
    - Harmony devices;
    - Home Assistant entities;
    - Apple TVs paired [directly](Apple-TV);
-   - Android TVs paired [directly](Android-TV) *(1.3.6+)*;
-   - [Zidoo players](Zidoo) added in Astrion *(1.4.6+)*: they're in the Home Assistant section (`media_player.zidoo_…`).
+   - Android TVs paired [directly](Android-TV);
+   - [Zidoo players](Zidoo) added in Astrion: they're in the Home Assistant section (`media_player.zidoo_…`).
 4. **Configure each device**:
    - **Power on** / **Power off** commands;
    - **Input** to select, a single command or a full input sequence from a Harmony profile;
    - **Power on when this Activity starts**: uncheck it for an always-on device;
    - **Power off when this Activity ends**: with **Off** / the Power key, or when another Activity that doesn't use this device takes the room. Leave it ticked for an amp shared by all your Activities: switching between them never turns it off anyway (see below), and Off does. Untick it only for a device that must never be turned off by Astrion;
-   - **Keep this device on when switching to another Activity** *(1.3.5+)*: a setting of the device, shared by every Activity that uses it. For a TV that Home Assistant sees as two entities (Bravia for power and HDMI, Android TV / ADB for the apps), tick it on the Android TV one: going from Netflix back to Watch TV won't switch the TV off through it. "Off" still switches it off if the box above is ticked;
+   - **Keep this device on when switching to another Activity**: a setting of the device, shared by every Activity that uses it. For a TV that Home Assistant sees as two entities (Bravia for power and HDMI, Android TV / ADB for the apps), tick it on the Android TV one: going from Netflix back to Watch TV won't switch the TV off through it. "Off" still switches it off if the box above is ticked;
    - **Delay** after power on, for slow TVs.
 5. **Volume**: which device the VOLUME / MUTE keys control while this Activity runs, and its commands.
 6. **Review**, plus **Now playing on the dock clock**: the device whose title and artwork the [dock screen](Dock-Screen) shows. Then **Save Activity**.
 
-**Order** *(since 1.4.4)*: in the list, **↑** / **↓** move an Activity within its room, e.g. *Watch TV* then *Watch TV - Movies*. The builder's Activity pickers follow that order.
+**Order**: in the list, **↑** / **↓** move an Activity within its room, e.g. *Watch TV* then *Watch TV - Movies*. The builder's Activity pickers follow that order.
 
 ### Putting it on the dashboard
 
@@ -115,7 +115,7 @@ Hotkeys can be tracked too, in the JSON: `"track": true`, `"room": "Living room"
 
 See also: [Hotkeys](Hotkeys) · [Card Scene grid](Card-SceneGrid) · [Recipes](Recipes)
 
-## Home Assistant devices *(1.3.5+)*
+## Home Assistant devices
 
 For a Home Assistant device, an Activity checks what Home Assistant reports when it starts: `turn_on` only if the device is off, `select_source` only if it isn't already on that source, no `turn_off` for a device already off. If Home Assistant doesn't know (entity unavailable, disconnected), the command is sent anyway. IR and Harmony devices can't report their state, so Astrion remembers it for them (see **Help** in Active Activities to correct it).
 

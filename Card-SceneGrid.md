@@ -48,6 +48,9 @@ One tile can combine several actions (e.g. start a Harmony activity **and** open
 | `icon_fill` | bool | `false` | The icon fills the whole tile. |
 | `tile_height` | int | `74` (`120` with `icon_fill`, `58` without any icon) | Tile height in dp. |
 | `font_size` | int | `15` (`12` under an icon) | Label size in sp. |
+| `icon_size` | int | `28` | Icon height in dp. A wide logo gets the width its shape needs, up to the tile's; without `tile_height` the tile grows with it. |
+| `icon_fit` | string | `"contain"` | `"contain"`: the whole logo, its shape kept; `"fill"`: fills the tile's width at that height, cropping what spills over; `"stretch"`: stretched to the tile's width. |
+| `icon_trim` | bool | `false` | Cuts the icons' transparent margins first: a logo drawn in a band of a larger picture (e.g. a 182 × 102 channel logo) then uses its full size. |
 | `center_last_row` | bool | `false` | Center an incomplete last row instead of aligning it left. |
 | `scenes` | list | — | The tiles, see below. An empty cell is `{ "spacer": true }`. |
 
@@ -60,7 +63,7 @@ If any tile has an icon, every tile of the card uses the taller icon layout, so 
 | `name` | string | Label. Defaults to the entity's name, or the page name. |
 | `icon` | string | Path of an uploaded icon, e.g. `/sdcard/astrion/icons/netflix.png`. |
 | `color` | string | Tile colour, `#RRGGBB` or `#AARRGGBB`. |
-| `text_color` | string | Label colour *(since 1.4.4)*. Default: black or white, whichever reads best on the tile colour. |
+| `text_color` | string | Label colour. Default: black or white, whichever reads best on the tile colour. |
 | `entity_id` | string | Scene or script to turn on. |
 | `activity` | string | Id of a composed [Activity](Activities) to start. Its own page opens; the tile's `page` is ignored. |
 | `activityId` | string | Harmony activity id. |
@@ -81,7 +84,7 @@ If any tile has an icon, every tile of the card uses the taller icon layout, so 
 | `track` | bool | Treat this tile as an Activity. Needs `room`. Not needed with `activity` (always tracked). |
 | `room` | string | The room of that Activity. |
 | `devices` | list | Optional: catalogue ids of the devices this tile turns on, so a later composed Activity knows they're already on. |
-| `nowPlayingEntity` | string | Optional *(1.2.8+)*: the `media_player` the [dock screen](Dock-Screen) shows while it runs. |
+| `nowPlayingEntity` | string | Optional: the `media_player` the [dock screen](Dock-Screen) shows while it runs. |
 
 ### Highlighting
 
@@ -92,7 +95,7 @@ If any tile has an icon, every tile of the card uses the taller icon layout, so 
 | `active_color` | string | Tile colour while active. |
 | `active_border` | bool or string | `true` for an outline in the accent colour, or a colour like `#FFFFC107`. |
 
-"Active" means: `state_entity` is in `state_value`, or, for a tile **without** `state_entity`, while its **Activity** runs (`activity`, or `track` with `room`) *(since 1.4.4)*. A tile with neither can't be active: the builder then asks for one instead of dropping the two settings.
+"Active" means: `state_entity` is in `state_value`, or, for a tile **without** `state_entity`, while its **Activity** runs (`activity`, or `track` with `room`). A tile with neither can't be active: the builder then asks for one instead of dropping the two settings.
 
 ## 📄 JSON Configuration Example
 

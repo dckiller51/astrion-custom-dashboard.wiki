@@ -47,6 +47,4 @@ In the builder: **+ Add a card to the row** opens the normal card form; its butt
 }
 ```
 
-💡 Before 1.2.9, the row was JSON only: build each card as a normal card, copy their JSON, then wrap them in a row.
-
 See also: [Builder](Builder)

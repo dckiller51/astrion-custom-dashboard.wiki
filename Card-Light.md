@@ -31,7 +31,9 @@ The Light card allows you to control smart bulbs, LED strips, and dimmers connec
 | `type` | String | *Required* | Must be set to `"light"`. |
 | `name` | String | Optional | Custom display name for the card. |
 | `entity_id` | String | *Required* | The Home Assistant entity ID (e.g., `light.lumieres_salon`). |
+| `layout` | String | `"default"` | `"default"`: icon and name, controls below; `"horizontal"`: controls on the right, one row; `"vertical"`: everything centred in one column. |
 | `use_light_color` | Boolean | `false` | Adapts the card accent color based on the light's current color/state. |
+| `show_brightness` | Boolean | `true` | The state line reads the brightness (`60%`) while the light is on; `false` always shows a plain *On*. |
 | `show_brightness_control` | Boolean | `true` | Displays the slider to control brightness. |
 | `show_color_temp_control` | Boolean | `false` | Displays the color temperature selector (warm/cool white). |
 | `show_color_control` | Boolean | `false` | Displays the full RGB color picker wheel. |

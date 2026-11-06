@@ -39,6 +39,9 @@ A grid of smaller buttons, each firing any action: a Home Assistant service, a H
 | `show_labels` | bool | `true` | `false`: a button with an icon shows only the icon; buttons without one keep their name. The name stays as the icon's description. |
 | `tile_height` | int | `48` (`68` with an icon above) | Button height in dp. |
 | `font_size` | int | `15` (`12` under an icon) | Label size in sp. |
+| `icon_size` | int | `32` | Icon height in dp. A wide logo gets the width its shape needs, up to the tile's; without `tile_height` the tile grows with it. |
+| `icon_fit` | string | `"contain"` | `"contain"`: the whole logo, its shape kept; `"fill"`: fills the tile's width at that height, cropping what spills over; `"stretch"`: stretched to the tile's width. |
+| `icon_trim` | bool | `false` | Cuts the icons' transparent margins first: a logo drawn in a band of a larger picture (e.g. a 182 × 102 channel logo) then uses its full size. |
 | `center_last_row` | bool | `false` | Center an incomplete last row instead of aligning it left. |
 | `buttons` | list | — | The buttons, see below. An empty cell is `{ "spacer": true }`. |
 
@@ -48,8 +51,8 @@ A grid of smaller buttons, each firing any action: a Home Assistant service, a H
 | :--- | :--- | :--- |
 | `name` | string | Label. |
 | `icon` | string | Path of an uploaded icon. |
-| `color` | string | Button colour, `#RRGGBB` or `#AARRGGBB`, over the theme's *(since 1.4.4)*. Builder: *Button color*. |
-| `text_color` | string | Label colour, over the theme's *(since 1.4.4)*. Builder: *Text color*. |
+| `color` | string | Button colour, `#RRGGBB` or `#AARRGGBB`, over the theme's. Builder: *Button color*. |
+| `text_color` | string | Label colour, over the theme's. Builder: *Text color*. |
 | `service` | string | Home Assistant service, e.g. `media_player.select_source`. |
 | `entity_id` | string | Target entity of the service. |
 | `data` | object | Extra service data. |
@@ -61,10 +64,10 @@ A grid of smaller buttons, each firing any action: a Home Assistant service, a H
 | `stopActivity` | string | Turn off the Activity of this room, or `*`. |
 | `closePopup` | bool | Close the popup on screen after the press. |
 | `long_press` | object | A second action on hold, same fields as a [scene grid tile](Card-SceneGrid#each-tile-scenes). |
-| `long_press_only` | bool | `true`: a tap does nothing, **holding** sends the button's action (since 1.4.1). For a key you don't want to press by mistake, e.g. **Record** next to a number pad. Builder: *Only on a long press*. `long_press` is then not used. |
+| `long_press_only` | bool | `true`: a tap does nothing, **holding** sends the button's action. For a key you don't want to press by mistake, e.g. **Record** next to a number pad. Builder: *Only on a long press*. `long_press` is then not used. |
 | `state_entity` | string | Entity to watch for the active state. |
 | `state_value` | string or list | State(s) that count as active. |
-| `active_color` | string | Button colour while active. Needs `state_entity` (the builder says so since 1.4.4, instead of silently dropping it). |
+| `active_color` | string | Button colour while active. Needs `state_entity` (the builder says so). |
 | `active_border` | bool or string | `true` for an accent outline, or a colour. Needs `state_entity` too. |
 
 ## 📄 JSON Configuration Example

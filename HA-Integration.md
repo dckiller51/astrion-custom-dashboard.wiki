@@ -16,7 +16,7 @@ Requires Home Assistant **2026.9** or newer.
 
 ### Password
 
-If the remote's web page has a **password** (*Settings › Web configuration* on the remote, Astrion 1.4.6+), enter it in the **Password** field when adding the remote; otherwise leave it empty. Set or changed it later on the remote? Home Assistant shows a **re-authentication** notice: click it and type the new password. The entry's **Reconfigure** also takes it (empty keeps the saved one). Needs the integration 2026.11.0 or later.
+If the remote's web page has a **password** (*Settings › Web configuration* on the remote), enter it in the **Password** field when adding the remote; otherwise leave it empty. Set or changed it later on the remote? Home Assistant shows a **re-authentication** notice: click it and type the new password. The entry's **Reconfigure** also takes it (empty keeps the saved one). Needs the integration 2026.11.0 or later.
 
 Then **turn on push** (strongly recommended):
 

@@ -107,7 +107,7 @@ With `--wake-keys`, the service watches the keys **before Android**. When a key 
 
 A held key is replayed as one short press.
 
-**A key that only wakes the screen** *(since 1.4.2)*: add `--wake-only ok` to the install command (step 3), e.g. `install.sh --adb-allow 192.168.1.20 --wake-keys --wake-only ok`. With the screen off, **OK** then just turns the screen on, nothing is sent: handy to look at the dashboard (your lights…) while the TV page is shown. Every other key still acts on the first press: volume, channels… Any key can be chosen, by its name below; repeat `--wake-only` for several keys (e.g. `--wake-only ok --wake-only menu`). `status.sh` shows the wake-only keys.
+**A key that only wakes the screen**: add `--wake-only ok` to the install command (step 3), e.g. `install.sh --adb-allow 192.168.1.20 --wake-keys --wake-only ok`. With the screen off, **OK** then just turns the screen on, nothing is sent: handy to look at the dashboard (your lights…) while the TV page is shown. Every other key still acts on the first press: volume, channels… Any key can be chosen, by its name below; repeat `--wake-only` for several keys (e.g. `--wake-only ok --wake-only menu`). `status.sh` shows the wake-only keys.
 
 | Key | Name | Linux code |
 |---|---|---|

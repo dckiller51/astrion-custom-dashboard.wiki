@@ -4,6 +4,8 @@
 >
 > Riferimento: repository [`dckiller51/astrion-custom-dashboard`](https://github.com/dckiller51/astrion-custom-dashboard), branch `main`, commit `d73ec52` (app 1.1.4). Ogni opzione descritta è stata verificata nel sorgente Kotlin (`config/DashboardLoader.kt`, `config/AppConfig.kt`, `cards/impl/*.kt`). Le versioni successive potrebbero cambiare.
 >
+> ⚠️ **Dalla 1.4** sono state aggiunte molte opzioni che questa guida non elenca ancora (dispositivi diretti come Apple TV, Android TV, Zidoo ed Eversolo; pop-up Sorgenti e tastierino 0–9; scorciatoie app sulla scheda lettore multimediale; `swipePages`; più stati di apertura / chiusura automatica…). Le pagine wiki di ogni scheda ([TV remote](Card-Remote), [Lettore multimediale](Card-MediaPlayer), …), [Builder](Builder) e [Hotkeys](Hotkeys) sono sempre aggiornate: consultale per l'elenco completo delle opzioni.
+>
 > Tutti gli esempi usano **entità fittizie** (`light.soggiorno`, `media_player.salotto`, …): sostituiscile con le tue.
 
 ## Indice

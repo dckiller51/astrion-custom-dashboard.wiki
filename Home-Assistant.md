@@ -47,7 +47,7 @@ By default, the [Home Assistant integration](HA-Integration) asks the remote for
 
 It is faster, and it saves battery: each poll wakes the remote's Wi-Fi, so with the webhook the integration polls only every 5 minutes instead of every 10 seconds.
 
-**Where to find the id**: Home Assistant › *Settings › Devices & services › Astrion Custom Dashboard* › **Configure**. Copy the **webhook id** shown there into the remote's **Webhook id** field. *(Remote 1.2.7+ and integration 2026.10.0+ for battery and button events.)*
+**Where to find the id**: Home Assistant › *Settings › Devices & services › Astrion Custom Dashboard* › **Configure**. Copy the **webhook id** shown there into the remote's **Webhook id** field. *(integration 2026.10.0+ for battery and button events.)*
 
 ## Battery: quiet mode while the screen is off
 

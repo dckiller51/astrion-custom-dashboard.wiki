@@ -13,12 +13,13 @@ Works with any Home Assistant `media_player`, and with an [Apple TV paired direc
 - **Compact** *(default)*: a Mushroom-style tile with a round artwork/icon, name and state, and a control row. A small swap button switches the row between **transport** (previous / play-pause / next / shuffle / repeat / power) and **volume** (mute, − / +, or a slider).
   - **Tap** the tile: play/pause.
   - **Long press**: a detail window with all controls, the volume slider and power.
-- **Full**: big artwork, title and artist, a **live progress bar** (tap or drag it to jump, when the player can seek *(1.4.8+)*), then the transport and volume rows. Optional **top buttons** fire any service, e.g. group / ungroup speakers.
+- **Full**: big artwork, title and artist, a **live progress bar** (tap or drag it to jump, when the player can seek) — in the compact one's details too, then the transport and volume rows. Optional **top buttons** fire any service, e.g. group / ungroup speakers.
 - **What's playing** instead of just the player's name: title, artist, app (`use_media_info`).
 - **Volume level** at the end of the state line: `Playing ⸱ 35%`.
 - **Only what the player supports** is shown: every button is checked live against the entity's `supported_features`, so a button the player can't do never appears, even if you asked for it.
 - **Artwork**: crop to fill, or show the whole image (`contain`). Use a **portrait** (2:3) tile for movie posters.
 - States are shown in the remote's language (Playing, Paused, Idle…).
+- **Browse**: the player's library, in the full variant and in the compact one's details, when the player can be browsed. A [Zidoo added in Astrion](Zidoo#library) opens its own library instead: poster grid, In progress, Series, Recent, Favourites, Search, then **Play** on the Zidoo.
 - **Music search**: a **Search music** button next to **Browse**, in the full variant and in the compact one's details. Type a title, an artist, an album: the player answers as you type, and filters narrow it to artists, albums, tracks or playlists. **Tap** a result to play it now, **+** to add it to the queue, **›** to open it (an artist's albums, an album's tracks…). It uses Home Assistant's own media search, so it works with every player that offers it: **Lyrion Music Server** (Squeezebox), **Music Assistant**… Nothing to set up.
 - **Queue**: a **Queue** button next to **Browse**, shown only when the player shares its queue or can clear it (see below). The list follows the player: it reloads when the track changes.
 
@@ -54,10 +55,10 @@ Some speakers can't search by themselves, e.g. a Sonos taken over by Music Assis
 | `music_search` | bool | `false` | The **Search music** button. |
 | `search_player` | string | the card's `entity_id` | The player that searches, plays the results and holds the queue. |
 | `show_queue` | bool | `true` | The **Queue** button, when the player shares its queue or can clear it. |
-| `show_sources` | bool | `false` | Full view: a **Sources** button opening every source / app of the player in a pop-up; a tap selects it *(1.4.9+)*. |
-| `keypad_entity` / `keypad_ir_device` / `keypad_harmony_device` | string | — | Full view: a **123** button opening a 0–9 keypad, sent to that `remote` entity (e.g. `remote.zidoo_zidoo`), [IR device](IR-Devices) or Harmony device. Same `keypad_*` options as the [TV remote card](Card-Remote) (`keypad_commands`, `keypad_remote_device`, `keypad_hub`); OK only when `keypad_commands` has `ok` *(1.4.9+)*. |
-| `apps` | list | — | Full view: app shortcuts under the controls, same entries as the [TV remote card](Card-Remote)'s `apps` (`{ "name", "app", "icon" }` opened on this player, or `{ "name", "service", "entity_id", "data" }`). They also order the Sources pop-up and give it their icons *(1.4.9+)*. |
-| `apps_style` | string | `"buttons"` | `"buttons"`: text buttons, two a row; `"icons"`: labelled icons, five a row *(1.4.9+)*. |
+| `show_sources` | bool | `false` | Full view: a **Sources** button opening every source / app of the player in a pop-up; a tap selects it. |
+| `keypad_entity` / `keypad_ir_device` / `keypad_harmony_device` | string | — | Full view: a **123** button opening a 0–9 keypad, sent to that `remote` entity (e.g. `remote.zidoo_zidoo`), [IR device](IR-Devices) or Harmony device. Same `keypad_*` options as the [TV remote card](Card-Remote) (`keypad_commands`, `keypad_remote_device`, `keypad_hub`); OK only when `keypad_commands` has `ok`. |
+| `apps` | list | — | Full view: app shortcuts under the controls, same entries as the [TV remote card](Card-Remote)'s `apps` (`{ "name", "app", "icon" }` opened on this player, or `{ "name", "service", "entity_id", "data" }`). They also order the Sources pop-up and give it their icons. |
+| `apps_style` | string | `"buttons"` | `"buttons"`: text buttons, two a row; `"icons"`: labelled icons, five a row. |
 
 ## 📄 JSON Configuration Example
 

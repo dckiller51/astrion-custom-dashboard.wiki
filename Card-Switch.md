@@ -29,9 +29,7 @@ For a light with brightness and colour, use the [Light card](Card-Light) instead
 | `entity_id` | string | — | The entity to toggle. **Required.** |
 | `name` | string | friendly name | Name shown on the tile. |
 | `on_color` | string | `#FF2E5A46` (green) | Tile background when on: `#RRGGBB`, or `#AARRGGBB` for transparency, e.g. `#805A1F1F`. |
-| `icon` | string | power | Keyword: `heater` (or `heat`), `fan`, `bulb` (or `light`), or a PNG path like `/sdcard/astrion/icons/heater.png` *(1.2.9+)*. Anything else shows the power icon. |
-
-> Before 1.2.9, a PNG path showed the power icon and a 6-digit `on_color` made the tile transparent.
+| `icon` | string | power | Keyword: `heater` (or `heat`), `fan`, `bulb` (or `light`), or a PNG path like `/sdcard/astrion/icons/heater.png`. Anything else shows the power icon. |
 
 ## 📄 JSON Configuration Example
 

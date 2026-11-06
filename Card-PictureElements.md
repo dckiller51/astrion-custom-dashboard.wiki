@@ -39,8 +39,8 @@ In the builder: pick the plan among your icons, add buttons, and — when the bu
 | `entity_id` | string | — | Entity to toggle. Lit while it's `on`. |
 | `service` | string | — | Service to call instead, e.g. `light.turn_off`. |
 | `targets` | list | — | Entities the `service` is called on. |
-| `icon` | string | bulb | `power` for a power icon, or a PNG path *(1.2.9+)*. Otherwise a bulb. |
-| `on_color` | string | amber | Background while on, `#RRGGBB` or `#AARRGGBB` *(1.2.9+)*. |
+| `icon` | string | bulb | `power` for a power icon, or a PNG path. Otherwise a bulb. |
+| `on_color` | string | amber | Background while on, `#RRGGBB` or `#AARRGGBB`. |
 
 ### Vacuum (`vacuum`)
 

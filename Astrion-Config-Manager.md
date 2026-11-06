@@ -17,8 +17,8 @@ The remote's own [web page](Web-Page) and [builder](Builder) are enough for a si
 | Where | Browser, on the remote's web page | Home Assistant sidebar (**Astrion**) |
 | Remotes | One at a time | All of them, in one list |
 | Forms for every card | ✅ | ✅ |
-| Undo / redo | ✅ *(1.3.0)* | ✅ |
-| Version history | ✅ on the remote, last 30 + pinned *(1.3.0)* | ✅ every version, named milestones, in HA backups |
+| Undo / redo | ✅ | ✅ |
+| Version history | ✅ on the remote, last 30 + pinned | ✅ every version, named milestones, in HA backups |
 | Checks entities exist in HA before sending | — | ✅ sending is blocked on errors |
 | Copy a page to another remote | — | ✅ with its icons, IR devices and links |
 | Detects changes made on the remote itself | — | ✅ "Changed on device" |
@@ -42,7 +42,7 @@ Both work together: you can use the builder for a quick change and the add-on fo
 
 ## Getting along with the remote
 
-- **Every send from the add-on is also kept on the remote** *(Astrion 1.3.0+)*: it appears in the builder's **🕘 Version history**, so it can be restored from either side.
+- **Every send from the add-on is also kept on the remote**: it appears in the builder's **🕘 Version history**, so it can be restored from either side.
 - **A change made on the remote** (its builder, its web page, its Settings) is reported by the add-on as *Changed on device*. You choose: import it as a new version, overwrite it, or ignore it. Nothing is applied on its own.
 - **New Astrion versions**: the add-on follows each Astrion release and beta. Options it doesn't know yet are **kept as they are**, never removed. Check its [changelog](https://github.com/dvbit/ha-astrion-config-manager/blob/main/astrion_config_manager/CHANGELOG.md) for the Astrion version it supports.
 

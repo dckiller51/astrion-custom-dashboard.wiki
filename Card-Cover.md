@@ -31,8 +31,12 @@ The Cover card allows you to control roller shutters, Venetian blinds, gates, an
 | `type` | String | *Required* | Must be set to `"cover"`. |
 | `name` | String | Optional | Custom display name for the card. |
 | `entity_id` | String | *Required* | The Home Assistant entity ID (e.g., `cover.volet_salon`). |
-| `show_position_control` | Boolean | `true` | Displays the slider to control the opening position. |
-| `show_tilt_control` | Boolean | `false` | Displays the controls for adjusting blind tilt angles. |
+| `layout` | String | `"default"` | `"default"`: icon and name, controls below; `"horizontal"`: controls on the right, one row; `"vertical"`: everything centred in one column. |
+| `show_buttons_control` | Boolean | `true` | Open / stop / close buttons. |
+| `show_position_control` | Boolean | `false` | A slider to drag the opening position (only when the cover reports a position). |
+| `show_tilt_position_control` | Boolean | `false` | A slider to drag the tilt of Venetian blinds (only when the cover reports a tilt). |
+
+> Without any of the three `show_…_control` options the card shows its open / stop / close buttons. As soon as one is set, only the ones set to `true` show; with several, a small chevron switches between them (as in Mushroom).
 
 ---
 
@@ -50,7 +54,7 @@ Voici un exemple de configuration JSON pour intégrer des volets et stores dans 
         "name": "Volet Salon",
         "entity_id": "cover.volet_salon",
         "show_position_control": true,
-        "show_tilt_control": false
+        "show_tilt_position_control": false
       }
     },
     {
@@ -59,7 +63,7 @@ Voici un exemple de configuration JSON pour intégrer des volets et stores dans 
         "name": "Volet Chambre",
         "entity_id": "cover.volet_chambre",
         "show_position_control": true,
-        "show_tilt_control": false
+        "show_tilt_position_control": false
       }
     }
   ],

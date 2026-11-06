@@ -28,12 +28,12 @@ Black and quiet: a big thin clock, then a line with the **date**, the **weather*
 | **Time format** | like the remote | 12 h or 24 h. |
 | **Weather** | none | A `weather.*` entity for the clock, or **Built-in weather** (`weather.astrion`, no Home Assistant needed, see [Clock & weather](Card-ClockWeather#-weather-without-home-assistant)). |
 | **Show the battery level** | on | On the clock line. |
-| **Room of this remote** *(1.2.8)* | none | See *Now playing* below. |
+| **Room of this remote** | none | See *Now playing* below. |
 | **Now playing from** | any player | Which media players the clock may show. None ticked = any one that is playing. |
 
 The settings below the mode only appear for the modes that use them.
 
-## Now playing: which player? *(1.2.8)*
+## Now playing: which player?
 
 The clock picks what to show in this order:
 

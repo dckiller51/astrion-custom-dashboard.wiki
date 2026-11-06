@@ -74,7 +74,7 @@ http://<remote-ip>:8080
 
 > 💡 Give the remote a **fixed IP** (DHCP reservation) in your router, so this address never changes.
 
-**From a phone** *(since 1.4.3)*:
+**From a phone**:
 
 1. On the remote, open **Settings** (hold the **Menu** key) › **Web configuration**.
 2. Scan the **QR code** with the phone's camera: the web page opens.

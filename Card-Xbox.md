@@ -50,7 +50,7 @@ The game you're playing and your counters (gamerscore, achievements…), from on
 | `profile_entity` | string | — | Xbox: the profile `binary_sensor.<gamertag>` (gamerpic, name, online). |
 | `game_entity` | string | — | The game being played: `sensor.<gamertag>_now_playing` (Xbox) or `sensor.trueachievements_<gamertag>_jeu_en_cours` (TrueAchievements; the name depends on Home Assistant's language). |
 | `picture_entity` | string | — | The game's cover from an `image` entity. Xbox: `image.<gamertag>_now_playing` (set by **Fill in**), served through Home Assistant. Empty: the game entity's own picture. |
-| `stats` | list | — | Up to 8 counters: `{ "entity_id": "…", "name": "…", "icon": "…", "color": "#RRGGBB" }`. Only `entity_id` is required. `name`: the entity's name without the account part otherwise. `icon`: `auto` (default, by the entity), `gamerscore`, `star`, `percent`, `trophy`, `lost_completions` (red trophy, since 1.4.5), `medal`, `controller`, `people`, `chart`, `none`, or an uploaded icon path such as `/sdcard/astrion/icons/xbox.png`. `color`: tint of a built-in icon. |
+| `stats` | list | — | Up to 8 counters: `{ "entity_id": "…", "name": "…", "icon": "…", "color": "#RRGGBB" }`. Only `entity_id` is required. `name`: the entity's name without the account part otherwise. `icon`: `auto` (default, by the entity), `gamerscore`, `star`, `percent`, `trophy`, `lost_completions` (red trophy), `medal`, `controller`, `people`, `chart`, `none`, or an uploaded icon path such as `/sdcard/astrion/icons/xbox.png`. `color`: tint of a built-in icon. |
 | `stats_per_row` | int | `2` | Counters per row, 1 to 4. |
 | `show_stat_icons` | bool | `true` | `false` hides every counter's icon. |
 | `sync_entity` | string | — | TrueAchievements: its connection status `binary_sensor` (with `last_update`). |
@@ -59,7 +59,7 @@ The game you're playing and your counters (gamerscore, achievements…), from on
 | `show_stats` | bool | `true` | The counters. |
 | `show_sync` | bool | `true` | The last sync row. |
 
-Counter icons follow the entity: gamerscore shows a **G**, TA score a star, completion a %, games finished a trophy, TrueAchievements' **Lost Completions** (games no longer at 100 %) a red trophy *(since 1.4.5; a long press lists those games and their progress)*, friends and followers people.
+Counter icons follow the entity: gamerscore shows a **G**, TA score a star, completion a %, games finished a trophy, TrueAchievements' **Lost Completions** (games no longer at 100 %) a red trophy *(a long press lists those games and their progress)*, friends and followers people.
 
 ## 📄 JSON Configuration Examples
 

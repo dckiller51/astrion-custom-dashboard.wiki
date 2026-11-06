@@ -67,9 +67,6 @@ Help translate! See [Translating Astrion](Translations).
 
 ## Activities & devices
 
-**The Activity outline stays on after turning it off** (Harmony, single hub)
-Fixed in **1.2.8**: update. See [Harmony](Harmony).
-
 **A device turns off when I switch Activities**
 Uncheck *Power off when another Activity takes the room* for that device, or add it to both Activities: shared devices are left alone. See [Activities](Activities#switching-between-activities).
 

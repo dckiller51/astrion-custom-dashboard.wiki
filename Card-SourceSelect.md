@@ -22,7 +22,7 @@ A compact dropdown to change the **source** of a media player: HDMI inputs of a 
 | `type` | string | — | `source_select` |
 | `entity_id` | string | — | The `media_player`. **Required.** |
 | `name` | string | friendly name | Small label above the current source. |
-| `icon` | string | — | PNG icon on the left, e.g. `/sdcard/astrion/icons/tv.png` *(1.2.9+)*. |
+| `icon` | string | — | PNG icon on the left, e.g. `/sdcard/astrion/icons/tv.png`. |
 
 ## 📄 JSON Configuration Example
 

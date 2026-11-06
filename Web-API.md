@@ -1,6 +1,6 @@
 The remote's web server (port `8080`) is also an API: the [builder](Builder), the [Home Assistant integration](HA-Integration) and the [Astrion Config Manager](Astrion-Config-Manager) add-on all use it. This page is the contract for tools that read or write a remote's dashboard.
 
-> 🔒 **Password** *(since 1.4.6)*: when one is set on the remote (**Settings › Web configuration**), every route needs it as **HTTP Basic** auth (any user name), e.g. `curl -u astrion:<password> http://<remote-ip>:8080/info`; without it, `401`. Without a password, the API is open to your network. `GET /devices-config` never returns the Home Assistant token nor the Apple TV pairing keys (`tokenSet` / `credentialsSet` say whether they're saved), and `POST /save-connection` keeps the saved ones when they come back empty.
+> 🔒 **Password**: when one is set on the remote (**Settings › Web configuration**), every route needs it as **HTTP Basic** auth (any user name), e.g. `curl -u astrion:<password> http://<remote-ip>:8080/info`; without it, `401`. Without a password, the API is open to your network. `GET /devices-config` never returns the Home Assistant token nor the Apple TV pairing keys (`tokenSet` / `credentialsSet` say whether they're saved), and `POST /save-connection` keeps the saved ones when they come back empty.
 
 ## Which version am I talking to?
 
@@ -8,7 +8,7 @@ The remote's web server (port `8080`) is also an API: the [builder](Builder), th
 
 ```json
 { "id": "astrion-…", "name": "Living room", "manufacturer": "…", "model": "…", "android": "8.1.0",
-  "version": "1.3.1", "versionCode": …, "webhook": true }
+  "version": "1.5.0", "versionCode": …, "webhook": true }
 ```
 
 `version` can end with `-beta`. To test for a feature, prefer **trying the route** (a `404` means "not in this version") over comparing version strings.
@@ -18,19 +18,19 @@ The remote's web server (port `8080`) is also an API: the [builder](Builder), th
 | Route | Does |
 | :--- | :--- |
 | `GET /dashboard.json` | The current dashboard. `404` with "No dashboard.json yet" on a new remote. |
-| `POST /dashboard.json` | Replaces it and reloads the remote. `multipart/form-data`, field **`file`** (the JSON), optional field **`note`** *(1.3.0+)*. |
+| `POST /dashboard.json` | Replaces it and reloads the remote. `multipart/form-data`, field **`file`** (the JSON), optional field **`note`**. |
 
-**Reply to `POST /dashboard.json`**: `200` with a short HTML page (meant for browsers). Since **1.3.1** it also carries the header:
+**Reply to `POST /dashboard.json`**: `200` with a short HTML page (meant for browsers). It also carries the header:
 
 ```text
 X-Astrion-Version-Id: 20261018-151600
 ```
 
-the id of the version this push created in the remote's history. Absent before 1.3.1, or if the history couldn't be written. Read it from a server (the add-on, a script): the remote sends no CORS headers here, so a web page on another address can't see it.
+the id of the version this push created in the remote's history. Absent if the history couldn't be written. Read it from a server (the add-on, a script): the remote sends no CORS headers here, so a web page on another address can't see it.
 
 **Notes**: up to 200 characters, longer ones are cut. Shown in the builder's 🕘 history. Tools should say who they are, e.g. `ACM v42 · Before TV change`.
 
-## Version history *(1.3.0+)*
+## Version history
 
 The remote keeps every saved version in `/sdcard/astrion/history`: the last **30**, plus **pinned** ones, each a full copy.
 
@@ -38,7 +38,7 @@ The remote keeps every saved version in `/sdcard/astrion/history`: the last **30
 | :--- | :--- |
 | `GET /history` | `{"versions":[…]}`, **newest first** (see below). |
 | `GET /history/<id>` | That version's content, as a file download. |
-| `POST /history/restore` | `id` → writes that version back and reloads the remote. Recorded as a new version (`reason: "restore"`). *(1.3.3+)* replies `{"ok":true,"versionId":"…"}` and the `X-Astrion-Version-Id` header, like a save. |
+| `POST /history/restore` | `id` → writes that version back and reloads the remote. Recorded as a new version (`reason: "restore"`). replies `{"ok":true,"versionId":"…"}` and the `X-Astrion-Version-Id` header, like a save. |
 | `POST /history/pin` | `id`, `pinned=true\|false` → a pinned version is never deleted automatically. |
 | `POST /history/note` | `id`, `note` → sets or replaces the note. |
 | `POST /history/delete` | `id` → removes that version. |
@@ -66,7 +66,7 @@ A change made outside the web page is only recorded **at the next save or restor
 
 So, to explain why a remote's dashboard changed: compare `GET /dashboard.json` with the newest version's content. Same content → the newest version's `reason` and `note` say what happened. Different → it was changed outside the web page and isn't in the history yet.
 
-## Built-in weather *(1.3.2+)*
+## Built-in weather
 
 | Route | Does |
 | :--- | :--- |
@@ -74,13 +74,13 @@ So, to explain why a remote's dashboard changed: compare `GET /dashboard.json` w
 
 With a `weather` block in `dashboard.json` (`name`, `latitude`, `longitude`, optional `model`: `auto`/`meteofrance`, `unit`: `celsius`/`fahrenheit`), the remote publishes the entity **`weather.astrion`**: it appears in `GET /ha-states` like a Home Assistant weather entity (state = condition, `temperature`, `humidity`, `wind_speed`, `attribution`).
 
-## Opening the builder at the right place *(1.3.1+)*
+## Opening the builder at the right place
 
 Links into the builder served by the remote, `http://<remote-ip>:8080/builder/…`:
 
 | Link | Opens |
 | :--- | :--- |
-| `/builder/#history` | Version history *(1.3.0+)* |
+| `/builder/#history` | Version history |
 | `/builder/#page=<name>` | That page |
 | `/builder/#page=<name>&card=<index>` | That card's form, `index` counted from `0` in the page |
 | `/builder/#activity=<id>` | That Activity's wizard |
@@ -92,7 +92,7 @@ Links into the builder served by the remote, `http://<remote-ip>:8080/builder/�
 - Changing the hash of a builder tab that's already open works too: it closes what's open and goes to the new target.
 - Open these links **in a new tab**, not in an iframe: from a page served over HTTPS (Home Assistant with SSL, Nabu Casa) the browser blocks an `http://` frame, and they only work on the home network.
 
-## Knowing when the builder saved *(1.3.3+)*
+## Knowing when the builder saved
 
 When a page opens the builder with `window.open` (not `noopener`), the builder sends it a message after each **Save to device** and each restore from the 🕘 history:
 

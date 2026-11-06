@@ -21,7 +21,7 @@ Every tile, hotkey and Activity using that device now goes through the extender.
 
 > **Current limit**: only devices referenced from the **IR database** can use an extender. Hand-pasted codes always use the remote's own blaster.
 
-## Extenders with several IR outputs *(since 1.4.3)*
+## Extenders with several IR outputs
 
 Some extenders have more than one IR output. The **KinCony KC868-AGv3** (ready-made box, about €55 with two IR cables) has three: its **built-in IR LEDs**, plus **two extension cables** whose emitter you stick on a device inside a closed cabinet.
 

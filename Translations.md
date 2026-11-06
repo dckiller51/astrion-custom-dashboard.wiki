@@ -52,4 +52,4 @@ Just mention your language in the pull request and it will be wired in.
 
 ## Credits
 
-The builder's translation system was started by **Rob Johnston (@ClemsonJeeper)**. The French, German, Italian and Spanish texts come from the community and the maintainer. German arrived in 1.3.3: native speakers, corrections are very welcome. Your name goes in the release notes.
+The builder's translation system was started by **Rob Johnston (@ClemsonJeeper)**. The French, German, Italian and Spanish texts come from the community and the maintainer. German: native speakers, corrections are very welcome. Your name goes in the release notes.

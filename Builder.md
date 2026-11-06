@@ -8,7 +8,7 @@ You edit visually, a live preview of the remote shows the result, and **Save to 
 
 The builder follows your browser's language: English, French, German, Italian or Spanish.
 
-**On a phone** *(since 1.4.3)*, the builder fits the screen: the preview and the page list come first, the settings below, one column. Scan the QR code in the remote's **Settings › Web configuration** to open it, and add it to your home screen (see [Installation](Installation#5-open-the-remotes-web-page)). A computer stays more comfortable for big dashboards.
+**On a phone**, the builder fits the screen: the preview and the page list come first, the settings below, one column. Scan the QR code in the remote's **Settings › Web configuration** to open it, and add it to your home screen (see [Installation](Installation#5-open-the-remotes-web-page)). A computer stays more comfortable for big dashboards.
 
 > 💡 Open it **from the remote**, not from a saved copy. That way it loads the remote's current `dashboard.json`, shows live Home Assistant data in the preview, offers your entities and icons in the pickers, and can save straight to the device.
 
@@ -23,7 +23,7 @@ While the remote sends your dashboard, a **Loading…** screen blocks editing: a
 
 ## Pages
 
-The pages are listed **beside the remote**, as a tree *(since 1.4.2; tabs above the remote before)*: sub-pages are indented under their parent page. On a narrow window the list goes above the remote.
+The pages are listed **beside the remote**, as a tree: sub-pages are indented under their parent page. On a narrow window the list goes above the remote.
 
 - **Click** a page to show it on the remote.
 - **Drag** a page onto the **top or bottom edge** of another to place it there (it takes that page's parent), or onto its **middle** to make it a **sub-page**. A page can't go under one of its own sub-pages.
@@ -31,7 +31,7 @@ The pages are listed **beside the remote**, as a tree *(since 1.4.2; tabs above 
 - **✎** opens the page settings, **+** on a page adds a sub-page to it, **+** at the top adds a page.
 - **🏠** marks the **start page** (shown when the remote boots), **⧉** a page opened as a popup, **🎬** a page shown only while its Activity runs.
 
-The order of the list is the order you swipe through the pages on the remote. Under the list, **Swipe left / right to change page** *(1.4.9+)*: untick it and pages change only with buttons and tiles, hotkeys and the page dots, so a light touch never lands on another page by accident (`"swipePages": false` in `dashboard.json`).
+The order of the list is the order you swipe through the pages on the remote. Under the list, **Swipe left / right to change page**: untick it and pages change only with buttons and tiles, hotkeys and the page dots, so a light touch never lands on another page by accident (`"swipePages": false` in `dashboard.json`).
 
 ### Page settings (✎)
 
@@ -39,10 +39,10 @@ The order of the list is the order you swipe through the pages on the remote. Un
 | :--- | :--- |
 | **Name** | Shown in the tabs; also what hotkeys and tiles use to open the page. |
 | **Start page** | Shown when the remote starts. |
-| **Move between the page's buttons with the arrow keys** | On by default: arrow keys without a [hotkey](Hotkeys) on this page move a highlight from button to button, and OK presses it. Untick it if you only use the touch screen: those keys then do nothing on this page, and no highlight appears *(1.4.7+)*. |
+| **Move between the page's buttons with the arrow keys** | On by default: arrow keys without a [hotkey](Hotkeys) on this page move a highlight from button to button, and OK presses it. Untick it if you only use the touch screen: those keys then do nothing on this page, and no highlight appears. |
 | **Parent page** + **Return-to-parent button** | Makes this a "child" page (e.g. *TV › Inputs*): a key (BACK by default) jumps back to the parent. |
 | **Linked page** + **How it opens** | Swiping **up** from the page dots opens another page, full screen or as a **popup** over the current one. Handy for a "more controls" page. |
-| **Auto-open when this entity's state is…** | Jumps to this page (or pops it up) when an entity changes, e.g. a doorbell. **…and auto-close when** closes it again. Several states can be given, separated by commas, e.g. `on, off, idle` *(1.4.9+)*. Example: a page with the media player card in full view that pops up while `media_player.zidoo_zidoo` is `playing` and closes when it is `on, off` (playback over or player off; it stays while paused). |
+| **Auto-open when this entity's state is…** | Jumps to this page (or pops it up) when an entity changes, e.g. a doorbell. **…and auto-close when** closes it again. Several states can be given, separated by commas, e.g. `on, off, idle`. Example: a page with the media player card in full view that pops up while `media_player.zidoo_zidoo` is `playing` and closes when it is `on, off` (playback over or player off; it stays while paused). |
 | **Hide unless this Activity is running** | The page's dot only appears while that [Activity](Activities) is on. **Hide completely** also skips it when swiping. |
 | **Opened as a popup by a tile or a key** | Ticked by itself when a tile, a button or a [hotkey](Hotkeys) opens this page as a popup. Tick it yourself if something else does. |
 | **Popup size & position** | Width, height (% of screen) and position, used whenever this page opens as a popup: linked page, auto-open, a tile, or a [hotkey](Hotkeys). |
@@ -50,8 +50,8 @@ The order of the list is the order you swipe through the pages on the remote. Un
 
 ## Cards
 
-- **+ (bottom right of the preview screen)**: add a card. A **gallery** opens *(1.4.9+)*: the card types as tiles with a line on what each does, in tabs (**Lights & home**, **Media & TV**, **Shortcuts & grids**, **Layout**, **Advanced**) and with a **search**. The **For a device** tab starts from a device of your [catalogue](Web-Page#home-assistant): pick it, and the builder offers the cards that suit it, already filled in (for a Zidoo: the media player in full view with its apps, its TV remote, its sources; for an Apple TV: its remote). Pick a tile, fill in the form, then **Add card to page**; **← Other card types** goes back to the gallery.
-- **⧉ on a card** *(1.4.9+)*: copies it to other pages. Tick the pages (or **All**), choose **At the top** or **At the bottom**, then **Copy**: e.g. a scene grid of page buttons (Home, Activities, Lights, Shutters…) at the top of every page, as a menu.
+- **+ (bottom right of the preview screen)**: add a card. A **gallery** opens: the card types as tiles with a line on what each does, in tabs (**Lights & home**, **Media & TV**, **Shortcuts & grids**, **Layout**, **Advanced**) and with a **search**. The **For a device** tab starts from a device of your [catalogue](Web-Page#home-assistant): pick it, and the builder offers the cards that suit it, already filled in (for a Zidoo: the media player in full view with its apps, its TV remote, its sources; for an Apple TV: its remote). Pick a tile, fill in the form, then **Add card to page**; **← Other card types** goes back to the gallery.
+- **⧉ on a card**: copies it to other pages. Tick the pages (or **All**), choose **At the top** or **At the bottom**, then **Copy**: e.g. a scene grid of page buttons (Home, Activities, Lights, Shutters…) at the top of every page, as a menu.
 - **✎** on a card: edit it. **✕**: delete it, after a confirmation.
 - **↑ / ↓**, or **drag** a card: reorder.
 
@@ -59,7 +59,7 @@ Each card type has its own form, and its own wiki page in the sidebar. Entities 
 
 Card types are grouped: **Common**, **Media**, **Grids**, **Remotes**, **Home & layout**. Every card type has its own form; **Advanced (raw options)** only holds *Other / custom type…*, where you type a card's type and options as JSON. A [Row](Card-Row)'s cards are edited with the same forms, one after the other.
 
-**Folding sections** *(1.4.9+)*: the big forms (media player, TV remote, Apple TV remote) are split into **Essentials** (open), **Display**, **Controls**, **Apps & sources**, **Search, queue** and **Advanced**. Each closed section shows how many of its settings differ from a new card's (and how many apps it has), so you see at a glance what a card changes.
+**Folding sections**: the big forms (media player, TV remote, Apple TV remote) are split into **Essentials** (open), **Display**, **Controls**, **Apps & sources**, **Search, queue** and **Advanced**. Each closed section shows how many of its settings differ from a new card's (and how many apps it has), so you see at a glance what a card changes.
 
 ## The sections on the left
 
@@ -72,7 +72,7 @@ Card types are grouped: **Common**, **Media**, **Grids**, **Remotes**, **Home & 
 | **5. Standby & battery** ▸ | Quiet mode, motion wake, screen timeout: [Standby & battery](Standby-and-Battery). |
 | **6. Import / export JSON** ▸ | The resulting `dashboard.json` (**Copy JSON**, **Download dashboard.json**), and **Load an existing dashboard.json**: paste a file to edit it, or **Start over**. Opened from the remote, the current dashboard is already loaded. |
 
-Sections 3 to 6 are **folded** *(since 1.4.3)*: you set them once. Click a title to open it; the builder remembers which ones you left open.
+Sections 3 to 6 are **folded**: you set them once. Click a title to open it; the builder remembers which ones you left open.
 
 ## Saving
 
@@ -102,7 +102,7 @@ A change made outside the web page (a setting changed on the remote, a file copi
 
 Sends from the [Astrion Config Manager](Astrion-Config-Manager) add-on are kept in this history too.
 
-**Direct links**: `http://<remote-ip>:8080/builder/#page=Living%20room` opens the builder on that page, `…&card=2` on that card's form, `#activity=watch_tv` on an Activity, `#hotkeys` on the keys, `#history` on the history. Handy in a bookmark, or from tools: see [Web API](Web-API#opening-the-builder-at-the-right-place-131).
+**Direct links**: `http://<remote-ip>:8080/builder/#page=Living%20room` opens the builder on that page, `…&card=2` on that card's form, `#activity=watch_tv` on an Activity, `#hotkeys` on the keys, `#history` on the history. Handy in a bookmark, or from tools: see [Web API](Web-API#opening-the-builder-at-the-right-place).
 
 ## Tips
 

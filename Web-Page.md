@@ -4,7 +4,7 @@ Every remote runs a small web server. Open **`http://<remote-ip>:8080`** from an
 
 The page follows your browser's language (English, French, German, Italian, Spanish).
 
-> 🔒 **Password** *(since 1.4.6)*: without one, any device on your network can open this page, read the Home Assistant address and change the remote's settings. Set one on the remote in [Settings › Web configuration](Settings#web-configuration): the browser then asks for it (any user name). The remote never sends back the Home Assistant token or the Apple TV pairing keys once saved, password or not: the token field shows *Saved on the remote*, leave it empty to keep it.
+> 🔒 **Password**: without one, any device on your network can open this page, read the Home Assistant address and change the remote's settings. Set one on the remote in [Settings › Web configuration](Settings#web-configuration): the browser then asks for it (any user name). The remote never sends back the Home Assistant token or the Apple TV pairing keys once saved, password or not: the token field shows *Saved on the remote*, leave it empty to keep it.
 
 ## Home
 
@@ -18,7 +18,7 @@ Below, one tile per kind of device, each with a count (e.g. *3 devices*, *1 hub*
 | **Harmony** | Your Harmony hub(s), and an alias for any Harmony command |
 | **IR Devices** | Devices controlled with the remote's own IR blaster |
 | **IR Extenders** | Network IR blasters, for devices the remote can't see |
-| **Direct devices** | Devices the remote controls itself over the network, without Home Assistant, one tab per kind *(1.4.9+)*: **TV & box** (Apple TV, Android TV), **Players** (Zidoo, Eversolo), **Audio** and **Lighting** (to come) |
+| **Direct devices** | Devices the remote controls itself over the network, without Home Assistant, one tab per kind: **TV & box** (Apple TV, Android TV), **Players** (Zidoo, Eversolo), **Audio** and **Lighting** (to come) |
 | **Weather** | Your town, for the built-in weather without Home Assistant |
 
 At the bottom: **Backup & restore** · **IR database** · **Icons** · **Find my remote** · **Dashboard builder**.
@@ -27,7 +27,7 @@ At the bottom: **Backup & restore** · **IR database** · **Icons** · **Find my
 
 1. **Connection settings**:
    - **URL**: e.g. `http://192.168.1.10:8123` (or your https address);
-   - **Long-lived access token**: create it in Home Assistant › your profile › *Security*. Once saved, the page doesn't show it again *(since 1.4.6)*: leave the field empty to keep it, type a new one to replace it;
+   - **Long-lived access token**: create it in Home Assistant › your profile › *Security*. Once saved, the page doesn't show it again: leave the field empty to keep it, type a new one to replace it;
    - **Webhook id** (optional): lets the remote **push** its battery, button events and state to Home Assistant instantly instead of being polled. Use the id given by the [Home Assistant integration](HA-Integration).
 2. **+ Add device**: pick a type (light, switch, cover, climate, media player, camera, fan, vacuum, weather, select), choose the entity, give it a name.
 
@@ -59,7 +59,7 @@ Network IR blasters ([astrion-ir-extender](https://github.com/dckiller51/astrion
 
 ## Direct devices
 
-*(1.4.9+)* Apple TV, Android TV and Zidoo / Eversolo now share one view, one tab per kind of device; the tab chosen last opens again. Each device shows an icon for its kind; a Zidoo or Eversolo also shows its model and a **Video player** or **Audio streamer** badge (an Eversolo is recognised by its model, DMP-…).
+ Apple TV, Android TV and Zidoo / Eversolo now share one view, one tab per kind of device; the tab chosen last opens again. Each device shows an icon for its kind; a Zidoo or Eversolo also shows its model and a **Video player** or **Audio streamer** badge (an Eversolo is recognised by its model, DMP-…).
 
 ### Apple TV
 
@@ -81,7 +81,7 @@ Each TV becomes a `media_player.androidtv_…` and a `remote.androidtv_…` enti
 
 ### Zidoo / Eversolo
 
-*(1.4.6+)* **+ Add Zidoo / Eversolo**: turn the player on, type its **IP address** and a name, then **Add**. No code to type: the remote asks the player for its model and MAC address.
+ **+ Add Zidoo / Eversolo**: turn the player on, type its **IP address** and a name, then **Add**. No code to type: the remote asks the player for its model and MAC address.
 
 Each player becomes a `media_player.zidoo_…` and a `remote.zidoo_…` entity that the TV remote card, other cards, hotkeys and Activities can use, without Home Assistant. See [Zidoo (direct)](Zidoo).
 
@@ -109,7 +109,7 @@ Category / brand / model files for the IR device picker. Choose your device in t
 
 ## Icons
 
-Upload PNG (or JPEG/WebP) icons for your tiles and buttons: pick **several at once**, e.g. every channel logo for a set-top box. In the builder, click **Choose…** next to an icon field to use them. Deleting an icon warns you if `dashboard.json` still uses it. To delete **several**, tick them (or **Select all**) and click **Delete selected**: one confirmation for all *(1.4.8+)*. To **replace** an icon, upload a file with the same name: it overwrites the old one, and every card using it shows the new one.
+Upload PNG (or JPEG/WebP) icons for your tiles and buttons: pick **several at once**, e.g. every channel logo for a set-top box. In the builder, click **Choose…** next to an icon field to use them. Deleting an icon warns you if `dashboard.json` still uses it. To delete **several**, tick them (or **Select all**) and click **Delete selected**: one confirmation for all. To **replace** an icon, upload a file with the same name: it overwrites the old one, and every card using it shows the new one.
 
 ## Find my remote
 

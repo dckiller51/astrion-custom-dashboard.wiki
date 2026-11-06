@@ -50,8 +50,8 @@ The panel shows a short summary next to each group. Tap one to open it.
 ### Web configuration
 
 - **Local config server**: turns the remote's [web page](Web-Page) on or off. Turning it off also disables the builder, icon uploads and backups. Turn it back on here to reconfigure.
-- Shows the address, e.g. `http://192.168.1.50:8080`, and a **QR code** of it *(since 1.4.3)*: scan it with your phone's camera to open the web page without typing anything.
-- **Password** *(since 1.4.6)*: type one (at least 4 characters) and **Save**. From then on, the browser asks for it on the web page, the builder and the backups (any user name, only the password counts), and the [Home Assistant integration](HA-Integration#password) needs it too. **Change** it by typing a new one, or **Remove the password**. Forgot it? Remove it here and set a new one: only someone holding the remote can.
+- Shows the address, e.g. `http://192.168.1.50:8080`, and a **QR code** of it: scan it with your phone's camera to open the web page without typing anything.
+- **Password**: type one (at least 4 characters) and **Save**. From then on, the browser asks for it on the web page, the builder and the backups (any user name, only the password counts), and the [Home Assistant integration](HA-Integration#password) needs it too. **Change** it by typing a new one, or **Remove the password**. Forgot it? Remove it here and set a new one: only someone holding the remote can.
 
 ### Sound & touch
 
@@ -78,4 +78,4 @@ Opens Android's own settings.
 
 ## Update available
 
-When a new version is out, a line at the top of Settings says so (*Update available: v1.x.y*). Tap it to install: the line shows the download's progress (*Downloading the update… 42%*), then Android's install screen opens. Tap **once**: more taps are ignored while it downloads *(since 1.4.1; before, several taps could give "App not installed")*. Beta users see *Beta available*. See [Updates & beta](Updates-and-Beta).
+When a new version is out, a line at the top of Settings says so (*Update available: v1.x.y*). Tap it to install: the line shows the download's progress (*Downloading the update… 42%*), then Android's install screen opens. Tap **once**: more taps are ignored while it downloads. Beta users see *Beta available*. See [Updates & beta](Updates-and-Beta).

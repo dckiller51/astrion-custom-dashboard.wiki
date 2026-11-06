@@ -17,7 +17,7 @@ Set them up in the [builder](Builder), section **1. Hotkeys**. They are saved in
 
 Hover a key on the remote picture in the builder's preview to see its name.
 
-Only these names work. A hand-written dashboard may also use the Android names `MENU` (for `MAIN`), `FAST_FORWARD`, `MEDIA_PLAY_PAUSE` (for `PLAY`), `VOLUME_MUTE`, `PROG_RED`… *(1.4.9+)*. Any other name (`F4`, `NUM_0`, `CHANNEL_UP`, `PAUSE`…) is a button this remote doesn't have: that hotkey never fires, and the builder shows it with a ⚠.
+Only these names work. A hand-written dashboard may also use the Android names `MENU` (for `MAIN`), `FAST_FORWARD`, `MEDIA_PLAY_PAUSE` (for `PLAY`), `VOLUME_MUTE`, `PROG_RED`…. Any other name (`F4`, `NUM_0`, `CHANNEL_UP`, `PAUSE`…) is a button this remote doesn't have: that hotkey never fires, and the builder shows it with a ⚠.
 
 ## Adding a hotkey
 
@@ -40,10 +40,10 @@ The preview lists the hotkeys active on the page you're looking at (⚡): only t
 | **Home Assistant service call** | Any service, e.g. `light.toggle`, `script.turn_on`, with an optional entity and extra data (JSON). |
 | **Home Assistant remote command** | `remote.send_command` to a `remote.*` entity (Android TV, Broadlink…), with command suggestions. |
 | **Apple TV command** | Sent directly to an Apple TV paired with the remote: menu, home, play/pause, ±10 s, Siri, volume… No Home Assistant needed. |
-| **Android TV / Zidoo / Eversolo key or app** *(1.3.6+)* | Sent directly to an [Android TV paired with the remote](Android-TV), or a [Zidoo or Eversolo](Zidoo) added in it *(1.4.9+, its own apps suggested)*: a key (`CHANNEL_UP`, `DPAD_UP`, `MEDIA_PLAY_PAUSE`…, repeated while held, as fast as IR) or an app to open (Netflix, myCANAL…, opened once even if held). No Home Assistant needed. |
+| **Android TV / Zidoo / Eversolo key or app** | Sent directly to an [Android TV paired with the remote](Android-TV), or a [Zidoo or Eversolo](Zidoo) added in it *(its own apps suggested)*: a key (`CHANNEL_UP`, `DPAD_UP`, `MEDIA_PLAY_PAUSE`…, repeated while held, as fast as IR) or an app to open (Netflix, myCANAL…, opened once even if held). No Home Assistant needed. |
 | **Harmony IR command** | A command of a Harmony device, sent straight to the hub. |
-| **Start an Activity** *(1.3.4+)* | Starts one of your [Activities](Activities) exactly like its scene tile: devices on, inputs, then its page. No tile needed. |
-| **IR command** *(1.3.3+)* | A command of one of your [IR devices](IR-Devices), sent by the remote's own IR blaster or by the device's [IR extender](IR-Extenders). No hub, no Home Assistant. E.g. Channel +/- of a set-top box on the CH keys. |
+| **Start an Activity** | Starts one of your [Activities](Activities) exactly like its scene tile: devices on, inputs, then its page. No tile needed. |
+| **IR command** | A command of one of your [IR devices](IR-Devices), sent by the remote's own IR blaster or by the device's [IR extender](IR-Extenders). No hub, no Home Assistant. E.g. Channel +/- of a set-top box on the CH keys. |
 | **Harmony activity** | Starts a Harmony activity (`-1` = power off). |
 
 > 💡 Bind **VOLUME_UP / VOLUME_DOWN / MUTE** to a media player's volume service: the remote then shows a small **volume popup** with the current level.
@@ -94,4 +94,4 @@ See also: [Activities](Activities) · [Recipes](Recipes)
 
 ## Holding a key
 
-Held down, a key that sends a command (volume, channel, arrows…) repeats it at a pace the device keeps up with: about 3 times a second through Home Assistant, about 7 times a second for IR and Harmony *(1.3.4+)*. It stops as soon as you release the key. A key that opens a page, a popup or an overlay, starts or stops an Activity, or sends an event does its action once per press, however long you hold it.
+Held down, a key that sends a command (volume, channel, arrows…) repeats it at a pace the device keeps up with: about 3 times a second through Home Assistant, about 7 times a second for IR and Harmony. It stops as soon as you release the key. A key that opens a page, a popup or an overlay, starts or stops an Activity, or sends an event does its action once per press, however long you hold it.

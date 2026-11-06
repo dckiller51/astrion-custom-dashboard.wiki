@@ -36,8 +36,6 @@ Astrion listens to the hub. When a Harmony activity starts or stops **from anywh
 
 For this, mark the activity tile **Track as Activity** with a **room** (see [Activities](Activities)).
 
-> Fixed in 1.2.8: with a single hub and tiles that don't name it, the outline didn't clear after power off.
-
 ## Harmony device profiles (in composed Activities)
 
 When a composed Activity uses a Harmony device, Astrion reads that device's Harmony profile:
@@ -57,4 +55,4 @@ For a **toggle-only** device, Astrion remembers whether it's on, so it doesn't s
 | :--- | :--- |
 | Auto-detect ID fails | The IP is right, the hub is powered and on the same network as the remote. |
 | Commands work from the app, not from Astrion | The hub id: auto-detect it again. Then reload the dashboard (Settings › About). |
-| Tile outline doesn't follow the hub | The tile must be **Track as Activity** with a room, and use the hub's activity id. Update to 1.2.8 for single-hub setups. |
+| Tile outline doesn't follow the hub | The tile must be **Track as Activity** with a room, and use the hub's activity id. |

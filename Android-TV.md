@@ -72,7 +72,7 @@ The protocol can't list installed apps, so `source_list` is this fixed list.
 
 ## Astrion TV Helper: title, cover, any app
 
-A small free app to install **on the TV itself** (1.3.6+). With it, the TV's `media_player` gets:
+A small free app to install **on the TV itself**. With it, the TV's `media_player` gets:
 
 - **what's playing**: title, artist or episode, cover, duration and position, *playing* / *paused*, for every app that shares it with Android (Plex, Netflix, YouTube, Spotify… myCANAL only shares playing / paused);
 - **any app opens**, even the ones without a deep link: the helper starts them on the TV itself;

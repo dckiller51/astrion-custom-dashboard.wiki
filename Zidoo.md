@@ -1,10 +1,10 @@
-> **Beta** *(1.4.6+)*. Not tested on a real Zidoo by the project yet. Tell us how it goes with your player.
+> **Beta**. Not tested on a real Zidoo by the project yet. Tell us how it goes with your player.
 
 Astrion can **drive a Zidoo media player directly** over your network, the way Zidoo's own phone app does: no Home Assistant, no pairing, no ADB. You get the remote keys, the apps, power, and what the player is playing (title, cover, progress).
 
 Works with Zidoo players that have Zidoo's **control center** (port 9529): Z9X / Z9X Pro, Z10 Pro, Z20 Pro, Z1000 Pro, UHD3000, UHD5000, UHD8000, NEO… Older ones (Z9S, X9S) answer too, but can't be turned on over the network.
 
-**Eversolo** players (DMP-A6…) use the same control API: add one the same way, by its IP. What its built-in player or a streaming app (Apple Music, Qobuz…) plays shows with its cover *(1.4.8+)*, the official Apple Music app too, with its progress *(1.4.9+)*.
+**Eversolo** players (DMP-A6…) use the same control API: add one the same way, by its IP. What its built-in player or a streaming app (Apple Music, Qobuz…) plays shows with its cover, the official Apple Music app too, with its progress.
 
 The Zidoo and the remote must be on the **same network**.
 
@@ -26,15 +26,15 @@ Each Zidoo becomes **two entities** that Astrion answers itself, shaped like the
 
 | Entity | |
 | :--- | :--- |
-| `media_player.zidoo_<name>` | **Off** (it doesn't answer: off or standby), **on**, **playing** or **paused**. While its own video or music player plays: title (the film or episode name when it's on the poster wall), artist and album, series / season / episode, progress, and the backdrop or album cover as `entity_picture` (an episode gets its series' backdrop, else its season's, else their posters *(1.4.9+)*). Its installed apps as `source_list` |
+| `media_player.zidoo_<name>` | **Off** (it doesn't answer: off or standby), **on**, **playing** or **paused**. While its own video or music player plays: title (the film or episode name when it's on the poster wall), artist and album, series / season / episode, progress, and the backdrop or album cover as `entity_picture` (an episode gets its series' backdrop, else its season's, else their posters). Its installed apps as `source_list` (an Eversolo's inputs first) |
 | `remote.zidoo_<name>` | `remote.send_command` with the Zidoo's key names (`Key.PopMenu`, `Key.Subtitle`…) or Android key names (`DPAD_UP`, `BACK`…) |
 
 They're added to the device catalogue automatically, so the builder offers them everywhere:
 
 | Where | |
 | :--- | :--- |
-| **[TV remote card](Card-Remote)** (`tv_remote`) | Pick `remote.zidoo_…`: D-pad, back, home, menu, volume, power, play / pause and ±10 s work as is (Astrion translates the card's Android key names). App buttons: **This device's apps** in the builder fills them with the Zidoo's apps (Home Theater, Music Player, ZDMC…), and a new card gets them instead of Netflix & co. *(1.4.8+)* |
-| **[Media player card](Card-MediaPlayer)** | State, title, cover, progress bar you can drag, play / pause, previous / next |
+| **[TV remote card](Card-Remote)** (`tv_remote`) | Pick `remote.zidoo_…`: D-pad, back, home, menu, volume, power, play / pause and ±10 s work as is (Astrion translates the card's Android key names). App buttons: **This device's apps** in the builder fills them with the Zidoo's apps (Home Theater, Music Player, ZDMC…), and a new card gets them instead of Netflix & co. |
+| **[Media player card](Card-MediaPlayer)** | State, title, cover, progress bar you can drag, play / pause, previous / next. **Browse** opens the Zidoo's [library](#library) |
 | **[Source select card](Card-SourceSelect)** | Open one of its apps |
 | **Buttons, [hotkeys](Hotkeys)** | Action *Call a service*: `remote.send_command` on `remote.zidoo_…` with a key (repeated while held, like IR) |
 | **[Activities](Activities)** | Pick `media_player.zidoo_…` in the Home Assistant section: turned on when the Activity starts, off when it ends. The dock's *Now playing* follows it |
@@ -57,6 +57,45 @@ Any of the Zidoo's own keys can be sent as is (`remote.send_command`, `command: 
 | `Key.UserDefine_A` … `Key.UserDefine_D` | `PROG_RED`, `PROG_GREEN`, `PROG_YELLOW`, `PROG_BLUE` |
 | `Key.PowerOn.Poweroff`, `Key.PowerOn.Standby`, `Key.PowerOn.Reboot` | `POWER` toggles (see below) |
 
+### Eversolo: inputs, outputs, screen
+
+ An Eversolo takes its own commands too (Eversolo's command list for the DMP-A6). The builder suggests them, with what they do, in the TV remote card's commands and in the hotkeys:
+
+| Eversolo key | What it does |
+| :--- | :--- |
+| `Key.DAC.XMOS` / `Key.DAC.BT` / `Key.DAC.USB` / `Key.DAC.SPDIF` / `Key.DAC.COA` | Input: internal player / Bluetooth / USB-C / optical / coaxial |
+| `Key.DAC.Switch` | Next input |
+| `Key.OUT.XLR` / `Key.OUT.RCA` / `Key.OUT.XLRRCA` / `Key.OUT.HDMI` / `Key.OUT.SPDIF` / `Key.OUT.USB` | Output: XLR / RCA / both / HDMI / SPDIF / USB DAC |
+| `Key.Screen.ON` / `Key.Screen.OFF` / `Key.Screen.Display` | Its screen on / off / next display |
+| `Key.Repeat`, `Key.Info`, `Key.Reboot` | Playback mode, track information, restart |
+
+Its **inputs** are also in the **Sources** pop-up, before its apps: the active one is marked, and choosing one switches the Eversolo to it. The outputs stay in the commands only: a wrong one cuts the sound.
+
+### Audio quality, Live
+
+ Under the title (media player card, its pop-up): what plays as an audiophile reads it, such as **FLAC · 44.1 kHz · 16 bit · 913 kbps** (an app such as Apple Music gives less: the sample rate). A web radio has no length: **● Live** instead of an empty bar.
+
+## Library
+
+ **Browse** opens the Zidoo's own library: its poster wall, the one Zidoo's phone app shows, read straight from the player. No Home Assistant, nothing to set up.
+
+- **Where**: the **Browse** button (☰) in the header of the [TV remote card](Card-Remote) (option `show_browse`), and the **Browse** button of the [media player card](Card-MediaPlayer): in the full variant, and in the details of the compact one (long-press). The [TV remote card](Card-Remote)'s now-playing banner opens those details too. A card using Home Assistant's Zidoo entity (HACS integration) opens it as well, when one Zidoo is added in Astrion.
+- **Lists**: **All** (films and sagas), **In progress** (started, not finished, latest watched first: the order settles a few seconds after it shows), **Series**, **Recent**, **Favourites**, and **Search** (a film or a series by name).
+- **Posters**: with a **4K** / **HDR** badge, a tick once watched, and a bar showing where playback stopped.
+- **Open** a saga to see its films, a series to see its seasons, a season to see its episodes (in order, with their length). A film opens its page: backdrop, year, rating, length, where it stopped, and **Play**.
+- **Play** starts it on the Zidoo, on the TV. The pop-up closes.
+- **The remote's buttons**: the arrows move between posters, **OK** opens one, **Back** goes up a level, then closes.
+
+Only what the Zidoo has scanned on its poster wall is there. The posters are loaded as you scroll and kept in memory only, nothing is written to the remote's storage.
+
+### Eversolo: music library
+
+ On an **Eversolo**, **Browse** opens its music library instead:
+
+- **Albums** (each with its first track's cover: the player has no album cover of its own), **Artists**, **Playlists**, and **Search** (albums and artists by name).
+- **Open** one to see its tracks: an album's in disc and track order, with their length, and the first track's cover.
+- **Play**, or a tap on a track, plays the album, the artist or the playlist from there on the Eversolo. The pop-up closes.
+
 ## Power
 
 - **Off**: Astrion sends `Key.PowerOn.Poweroff`. Only when the player answers, so pressing *off* twice does nothing more.
@@ -78,6 +117,8 @@ Every 3 s while the remote's screen is on and the player answers, every 15 s whi
 | *Zidoo not added: no Zidoo answers at …:9529* | Check the IP, that the player is on and on the same network as the remote. In a browser, `http://<zidoo-ip>:9529/ZidooControlCenter/getModel` should show the model |
 | Shows **off** while it's on | The remote can't reach it any more: its IP changed (give it a fixed one, then remove and add it again) |
 | Doesn't turn on | See [Power](#power): wired network and Wake-on-LAN, or an IR code |
+| **Browse** shows *The player doesn't answer* | The Zidoo is off or in standby, or its IP changed. Turn it on, then open **Browse** again |
+| A film is missing from the library | It isn't on the Zidoo's poster wall: rescan the source in the Zidoo's own movie app |
 | No title / cover | Only the Zidoo's **own** video and music players say what they play. A film opened in Kodi, Plex or Netflix only shows the player as **on** |
 
 ## See also
