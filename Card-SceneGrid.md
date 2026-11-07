@@ -71,7 +71,7 @@ If any tile has an icon, every tile of the card uses the taller icon layout, so 
 | `hub` | string | Which Harmony hub, if you have several. Default hub when omitted. |
 | `irDevice` / `irCommand` | string | An IR command (see [IR devices](IR-Devices)). |
 | `irCommands` / `irDelayMs` | list / number | Several commands sent one after the other, e.g. `["8", "0", "1"]` for channel 801; in the builder, commas in the command field. `irDelayMs`: gap between them (default: the device's inter-key delay, else 300 ms). |
-| `page` | string | Page to open. |
+| `page` | string | Page to open, picked in the builder from the dashboard's pages (a page no longer there is marked ⚠). |
 | `pageMode` | string | `popup` opens `page` as a floating popup. |
 | `closePopup` | bool | Close the popup on screen. |
 | `stopActivity` | string | Turn off the Activity of this room, or `*` for every room. |

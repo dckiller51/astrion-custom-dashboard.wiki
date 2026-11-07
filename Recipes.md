@@ -73,7 +73,7 @@ Composed Activities switch their devices off according to each device's settings
    - an **Apple TV remote** card, *Full* layout. Add buttons (e.g. Menu, Home, Siri, Guide) and your favourite **apps** (Netflix, YouTube…);
    - ⚙ › **Hide unless this Activity is running** › *Watch Apple TV*.
 4. **Home page**: a scene_grid tile with **Composed Activity** › *Watch Apple TV*, **Page to open** › *Apple TV*.
-5. **Hotkeys** on the Apple TV page *(This page only)*: **Play** → Apple TV command *Play / Pause*; **Rewind / Fast-forward** → *Back / Forward 10 s*.
+5. **Hotkeys** on the Apple TV page *(This page only)*: **Play** → *Device: a key or an app* › the Apple TV › *Play / Pause*; **Rewind / Fast-forward** → *Back / Forward 10 s*.
 
 Result: one tap on the home page turns everything on, opens the Apple TV page, the volume keys drive the amplifier, and the dock clock shows what's playing.
 

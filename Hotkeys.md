@@ -39,11 +39,8 @@ The preview lists the hotkeys active on the page you're looking at (⚡): only t
 | **Home Assistant event** | Fires `astrion_button` in Home Assistant with the event name, the key, short/long, the page and **which remote** sent it. Your automations do the rest. Needs an **administrator** token. |
 | **Home Assistant service call** | Any service, e.g. `light.toggle`, `script.turn_on`, with an optional entity and extra data (JSON). |
 | **Home Assistant remote command** | `remote.send_command` to a `remote.*` entity (Android TV, Broadlink…), with command suggestions. |
-| **Apple TV command** | Sent directly to an Apple TV paired with the remote: menu, home, play/pause, ±10 s, Siri, volume… No Home Assistant needed. |
-| **Android TV / Zidoo / Eversolo key or app** | Sent directly to an [Android TV paired with the remote](Android-TV), or a [Zidoo or Eversolo](Zidoo-and-Eversolo) added in it *(its own apps suggested)*: a key (`CHANNEL_UP`, `DPAD_UP`, `MEDIA_PLAY_PAUSE`…, repeated while held, as fast as IR) or an app to open (Netflix, myCANAL…, opened once even if held). No Home Assistant needed. |
-| **Harmony IR command** | A command of a Harmony device, sent straight to the hub. |
+| **Device: a key or an app** | Pick the **device** first, then what to send. No Home Assistant needed. The list groups: **TVs and players** added in the remote ([Apple TV](Apple-TV), [LG TV](LG-TV), [Android TV](Android-TV), [Zidoo / Eversolo](Zidoo-and-Eversolo)), your **[IR devices](IR-Devices)**, and **Harmony** (a device of a hub). Then: an Apple TV's command (menu, home, play/pause, ±10 s, Siri, volume…); a TV's or player's **key** (`CHANNEL_UP`, `DPAD_UP`… and an LG TV's own buttons, `INPUT_HUB`, `QMENU`…, repeated while held, as fast as IR) or **app** (an LG TV's input too: `HDMI 1`), opened once even if held; an IR device's command, by its blaster or [IR extender](IR-Extenders); a Harmony device's command, straight to the hub. |
 | **Start an Activity** | Starts one of your [Activities](Activities) exactly like its scene tile: devices on, inputs, then its page. No tile needed. |
-| **IR command** | A command of one of your [IR devices](IR-Devices), sent by the remote's own IR blaster or by the device's [IR extender](IR-Extenders). No hub, no Home Assistant. E.g. Channel +/- of a set-top box on the CH keys. |
 | **Harmony activity** | Starts a Harmony activity (`-1` = power off). |
 
 > 💡 Bind **VOLUME_UP / VOLUME_DOWN / MUTE** to a media player's volume service: the remote then shows a small **volume popup** with the current level.

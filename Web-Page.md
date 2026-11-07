@@ -111,6 +111,8 @@ Category / brand / model files for the IR device picker. Choose your device in t
 
 Upload PNG (or JPEG/WebP) icons for your tiles and buttons: pick **several at once**, e.g. every channel logo for a set-top box. In the builder, click **Choose…** next to an icon field to use them. Deleting an icon warns you if `dashboard.json` still uses it. To delete **several**, tick them (or **Select all**) and click **Delete selected**: one confirmation for all. To **replace** an icon, upload a file with the same name: it overwrites the old one, and every card using it shows the new one.
 
+**Import my direct devices' app icons** saves each [direct device](Home)'s app icons into its **own folder** (📁 *LG OLED 65B8*, 📁 *Apple TV Salon*…), listed below the others and in the builder's icon picker. An [LG TV](LG-TV) gives its apps' and inputs' icons itself; an [Apple TV](Apple-TV)'s are looked up on the App Store by the app (needs the internet). Zidoo, Eversolo and Android TV don't give theirs. The files are named after the apps, so the **Sources** pop-up shows them by itself; importing again replaces them.
+
 ## Find my remote
 
 Rings the remote (ringtone, alarm or notification sound) at the volume and for the duration you choose, so you can find it by ear. **Stop** ends it early. It can also be triggered from Home Assistant, see [Find my remote](Find-My-Remote).

@@ -29,7 +29,7 @@ It's added to the device catalogue automatically, so the builder offers it every
 | **Media player card** | Now playing, play/pause, volume |
 | **Source select card** | Launch an app |
 | **[TV remote card](Card-Remote)** | With `remote.appletv_…`: the D-pad, back, home and play / pause work as is |
-| **Hotkeys** | *Apple TV command*, or *Call a service* `remote.send_command` on `remote.appletv_…`: menu, home, play/pause, ±10 s, previous/next, Siri, screensaver, guide, volume, wake/sleep… (see [Hotkeys](Hotkeys)) |
+| **Hotkeys** | *Device: a key or an app* › the Apple TV, or *Call a service* `remote.send_command` on `remote.appletv_…`: menu, home, play/pause, ±10 s, previous/next, Siri, screensaver, guide, volume, wake/sleep… (see [Hotkeys](Hotkeys)) |
 | **[Activities](Activities)** | Wakes the Apple TV when the Activity starts and puts it to sleep when it ends. Can open an app. Its player becomes the [dock clock](Dock-Screen)'s "Now playing" |
 
 ## Long presses on the trackpad *(direct pairing)*

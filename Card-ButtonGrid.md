@@ -62,6 +62,8 @@ A grid of smaller buttons, each firing any action: a Home Assistant service, a H
 | `irDevice` / `irCommand` | string | An IR command (see [IR devices](IR-Devices)). |
 | `irCommands` / `irDelayMs` | list / number | Several commands sent one after the other, e.g. `["8", "0", "1"]` for channel 801; in the builder, commas in the command field. `irDelayMs`: gap between them (default: the device's inter-key delay, else 300 ms). |
 | `stopActivity` | string | Turn off the Activity of this room, or `*`. |
+| `page` | string | A page to open, picked in the builder from the dashboard's pages (e.g. a *LG OLED* button opening the *TV LG* page). |
+| `pageMode` | string | `"popup"` floats the page over the current one instead. |
 | `closePopup` | bool | Close the popup on screen after the press. |
 | `long_press` | object | A second action on hold, same fields as a [scene grid tile](Card-SceneGrid#each-tile-scenes). |
 | `long_press_only` | bool | `true`: a tap does nothing, **holding** sends the button's action. For a key you don't want to press by mistake, e.g. **Record** next to a number pad. Builder: *Only on a long press*. `long_press` is then not used. |

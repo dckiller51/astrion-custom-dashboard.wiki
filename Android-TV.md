@@ -33,7 +33,7 @@ They're added to the device catalogue automatically, so the builder offers them 
 | **[TV remote card](Card-Remote)** (`tv_remote`) | Pick `remote.androidtv_…`: D-pad, back, home, menu, volume, power and app buttons work as is. The now-playing strip shows the app in front with its icon |
 | **Media player card** | State, volume, mute |
 | **Source select card** | Launch an app |
-| **[Hotkeys](Hotkeys)** | Action *Android TV key or app*: pick the TV, then a key (e.g. `CHANNEL_UP` on the CH+ key, repeated while held) or an app to open |
+| **[Hotkeys](Hotkeys)** | Action *Device: a key or an app*: pick the TV, then a key (e.g. `CHANNEL_UP` on the CH+ key, repeated while held) or an app to open |
 | **[Activities](Activities)** | Section **Android TV (network)** in the wizard: turned on when the Activity starts, off when it ends, can open an app |
 
 > **Title and cover need the [Astrion TV Helper](#astrion-tv-helper-title-cover-any-app).** The protocol only says which app is in front, not what it plays (the Google TV app doesn't show it either). Without the helper, give each app an icon in the TV remote card: the now-playing strip shows it.

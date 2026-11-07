@@ -22,7 +22,7 @@ Click a hub's name to see its **devices**, then a device to see its **commands**
 | :--- | :--- |
 | **Scene grid tile** | Start a Harmony **activity** (`-1` = power off), or send a **device command** |
 | **Button grid button** | Send a device command |
-| **Hotkey** | *Harmony IR command* or *Harmony activity* (see [Hotkeys](Hotkeys)) |
+| **Hotkey** | *Device: a key or an app* › Harmony, or *Harmony activity* (see [Hotkeys](Hotkeys)) |
 | **Apple TV remote card** | Control an Apple TV through its Harmony device (*Control via › Harmony hub*) |
 | **Composed [Activity](Activities)** | Use Harmony devices next to IR, Home Assistant and Apple TV ones, with per-device power and input commands |
 
