@@ -44,7 +44,7 @@ Eversolo DMP-A6:
 | **Nothing** | *Nothing playing*, then the apps |
 | **Off** | The name and the power button |
 
-The header has the player's name and state, **Browse** (its [library](Zidoo-and-Eversolo#library)) and power. Below everything: the player's apps (its utilities left out), or the card's own `apps`.
+The header has the player's name and state, **Browse** (its [library](Zidoo-and-Eversolo#library)), **every app and input** in a pop-up, the **0–9 keypad** (a Zidoo: its number keys, to type a chapter or a skip speed) and power. Below everything: the player's apps (its utilities left out), or the card's own `apps`.
 
 ## 🪟 The pop-ups
 
@@ -77,6 +77,8 @@ The remote's own buttons keep working while a pop-up is open; BACK closes it.
 | :--- | :--- | :--- |
 | `entity` | — | The player added in Astrion (`media_player.zidoo_…`) |
 | `name` | the player's name | The name in the header |
+| `show_sources` | `true` | Header: every app and input in a pop-up |
+| `show_keypad` | Zidoo `true`, Eversolo `false` | Header: the 0–9 keypad (the player's number keys) |
 | `show_tracks` | `true` | A film: Subtitles, Audio, Chapters |
 | `show_queue` | `true` | Music: Queue |
 | `show_io` | `true` | An Eversolo: Input, Output |
