@@ -106,6 +106,13 @@ Only what the Zidoo has scanned on its poster wall is there. The posters are loa
 - **Open** one to see its tracks: an album's in disc and track order, with their length, and the first track's cover.
 - **Play**, or a tap on a track, plays the album, the artist or the playlist from there on the Eversolo. The pop-up closes.
 
+<table>
+  <tr>
+    <td align="center"><img src="images/cards/zidoo/eversolo_library_artists.png" width="240" alt="Artists"><br><sub>Artists</sub></td>
+    <td align="center"><img src="images/cards/zidoo/eversolo_library_search.png" width="240" alt="Search"><br><sub>Search</sub></td>
+  </tr>
+</table>
+
 ## Power
 
 - **Off**: Astrion sends `Key.PowerOn.Poweroff`. Only when the player answers, so pressing *off* twice does nothing more.

@@ -21,6 +21,19 @@ Zidoo Z9X:
   </tr>
 </table>
 
+Eversolo DMP-A6:
+
+<table>
+  <tr>
+    <td align="center"><img src="images/cards/zidoo/eversolo_card_music.png" width="240" alt="Apple Music playing"><br><sub>Music: Apple Music in the header</sub></td>
+    <td align="center"><img src="images/cards/zidoo/eversolo_card_buttons.png" width="240" alt="Queue, input, output and apps"><br><sub>Queue, Input, Output, its apps</sub></td>
+    <td align="center"><img src="images/cards/zidoo/eversolo_card_queue.png" width="240" alt="The queue"><br><sub>The queue (Apple's Apple Music: read-only)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="images/cards/zidoo/eversolo_card_io.png" width="240" alt="Input and output"><br><sub>Input and output, as the Eversolo lists them</sub></td>
+  </tr>
+</table>
+
 ## ✨ What it shows
 
 | What plays | The card |
