@@ -86,4 +86,4 @@ The key the TV gives at pairing, and its certificate's fingerprint, stay on the 
 ## See also
 
 - [TV remote card](Card-Remote)
-- [Android TV (direct)](Android-TV) · [Zidoo & Eversolo (direct)](Zidoo-and-Eversolo)
+- [Android TV (direct)](Android-TV) · [Zidoo & Eversolo (direct)](Zidoo-and-Eversolo) · [Samsung TV (direct)](Samsung-TV) · [Sky (direct)](Sky)
