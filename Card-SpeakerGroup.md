@@ -43,6 +43,10 @@ In the builder: pick the main speaker and the others from your [devices](Home-As
 }
 ```
 
+**In the builder**: the master is typed with suggestions (any `media_player` Home Assistant knows, *1.5.4*), the speakers added one per line, each with an optional name and its place in the list.
+
+It needs players Home Assistant can group (Sonos, HEOS through Home Assistant, Music Assistant, Squeezebox…); the devices Astrion drives directly (Denon, Zidoo, Samsung…) don't join groups.
+
 💡 Put it under a full [Media player](Card-MediaPlayer) of the master: what's playing on top, who's playing it below.
 
 See also: [Card Media player](Card-MediaPlayer)

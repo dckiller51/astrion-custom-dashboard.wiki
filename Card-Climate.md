@@ -38,6 +38,10 @@ Control a thermostat, an air conditioner or a heat pump: the target temperature,
 | `fan_mode_style` | string | `label` | `icons` for icon chips. |
 | `swing_mode_style` | string | `label` | `icons` for icon chips. |
 | `show_captions` | bool | `true` | `false` hides the captions above the chip rows. |
+| `show_power` | bool | `true` | `false` hides the header's power button; *off* then shows as an HVAC mode chip (1.5.4). |
+| `show_hvac_modes` | bool | `true` | `false` hides the HVAC mode row (then the card can't turn the unit back on) (1.5.4). |
+| `show_fan_modes` | bool | `true` | `false` hides the fan mode row (1.5.4). |
+| `show_swing_modes` | bool | `true` | `false` hides the swing mode row (1.5.4). |
 
 ## 📄 JSON Configuration Example
 

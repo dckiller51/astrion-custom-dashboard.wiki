@@ -121,6 +121,7 @@ Chaque carte a cette forme :
 - `type` est **obligatoire** ; `options` est facultatif.
 - Un `type` non enregistré ne provoque pas d'erreur d'analyse : la carte n'est simplement pas dessinée.
 - `"pin": "bottom"` dans `options` (toute carte) l'**épingle en bas** de la page, hors défilement.
+- `"visibility": [ … ]` dans `options` (toute carte), ou sur un bouton de `button_grid` / une tuile de `scene_grid`, **ne l'affiche que tant que ces règles sont vraies** (1.5.4), au format de Home Assistant : `{ "condition": "state", "entity": "lock.porte", "state_not": "locked" }`, `{ "condition": "numeric_state", "entity": "sensor.temp_ext", "above": 20 }`, et `and` / `or` avec `conditions`. Toutes les règles doivent être vraies ; ce qui est masqué laisse sa place aux autres. Une règle illisible ne masque rien. Le bloc *Afficher seulement si* du builder écrit une règle d'état simple.
 - **Icônes PNG** : chemin absolu, ex. `/sdcard/astrion/icons/netflix.png`.
 - **Couleurs** : `#RRGGBB` ou `#AARRGGBB` (alpha en premier). Exception : `switch.on_color` n'accepte que `#AARRGGBB` (voir 7.2).
 

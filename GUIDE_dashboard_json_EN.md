@@ -121,6 +121,7 @@ Every card has this shape:
 - `type` is **required**; `options` is optional.
 - An unregistered `type` is not a parse error: the card is simply not drawn.
 - `"pin": "bottom"` inside `options` (any card) **pins it to the bottom** of the page, outside the scroll area.
+- `"visibility": [ … ]` inside `options` (any card), or on one `button_grid` button / `scene_grid` tile, **shows it only while those rules hold** (1.5.4), in Home Assistant's own format: `{ "condition": "state", "entity": "lock.front_door", "state_not": "locked" }`, `{ "condition": "numeric_state", "entity": "sensor.outdoor_temp", "above": 20 }`, and `and` / `or` with `conditions`. Every rule must hold; what's hidden leaves its room to the others. A rule that can't be read hides nothing. The builder's *Show only when* block writes a simple state rule.
 - **PNG icons**: absolute path, e.g. `/sdcard/astrion/icons/netflix.png`.
 - **Colours**: `#RRGGBB` or `#AARRGGBB` (alpha first). Exception: `switch.on_color` only accepts `#AARRGGBB` (see 7.2).
 

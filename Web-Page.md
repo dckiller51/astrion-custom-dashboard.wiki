@@ -21,7 +21,7 @@ Below, one tile per kind of device, each with a count (e.g. *3 devices*, *1 hub*
 | **Direct devices** | Devices the remote controls itself over the network, without Home Assistant, one tab per kind: **TV & box** (Apple TV, Android TV), **Players** (Zidoo, Eversolo), **Audio** and **Lighting** (to come) |
 | **Weather** | Your town, for the built-in weather without Home Assistant |
 
-At the bottom: **Backup & restore** · **IR database** · **Icons** · **Find my remote** · **Dashboard builder**.
+At the bottom: **Backup & restore** · **IR database** · **Icons** · **Find my remote** · **Screenshots** · **Dashboard builder**.
 
 ## Home Assistant
 
@@ -116,6 +116,14 @@ Upload PNG (or JPEG/WebP) icons for your tiles and buttons: pick **several at on
 ## Find my remote
 
 Rings the remote (ringtone, alarm or notification sound) at the volume and for the duration you choose, so you can find it by ear. **Stop** ends it early. It can also be triggered from Home Assistant, see [Find my remote](Find-My-Remote).
+
+## Screenshots
+
+*(1.5.4)* Show on the remote what you want, then **Take a screenshot**: the picture of its screen shows up below, with **Download** and **Delete**; **Delete all** empties the list. Handy for a bug report, a forum post or the wiki.
+
+- The remote keeps the **last 50**, in its own storage — not in backups.
+- Only the app's own screen: a pop-up opened over it (Sources, a confirmation), the system bars or another app aren't in the picture.
+- With the screen off (standby), there's nothing to capture: wake the remote first.
 
 ## Updates
 

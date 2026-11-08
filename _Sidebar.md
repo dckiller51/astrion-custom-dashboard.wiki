@@ -32,6 +32,7 @@
 - [Android TV (direct)](Android-TV)
 - [LG TV (direct)](LG-TV)
 - [Samsung TV (direct)](Samsung-TV)
+- [Denon / Marantz (direct)](Denon-Marantz)
 - [Sky Q / Sky+ HD (direct)](Sky)
 - [Zidoo & Eversolo (direct)](Zidoo-and-Eversolo)
 
