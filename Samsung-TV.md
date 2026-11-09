@@ -33,7 +33,7 @@ They're added to the device catalogue, so the builder offers them everywhere:
 | **[Media player card](Card-MediaPlayer)** | On / off, volume slider and mute, play / pause, the app opened from Astrion |
 | **[Source select card](Card-SourceSelect)** | Open an app, or TV / HDMI |
 | **Hotkeys** | *Device: a key or an app* › the TV: a key code, or an app by name. The hotkeys, the remote commands and the TV remote card's commands suggest Samsung's own keys with what they do (*Samsung · sources menu*, *Samsung · HDMI 1*, *Samsung · Ambient / Art Mode*…) |
-| **Activities** | The wizard's **Samsung TV (network)** section: turned on when the Activity starts, off when it ends, and an app chosen on the next screen |
+| **Activities** | The wizard's **Samsung TV (network)** section: turned on when the Activity starts, off when it ends, and an app chosen on the next screen — or a key: `HOME` shows the TV's home screen once it's on (*1.5.5*) |
 
 ### Keys
 
@@ -58,7 +58,8 @@ They're added to the device catalogue, so the builder offers them everywhere:
 
 - **TV** goes to live TV, **HDMI** to the next HDMI input (as in Home Assistant's integration).
 - An **app** opens by its name or id (`Netflix` / `3201907018807`). The TV's own list is used: its names are the ones its home shows.
-- **Recent TVs** (2022 onwards) don't give that list: Astrion then looks for the known apps one by one (Netflix, YouTube, Prime Video, Disney+, Apple TV, Max, Paramount+, Plex, Spotify, Deezer, Apple Music, Twitch, DAZN, Crunchyroll, Xbox, GeForce NOW, Internet…) and lists the ones the TV has, without their icons (upload an icon named like the app on the web page's Icons tab). Any other app opens by its **Samsung id** (e.g. in the card's apps, or a hotkey): ids are listed by the community, e.g. on [rs.ltd](https://rs.ltd/apps/remote-control-tv/custom-apps/samsung/).
+- A TV **in standby** doesn't give that list: it's asked again once the TV is on (*1.5.5*), so every installed app shows up (Canal+, Hue Sync…).
+- **Recent TVs** (2022 onwards) may not give that list at all: Astrion then looks for the known apps one by one (Netflix, YouTube, Prime Video, Disney+, Apple TV, Max, Paramount+, Plex, Spotify, Deezer, Apple Music, Twitch, DAZN, Crunchyroll, Xbox, GeForce NOW, Internet…) and lists the ones the TV has, without their icons (upload an icon named like the app on the web page's Icons tab). Any other app opens by its **Samsung id** (e.g. in the card's apps, or a hotkey): ids are listed by the community, e.g. on [rs.ltd](https://rs.ltd/apps/remote-control-tv/custom-apps/samsung/).
 - Their **icons** are the TV's own: in the **Sources** pop-up, on the TV remote card's app buttons (the *For a device* tab fills them in), and as the media player's picture for the app opened from Astrion.
 - The TV doesn't say which app is in front: the media player shows the **app opened from Astrion** while it's still on screen, and nothing otherwise (an app opened with the TV's own remote doesn't show).
 
@@ -88,7 +89,8 @@ Messages from the samsungtvws library (MIT) and Home Assistant's Samsung TV inte
 | *Refused on the TV* / **⚠ not allowed** | Device Connection Manager › Device List on the TV: allow (or delete) *Astrion*, then add it again. |
 | Keys don't work, but the state does | The TV closed the remote's connection: it reconnects at the next look (5 s). If it lasts, add it again. |
 | Won't turn on | Turn on *Power On with Mobile* on the TV, and add it again with the TV on so its MAC address is known. |
-| Few or no apps in the list | A recent TV gives no list of its apps: only the known ones are found. Add the others by their Samsung id in the card's apps. |
+| Few or no apps in the list | Turn the TV on and wait a minute: the full list is asked once it's on. A TV that still gives none: only the known apps are found; add the others by their Samsung id in the card's apps. |
+| An Activity's `HOME` does nothing | The key waits for the TV to be on and connected (up to 30 s after it was sent): check *Power On with Mobile* is on, so the TV turns on at all. |
 | No volume level shown | The TV's UPnP service is off or missing on that model: volume up / down and mute still work with the keys. |
 
 ## See also

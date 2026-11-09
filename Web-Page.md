@@ -21,7 +21,7 @@ Below, one tile per kind of device, each with a count (e.g. *3 devices*, *1 hub*
 | **Direct devices** | Devices the remote controls itself over the network, without Home Assistant, one tab per kind: **TV & box** (Apple TV, Android TV), **Players** (Zidoo, Eversolo), **Audio** and **Lighting** (to come) |
 | **Weather** | Your town, for the built-in weather without Home Assistant |
 
-At the bottom: **Backup & restore** · **IR database** · **Icons** · **Find my remote** · **Screenshots** · **Dashboard builder**.
+At the bottom: **Updates** · **Backup & restore** · **IR database** · **Icons** · **Find my remote** · **Screenshots** · **Dashboard builder**. A newer version is pointed out under the title (*⬆️ … available*).
 
 ## Home Assistant
 
@@ -127,7 +127,7 @@ Rings the remote (ringtone, alarm or notification sound) at the volume and for t
 
 ## Updates
 
-The [builder](Builder)'s header shows the installed version and offers new releases. Tick **Also the beta** to be offered beta builds too. See [Updates & beta](Updates-and-Beta).
+*(1.5.5; before, in the builder's header)* The version installed, the official release and, with **Also the beta** ticked, the beta: **Install** when newer, **Reinstall** for the one installed. **🔬 Test build…** installs a build you were asked to try. See [Updates & beta](Updates-and-Beta).
 
 ## Logs
 
