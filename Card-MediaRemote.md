@@ -1,0 +1,43 @@
+# 🎛️ Media Remote Card (`media_remote`)
+
+*New in 1.5.6 (step 1), by Xavier (xavi69).*
+
+One remote for **any player**: Zidoo, Eversolo, Android / Google TV, Apple TV, Samsung, LG… It follows a `media_player` for what's playing and sends the keys to a `remote` entity, laid out like a physical remote. The card picks its buttons by what the player can do.
+
+### ✨ Features
+
+- **Header** with the card's name (its own, else the player's) and a **power** button: turns it on when it's off, off when it's on.
+- **What's playing**: cover, title, quality line and progress. Tap it, or the progress bar, to open the player's details. The **library** stays reachable when nothing plays.
+- **−10 s / +10 s**: seeks in the video when the player allows it, else the player's own rewind / fast forward keys. Never skips to the previous or next track.
+- **Remote layout**: Back (top left), number pad (top right), D-pad with OK, volume (bottom left), channels (bottom right), mute below.
+- **Apps · Home · Menu** row, lined up with the pad's side keys (on a Zidoo or Eversolo, Menu opens the player's settings), and **app shortcuts** as text buttons or icons (`apps_style`), edited as on the [TV remote](Card-Remote). Left empty, a [Zidoo or Eversolo](Card-Zidoo) shows its own apps.
+- On a Zidoo or Eversolo: subtitles, audio tracks and chapters during a video, the queue during music, inputs and outputs on an Eversolo (`show_tracks`, `show_queue`, `show_io`).
+
+### ⚙️ Options
+
+| Option | Default | What it does |
+|---|---|---|
+| `player_entity` | — | The `media_player` to follow (required). |
+| `remote_entity` | `remote.<same name>` | Where the keys go. |
+| `volume_entity` | the remote | Another entity for the volume (a soundbar, an AV receiver). |
+| `kind` | `auto` | Key names: `android` or `apple_tv`; `auto` picks Apple TV when the remote's id contains `appletv`. |
+| `apps`, `apps_style`, `show_apps` | — | App shortcuts, as on the TV remote card. |
+| `apps_rows` | all | At most 1, 2 or 3 rows of app shortcuts (5 icons a row, 2 buttons a row in text style); the others stay in the Apps pop-up. |
+| `show_name`, `show_power`, `show_skip`, `show_browse`, `show_sources`, `show_keypad`, `show_dpad`, `show_volume`, `show_channels`, `show_tracks`, `show_queue`, `show_io`, `show_quality` | `true` | Hide a block by setting it to `false`. |
+
+```json
+{
+  "type": "media_remote",
+  "name": "Zidoo",
+  "player_entity": "media_player.zidoo_z9x",
+  "remote_entity": "remote.zidoo_z9x",
+  "volume_entity": "media_player.denon_avr",
+  "show_channels": false
+}
+```
+
+### 🛠️ Builder
+
+*Add card › Media remote*, or from the gallery, which suggests it for a player. Pick the player, the remote and, if needed, the volume entity. Then untick the blocks you don't want.
+
+> Step 1: the main view. A player view and more layout choices will come next.

@@ -87,7 +87,7 @@ The remote's own buttons keep working while a pop-up is open; BACK closes it.
 | `show_volume` | `false` | − / mute / + (leave it off when an amplifier sets the volume) |
 | `show_quality` | `true` | *FLAC · 44.1 kHz · 16 bit* under the title |
 | `show_apps` | `true` | The apps at the bottom |
-| `apps` | the player's apps | `[{ "name": "Plex", "app": "com.plexapp.android" }]`, as on the [TV remote card](Card-Remote) |
+| `apps` | the player's apps | `[{ "name": "Plex", "app": "com.plexapp.android" }]`, as on the [TV remote card](Card-Remote). In the builder *(1.5.6)*: **Apps & sources › This device's apps** fills the list with the player's apps, to reorder, rename, remove or give an icon |
 | `apps_style` | text buttons | `"icons"`: labelled icons |
 
 ## ℹ️ Good to know

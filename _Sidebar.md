@@ -14,12 +14,12 @@
 - [Light](Card-Light) · [Cover](Card-Cover) · [Switch](Card-Switch)
 - [Climate](Card-Climate) · [Fan](Card-Fan)
 - [Media player](Card-MediaPlayer) · [Source select](Card-SourceSelect) · [Speaker group](Card-SpeakerGroup)
-- [Select](Card-Select) · [Monitor](Card-Monitor)
+- [Select](Card-Select) · [Monitor](Card-Monitor) · [Info: images & text](Card-Info)
 - [Camera](Card-Camera) · [Vacuum](Card-Vacuum) · [Clock & weather](Card-ClockWeather)
 - [Plex](Card-Plex) · [Xbox](Card-Xbox) · [Zidoo / Eversolo](Card-Zidoo) · [Picture elements](Card-PictureElements)
 - [Title](Card-Title) · [Row](Card-Row)
 - [Button grid](Card-ButtonGrid) · [Scene grid](Card-SceneGrid)
-- [TV remote / Apple TV remote](Card-Remote)
+- [TV remote / Apple TV remote](Card-Remote) · [Media remote](Card-MediaRemote)
 
 **🎮 Control**
 
