@@ -45,7 +45,7 @@ The order of the list is the order you swipe through the pages on the remote. Un
 | **Auto-open when this entity's state is…** | Jumps to this page (or pops it up) when an entity changes, e.g. a doorbell. **…and auto-close when** closes it again. Several states can be given, separated by commas, e.g. `on, off, idle`. Example: a page with the media player card in full view that pops up while `media_player.zidoo_zidoo` is `playing` and closes when it is `on, off` (playback over or player off; it stays while paused). |
 | **Hide unless this Activity is running** | The page's dot only appears while that [Activity](Activities) is on. **Hide completely** also skips it when swiping. |
 | **Opened as a popup by a tile or a key** | Ticked by itself when a tile, a button or a [hotkey](Hotkeys) opens this page as a popup. Tick it yourself if something else does. |
-| **Popup size & position** | Width, height (% of screen) and position, used whenever this page opens as a popup: linked page, auto-open, a tile, or a [hotkey](Hotkeys). |
+| **Popup size & position** | Width, height (% of screen) and position, used whenever this page opens as a popup: linked page, auto-open, a tile, or a [hotkey](Hotkeys). **Hide the popup's title** leaves out the page's name above it: only a small ✕ in its corner (`"popupHideTitle": true`). |
 | **Delete page** | Removes the page and everything on it. You're asked to confirm. |
 
 ## Cards

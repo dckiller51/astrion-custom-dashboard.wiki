@@ -43,7 +43,7 @@ The preview lists the hotkeys active on the page you're looking at (⚡): only t
 | **Start an Activity** | Starts one of your [Activities](Activities) exactly like its scene tile: devices on, inputs, then its page. No tile needed. |
 | **Harmony activity** | Starts a Harmony activity (`-1` = power off). |
 
-> 💡 Bind **VOLUME_UP / VOLUME_DOWN / MUTE** to a media player's volume service: the remote then shows a small **volume popup** with the current level.
+> 💡 Bind **VOLUME_UP / VOLUME_DOWN / MUTE** to a media player's volume service: the remote then shows a small **volume popup** with the current level. While that player is **muted** (by the key, Home Assistant, another remote…) the popup stays up, so you know why there's no sound; it goes once unmuted. While an Activity runs, its volume device is the one watched. A device whose mute state can't be read (IR, Harmony) only gets the short popup.
 
 ## Examples
 
