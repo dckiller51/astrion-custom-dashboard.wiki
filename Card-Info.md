@@ -37,6 +37,22 @@ Images and text from **anything in Home Assistant**: a film's poster and synopsi
 | `marquee` | `false` | One line that scrolls. |
 | `align` | `start` | `start`, `center` or `end`. |
 
+**Row of pictures** (`"type": "list"`, 1.5.7)
+
+| Option | Default | What it does |
+|---|---|---|
+| `source` | — | A template that gives a list of objects, e.g. `{{ state_attr('sensor.kodi_movie_credits', 'cast') }}`. |
+| `image` | — | Each item's picture, its fields as `{field}`: `https://image.tmdb.org/t/p/w185{profile_path}`. An item without a picture gets an empty frame. |
+| `title`, `subtitle` | — | Each item's text, e.g. `{name}` and `{character}`. |
+| `limit` | `10` | At most this many items (the row scrolls sideways). |
+| `ratio` | `poster` | `poster`, `square` or `round` (a round photo). |
+
+**Showing and hiding** (1.5.7)
+
+- A text is hidden when a value in it is missing (`None`, or the whole text `unknown` / `unavailable`): "Next at None: None" after Sky's last programme doesn't show. Set `"hide_missing": false` on the block to keep it.
+- The card is hidden when none of its blocks has anything to show (`"hide_when_empty": true`, the default).
+- `visible_if` (card option): a template; the card shows only when it gives something else than nothing, `false`, `off`, `no`, `0`, `None`, `unknown`, `unavailable`, `standby` or `idle`. `{{ states('media_player.kodi') }}` hides it while Kodi plays nothing.
+
 ### 🎬 Example: the film playing, from TMDB
 
 With REST sensors `sensor.kodi_movie_info` (TMDB's `/movie/{id}`, with `overview`, `poster_path`, `genres`, `runtime`, `vote_average`… as attributes):
@@ -57,11 +73,15 @@ With REST sensors `sensor.kodi_movie_info` (TMDB's `/movie/{id}`, with `overview
 }
 ```
 
-The cast (a `sensor.kodi_movie_credits` with a `cast` list) can be shown as text for now:
+And the cast, with photos (a `sensor.kodi_movie_credits` with a `cast` list), as one more block:
 
-```jinja
-{{ state_attr('sensor.kodi_movie_credits', 'cast')[:5] | map(attribute='name') | join(', ') }}
+```json
+{ "type": "list", "source": "{{ state_attr('sensor.kodi_movie_credits', 'cast') }}",
+  "image": "https://image.tmdb.org/t/p/w185{profile_path}", "title": "{name}", "subtitle": "{character}",
+  "limit": 10, "ratio": "round" }
 ```
+
+Add `"visible_if": "{{ states('media_player.homeserver') }}"` to the card's options to hide it while Kodi plays nothing.
 
 ### 📺 Example: a Sky box's guide (direct, no Home Assistant needed)
 
@@ -90,4 +110,3 @@ Replace `media_player.sky_salon` with your box's entity (shown on the Devices pa
 
 *Add card › Info: images and text*. Add image and text blocks, type the template in each, then order them with ↑ ↓. When the builder is opened from the remote, the preview shows what Home Assistant renders.
 
-> A row of pictures from a list (the cast with their photos), buttons and hiding the card when there's nothing to show are planned next.
