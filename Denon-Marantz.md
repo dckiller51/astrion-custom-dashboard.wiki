@@ -98,3 +98,17 @@ URLs and sound modes from the denonavr library (MIT), the one Home Assistant's D
 
 - [Media player card](Card-MediaPlayer) · [Activities](Activities)
 - [Samsung TV (direct)](Samsung-TV) · [LG TV (direct)](LG-TV) · [Sky (direct)](Sky)
+
+## 🔀 Zones 2 and 3 (1.5.7)
+
+A receiver with more zones can publish them too: on the Devices page, open its inputs editor (⇄), choose **Zones** (*Main zone and zone 2*, or *Main zone, zones 2 and 3*), then save.
+
+Each zone becomes its own media player, next to the main one:
+
+| Zone | Entity |
+|---|---|
+| Zone 2 | `media_player.denon_<name>_zone2` |
+| Zone 3 | `media_player.denon_<name>_zone3` |
+
+It has its own power (`Z2ON` / `Z2OFF`: the main zone is left as it is), volume (+ / − and a level), mute and input (the receiver's inputs, as renamed in Astrion). Use it in a media player, source select or TV remote card, on a button or in an Activity, as any media player.
+
