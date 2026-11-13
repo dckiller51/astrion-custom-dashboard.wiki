@@ -85,7 +85,7 @@ Add `"visible_if": "{{ states('media_player.homeserver') }}"` to the card's opti
 
 ### 📺 Example: a Sky box's guide (direct, no Home Assistant needed)
 
-A Sky Q added on the remote's Devices page publishes what's on, from Sky's guide: `media_title`, `media_channel`, `entity_picture` (the programme's picture, else the channel's logo), `media_season`, `media_episode`, and for this card `programme_synopsis`, `programme_start`, `programme_end`, `next_title`, `next_start`, `next_synopsis`.
+A Sky Q added on the remote's Devices page publishes what's on, from Sky's guide: `media_title`, `media_channel`, `entity_picture` (the programme's picture, else the channel's logo), `channel_logo` (the channel's logo alone, 1.5.7: `{ "type": "image", "url": "{{ state_attr('media_player.sky_salon', 'channel_logo') }}", "ratio": "square" }`, with `"layout": "side"` to put it on the left), `media_season`, `media_episode`, and for this card `programme_synopsis`, `programme_start`, `programme_end`, `next_title`, `next_start`, `next_synopsis`.
 
 ```json
 {
