@@ -11,6 +11,7 @@ One remote for **any player**: Zidoo, Eversolo, Android / Google TV, Apple TV, S
 - **−10 s / +10 s**: seeks in the video when the player allows it, else the player's own rewind / fast forward keys. Never skips to the previous or next track.
 - **Remote layout**: Back (top left), number pad (top right), D-pad with OK, volume (bottom left), channels (bottom right), mute below.
 - **Apps · Home · Menu** row, lined up with the pad's side keys (on a Zidoo or Eversolo, Menu opens the player's settings), and **app shortcuts** as text buttons or icons (`apps_style`), edited as on the [TV remote](Card-Remote). Left empty, a [Zidoo or Eversolo](Card-Zidoo) shows its own apps.
+- **Player view** (1.5.7): a tap on what plays shows a big cover with the title, the bar, the transport and volume; the remote key, or the remote's own **Back** key, brings the remote back. With `auto_player` it opens by itself when something starts; it closes when playback stops. ⋯ opens all the player's details.
 - On a Zidoo or Eversolo: subtitles, audio tracks and chapters during a video, the queue during music, inputs and outputs on an Eversolo (`show_tracks`, `show_queue`, `show_io`).
 
 ### ⚙️ Options
@@ -23,6 +24,12 @@ One remote for **any player**: Zidoo, Eversolo, Android / Google TV, Apple TV, S
 | `kind` | `auto` | Key names: `android` or `apple_tv`; `auto` picks Apple TV when the remote's id contains `appletv`. |
 | `apps`, `apps_style`, `show_apps` | — | App shortcuts, as on the TV remote card. |
 | `apps_rows` | all | At most 1, 2 or 3 rows of app shortcuts (5 icons a row, 2 buttons a row in text style); the others stay in the Apps pop-up. |
+| `auto_player` | `false` | 1.5.7: the player view opens by itself when something starts. |
+| `cover_ratio` | `square` | 1.5.7: the player view's cover, `square` (albums) or `wide` (16:9, films). |
+| `order` | `["playing", "device", "nav", "apps", "pad"]` | 1.5.7: the blocks under the header, in this order (any left out follow). |
+| `size` | `full` | 1.5.7: the card takes the whole screen, `two_thirds` or `half` of it. |
+| `key_shape` | `round` | 1.5.7: `rect` for rectangular keys. |
+| `music_search`, `search_player` | `false`, the player | 1.5.7: a Search button (Home Assistant's media search: Music Assistant, Lyrion…), on another player if needed. |
 | `show_name`, `show_power`, `show_skip`, `show_browse`, `show_sources`, `show_keypad`, `show_dpad`, `show_volume`, `show_channels`, `show_tracks`, `show_queue`, `show_io`, `show_quality` | `true` | Hide a block by setting it to `false`. |
 
 ```json
@@ -40,4 +47,4 @@ One remote for **any player**: Zidoo, Eversolo, Android / Google TV, Apple TV, S
 
 *Add card › Media remote*, or from the gallery, which suggests it for a player. Pick the player, the remote and, if needed, the volume entity. Then untick the blocks you don't want.
 
-> Step 1: the main view. A player view and more layout choices will come next.
+
