@@ -27,7 +27,7 @@ One remote for **any player**: Zidoo, Eversolo, Android / Google TV, Apple TV, S
 | `auto_player` | `false` | 1.5.7: the player view opens by itself when something starts. |
 | `cover_ratio` | `square` | 1.5.7: the player view's cover, `square` (albums) or `wide` (16:9, films). |
 | `order` | `["playing", "device", "nav", "apps", "pad"]` | 1.5.7: the blocks under the header, in this order (any left out follow). |
-| `size` | `full` | 1.5.7: the card takes the whole screen, `two_thirds` or `half` of it. |
+| `size` | `full` | 1.5.7: the card takes the whole screen, `two_thirds` or `half` of it. On two thirds or half, at most one row of app shortcuts shows (the others stay in the Apps pop-up), or the card couldn't fit. The card always ends at the page dots (or at its share): room to spare goes around the D-pad or into the cover; when the page is too short, the cover shrinks, then app rows move to the Apps pop-up. |
 | `key_shape` | `round` | 1.5.7: `rect` for rectangular keys. |
 | `music_search`, `search_player` | `false`, the player | 1.5.7: a Search button (Home Assistant's media search: Music Assistant, Lyrion…), on another player if needed. |
 | `show_name`, `show_power`, `show_skip`, `show_browse`, `show_sources`, `show_keypad`, `show_dpad`, `show_volume`, `show_channels`, `show_tracks`, `show_queue`, `show_io`, `show_quality` | `true` | Hide a block by setting it to `false`. |

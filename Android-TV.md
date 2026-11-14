@@ -109,6 +109,22 @@ You can turn *Network debugging* off again afterwards. The helper starts by itse
 | No title for an app | That app doesn't share it with Android. With ADB: `adb shell dumpsys media_session` while it plays: `metadata: null` means it shares nothing. |
 | ✗ on the helper's screen | Run the matching ADB line from step 3 again (after a TV reset, for example). |
 
+### A box the remote can't wake (Xiaomi Mi Box S…)
+
+Some boxes fall into a deep sleep in standby: the network goes down, Bluetooth only answers their own remote, and there's no HDMI-CEC to fall back on. With **helper 1.1.2**, open the helper on the TV and choose **Stay reachable in standby**:
+
+- the screen still turns off, but the box keeps its processor and Wi-Fi up, so the helper and the Android TV protocol still answer;
+- **On** (Home Assistant's `turn_on`, an Activity, the TV remote card's power key) then goes through the helper: if the box doesn't answer, the remote sends it **Wake-on-LAN** packets, every 250 ms until the helper answers (to the box's MAC address: read when pairing, or typed with **Wake-on-LAN** next to the TV on the web page: its **Wi-Fi** MAC for a box on Wi-Fi, under *Settings › System › About › Status*), waits for the helper to come up (up to 10 s), and the helper turns the screen on as its own remote would. The power key only does this while the screen is off: pressed with the screen on, it turns the TV off as usual;
+- it starts again by itself when the box restarts.
+
+**Google TV (Android 12 and later): set the box's energy mode first.** *Settings › System › Energy › Energy modes* (or *Power & energy*): choose the mode that keeps the connection (*High* / *Standard*, *Connexion permanente* in French), not *Low* or *Optimized*. The saving modes cut the network in standby, so neither the protocol nor the helper can reach the box. Some firmwares (the Mi Box S) still force a deep sleep in that mode: then Wake-on-LAN and the helper do the waking. With ADB: `adb shell cmd power set-low-power-standby-enabled false`. On Android 14, also allow the helper to turn the screen on: `adb shell appops set com.custom.astrion.tvhelper TURN_SCREEN_ON allow`. The helper's *open apps* permission (`adb shell appops set com.custom.astrion.tvhelper SYSTEM_ALERT_WINDOW allow`, step 3 above) is **required** for waking: on the Mi Box S, only the helper's invisible wake screen turns the display on, and Android only lets it open with that permission.
+
+**Helper 1.1.2: the wake channel.** A Mi Box S woken by Wake-on-LAN is only up for about a second: too short to accept a new connection. So while the box is awake, the remote opens a second connection to the helper (port 6471) and keeps it through the box's sleep; Power sends one line on it, read as soon as the box wakes. The badge must have shown *● helper* at least once after the box was on, for the channel to open.
+
+Some boxes (the Mi Box S) ignore the option and sleep deeply anyway (their logs say *force Ignore Wakelock, and enter suspend*): Wake-on-LAN still brings them up for a few seconds, which is all the helper needs. The protocol's own POWER key only lights their LED: their remote is a real Bluetooth key, the remote's isn't taken as one.
+
+If the helper's screen shows an `adb … deviceidle whitelist` line, run it once: Android's battery savings would otherwise cut the Wi-Fi anyway. The box uses a little more power in standby (about 1–2 W). A box that is unplugged or fully shut down can't be woken.
+
 ## Rename or remove
 
 - **✎** renames it. The entity id is kept, so your cards keep working.
