@@ -30,6 +30,25 @@ For `play_entity`, two options:
 
 **On an Apple TV, Play only opens Plex.** Plex for Apple TV ignores the item in its links (`plex://preplay/…` and `plex://play/…` alike: the app opens on its home screen) and no longer shows up as a player that the server or Home Assistant's Plex integration could drive. Pick the film in the app. For an [Apple TV added in Astrion](Apple-TV), put it in `media_entity` and leave `play_entity` empty.
 
+### Play with Rivulet on an Apple TV (1.5.9)
+
+[Rivulet](https://gurleystudios.pages.dev/rivulet) is a free Plex app for Apple TV that opens its own links: with `play_with: "rivulet"`, **Play** opens Rivulet on the Apple TV (`media_entity`, added in Astrion or Home Assistant's) right on the film or episode, **where you left off**. A series or a season opens its page in Rivulet.
+
+1. Install Rivulet on the Apple TV and sign in to the same Plex server (it plays from the server it has selected).
+2. In the card: **Play with › Rivulet on the Apple TV**. Nothing else to set.
+
+### Play with MrMC on an Apple TV (1.5.9)
+
+[MrMC](https://mrmc.tv) (Kodi for Apple TV) can play the film itself, straight from your Plex server: with `play_with: "mrmc"`, **Play** opens MrMC on the Apple TV (`media_entity`) when it isn't on screen, waits for it (up to 20 s), then asks it to play the film's file.
+
+1. In MrMC: *Settings › Services › Control*, turn on **Allow remote control via HTTP** (port 8080 by default, no user name or password).
+2. In the card: **Play with › MrMC on the Apple TV**, the Apple TV's address (`mrmc_host`), and `media_entity` the Apple TV (added in Astrion or Home Assistant's), with `source` still `Plex`.
+
+- MrMC gets a **temporary token** from your Plex server (`/security/token?type=delegation`), not your account's.
+- A film or an episode plays; a series or a season has nothing to play: pick an episode.
+- The film starts from the beginning: MrMC doesn't know where Plex stopped.
+- If MrMC doesn't answer, the remote says so: check the HTTP control, and that MrMC is in the Apple TV's apps under that name (`mrmc_app`).
+
 ## ⚙️ Options Reference
 
 | Parameter | Type | Default | Description |
@@ -41,6 +60,10 @@ For `play_entity`, two options:
 | `source` | string | `Plex` | Name of the Plex app in that player's source list. |
 | `play_entity` | string | — | A `media_player` that can play a Plex item, see above. |
 | `play_content_type` | string | `video` | `url` for Home Assistant's Apple TV integration. |
+| `play_with` | string | — | `rivulet` or `mrmc`: Rivulet or MrMC on the Apple TV plays the item (1.5.9, above). |
+| `mrmc_host` | string | — | The Apple TV's address, for MrMC. **Required** with `play_with: "mrmc"`. |
+| `mrmc_port` | int | `8080` | MrMC's HTTP control port. |
+| `mrmc_app` | string | `MrMC` | MrMC's name in the player's source list. |
 | `show_on_deck` | bool | `true` | The *On Deck* row. |
 | `show_recently_added_movies` | bool | `true` | The *Recently added movies* row. |
 | `show_recently_added_shows` | bool | `true` | The *Recently added TV shows* row. |
