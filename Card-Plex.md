@@ -22,11 +22,14 @@ The card talks **directly** to your Plex server, not through Home Assistant. Pla
 | :--- | :--- |
 | Only `media_entity` | Opens the **Plex app** on the TV (`media_player.select_source` with `source`). You then pick the item there. |
 | `play_entity` too | Starts **that exact item** (`media_player.play_media`). |
+| `media_entity`: an [Apple TV added in Astrion](Apple-TV) (1.5.9) | Starts **that exact item** too: nothing else to set. |
 
 For `play_entity`, two options:
 
 - **Home Assistant's Plex integration**: use the `media_player` of the TV's Plex app (*Plex client*). `play_content_type`: `video` (default). The Plex app must already be open on the TV: Home Assistant can't wake it.
 - **Home Assistant's Apple TV integration**: use the Apple TV's `media_player` with `play_content_type`: `url`.
+
+An Apple TV added in Astrion needs no `play_entity`: put it in `media_entity`, and **Play** opens the item in its Plex app (a Plex link, `plex://preplay/…`). Leave `play_entity` empty for it.
 
 ## ⚙️ Options Reference
 
@@ -66,6 +69,8 @@ Other way: open any item › **⋯** › **Get Info** › **View XML**. The toke
 > ⚠️ A token starting with **`claim-`** is not the right one: it's a short-lived code for linking a server to an account, and it stops working after a few minutes.
 >
 > 🔒 **Keep the token off `dashboard.json` (1.5.9).** On the remote's [web page](Web-Page), **Devices › Plex server**: the address, the token, **Test**, **Save**. The token stays on the remote, never shown again. Then leave **Server address** and **Token** empty in the card: it uses the remote's server. A card that still has its own `host` / `token` keeps them: its token is then in `dashboard.json` and in anything you export or share, so edit the card and empty both fields.
+
+> 🎬 **What's playing (1.5.9).** With the server set there, a film or series this server plays shows its own synopsis, year, rating and poster in the [media remote card](Card-MediaRemote)'s player view and the player's details, whatever player it plays on (Plex first, else [TMDB](TMDB); or one of them only: see [TMDB](TMDB#plex-first-or-tmdb-only)).
 
 ## 📄 JSON Configuration Example
 

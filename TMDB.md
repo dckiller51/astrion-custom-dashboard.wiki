@@ -10,6 +10,18 @@
 
 The token stays on the remote: the web page never shows it again (*Saved ✓*), and only TMDB sees it. **Remove the token** turns TMDB off.
 
+## Plex first, or TMDB only
+
+With a [Plex server set on the web page](Web-Page) (**Devices › Plex server**), what plays can come from Plex instead: when the server plays that title (on any player: an Apple TV with the Plex app, a TV, Home Assistant's Plex player), its own synopsis, year, rating and poster are used. Nothing to guess, no wrong film, and in your library's language. Choose it under **What's playing: synopsis and poster**:
+
+| Choice | |
+|---|---|
+| **Plex first, else TMDB** (default) | Plex when the server plays it, otherwise a TMDB search |
+| **Plex only** | Only what the Plex server plays; no TMDB token needed |
+| **TMDB only** | Always a TMDB search, as before |
+
+The poster comes through the remote's own web server (`/plex-art`), which adds the Plex token: it never shows in the attributes. `astrion_meta_source` says where the details came from (`plex` or `tmdb`).
+
 ## What you get
 
 While a media player plays a film or a series (`playing` / `paused`), it gets:
@@ -20,7 +32,8 @@ While a media player plays a film or a series (`playing` / `paused`), it gets:
 | `astrion_year` | The year (release, or first episode) |
 | `astrion_rating` | TMDB's rating, out of 10 |
 | `astrion_poster` | The poster's address |
-| `astrion_tmdb_title` | The title TMDB found |
+| `astrion_tmdb_title` | The title found (TMDB's, or Plex's) |
+| `astrion_meta_source` | Where they came from: `plex` or `tmdb` |
 
 - **[Media remote card](Card-MediaRemote)**: the player view shows the year, rating and synopsis under the title (`show_synopsis`, three lines, a tap shows it all), and the poster when the player sends no picture.
 - **The player's details pop-up** (the ⋯ of the media remote's player view, a media player card's details): the same, under the title.
@@ -48,7 +61,8 @@ These attributes live on the remote: Home Assistant doesn't see them, so an [inf
 | Symptom | What to do |
 |---|---|
 | *token refused* when testing, or *TMDB refused the token* in the log | Copy the token again (the read access token, not the API key's page link) |
-| *TMDB didn't answer* | The remote can't reach `api.themoviedb.org` (no internet, a firewall) |
+| *no answer* in the log | The remote can't reach `api.themoviedb.org` (no internet, a firewall), or the Plex server |
+| A Plex film shows TMDB's details | The server didn't list it as playing when asked (a few seconds after the start): check **Test** under Plex server, and that the film plays from that server |
 | Nothing shows for a film | Check what the player sends: *Developer tools › States* in Home Assistant (`media_title`, `media_series_title`, `app_name`), and try that title on the web page |
 
 *This product uses the TMDB API but is not endorsed or certified by TMDB.*
