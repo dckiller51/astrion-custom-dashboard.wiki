@@ -31,7 +31,8 @@ In the [builder](Builder), **2. Activities › + New Activity**. A wizard guides
    - **Power on when this Activity starts**: uncheck it for an always-on device;
    - **Power off when this Activity ends**: with **Off** / the Power key, or when another Activity that doesn't use this device takes the room. Leave it ticked for an amp shared by all your Activities: switching between them never turns it off anyway (see below), and Off does. Untick it only for a device that must never be turned off by Astrion;
    - **Keep this device on when switching to another Activity**: a setting of the device, shared by every Activity that uses it. For a TV that Home Assistant sees as two entities (Bravia for power and HDMI, Android TV / ADB for the apps), tick it on the Android TV one: going from Netflix back to Watch TV won't switch the TV off through it. "Off" still switches it off if the box above is ticked;
-   - **Delay** after power on, for slow TVs.
+   - **Delay** after power on, for slow TVs;
+   - **Send the input again after** (seconds, 1.5.9): a TV that misses its input while it's still switching (leaving an app, another device powering on) gets it again once, after that delay, at the end of the start: nothing else waits for it. For example 3 s for a Sony Bravia going from Prime Video back to HDMI 1. In `dashboard.json`: `inputAgainAfterMs` (milliseconds).
 5. **Volume**: which device the VOLUME / MUTE keys control while this Activity runs, and its commands.
 6. **Review**, plus **Now playing on the dock clock**: the device whose title and artwork the [dock screen](Dock-Screen) shows. Then **Save Activity**.
 
@@ -100,7 +101,7 @@ Hotkeys can be tracked too, in the JSON: `"track": true`, `"room": "Living room"
     "name": "Watch Apple TV",
     "room": "Living room",
     "devices": [
-      { "deviceId": "tv_lg", "source": "ir", "powerOnCommand": "power_on", "inputCommand": "hdmi2", "delayAfterMs": 3000 },
+      { "deviceId": "tv_lg", "source": "ir", "powerOnCommand": "power_on", "inputCommand": "hdmi2", "delayAfterMs": 3000, "inputAgainAfterMs": 3000 },
       { "deviceId": "amp", "source": "ir", "powerOnCommand": "power_on", "inputCommand": "input_bd" },
       { "deviceId": "media_player.appletv_salon", "source": "ha" }
     ],
