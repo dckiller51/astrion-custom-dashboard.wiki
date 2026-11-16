@@ -29,7 +29,7 @@ The pages are listed **beside the remote**, as a tree: sub-pages are indented un
 - **Drag** a page onto the **top or bottom edge** of another to place it there (it takes that page's parent), or onto its **middle** to make it a **sub-page**. A page can't go under one of its own sub-pages.
 - **▸ / ▾** folds or unfolds a page's sub-pages.
 - **✎** opens the page settings, **+** on a page adds a sub-page to it, **+** at the top adds a page.
-- **🏠** marks the **start page** (shown when the remote boots), **⧉** a page opened as a popup, **🎬** a page shown only while its Activity runs.
+- **🏠** marks the **start page** (shown when the remote boots), **⧉** a page opened as a popup, **🎬** a page shown only while its Activity runs, **🙈** a page never shown (opened only by a tile, a key or a linked page).
 
 The order of the list is the order you swipe through the pages on the remote. Under the list, **Swipe left / right to change page**: untick it and pages change only with buttons and tiles, hotkeys and the page dots, so a light touch never lands on another page by accident (`"swipePages": false` in `dashboard.json`).
 
@@ -43,9 +43,9 @@ The order of the list is the order you swipe through the pages on the remote. Un
 | **Parent page** + **Return-to-parent button** | Makes this a "child" page (e.g. *TV › Inputs*): a key (BACK by default) jumps back to the parent. |
 | **Linked page** + **How it opens** | Swiping **up** from the page dots opens another page, full screen or as a **popup** over the current one. Handy for a "more controls" page. |
 | **Auto-open when this entity's state is…** | Jumps to this page (or pops it up) when an entity changes, e.g. a doorbell. **…and auto-close when** closes it again. Several states can be given, separated by commas, e.g. `on, off, idle`. Example: a page with the media player card in full view that pops up while `media_player.zidoo_zidoo` is `playing` and closes when it is `on, off` (playback over or player off; it stays while paused). |
-| **Hide unless this Activity is running** | The page's dot only appears while that [Activity](Activities) is on. **Hide completely** also skips it when swiping. |
+| **Hide unless this Activity is running** | The page's dot only appears while that [Activity](Activities) is on. **Hide completely** also skips it when swiping. **Never shown** (1.5.9, `"hiddenUnlessActivity": "__never__"`, 🙈 in the list): no dot, never reached by a swipe, only opened by a tile, a key or a linked page — a popup page, say. No more made-up Activity for it. |
 | **Opened as a popup by a tile or a key** | Ticked by itself when a tile, a button or a [hotkey](Hotkeys) opens this page as a popup. Tick it yourself if something else does. |
-| **Popup size & position** | Width, height (% of screen) and position, used whenever this page opens as a popup: linked page, auto-open, a tile, or a [hotkey](Hotkeys). **Hide the popup's title** leaves out the page's name above it: only a small ✕ floating in its top-right corner, over the page, so the page starts at the top (`"popupHideTitle": true`). Tapping outside the popup closes it too: handy when a full card has a button under the ✕. |
+| **Popup size & position** | Width, height (% of screen) and position, used whenever this page opens as a popup: linked page, auto-open, a tile, or a [hotkey](Hotkeys). **Auto** height (1.5.9, `"popupHeight": "auto"`): the popup is as tall as the page's cards, centred, up to almost the screen (then the page scrolls): no need to find the right percentage. **Hide the popup's title** leaves out the page's name above it: only a small ✕ floating in its top-right corner, over the page, so the page starts at the top (`"popupHideTitle": true`). Tapping outside the popup closes it too: handy when a full card has a button under the ✕. |
 | **Delete page** | Removes the page and everything on it. You're asked to confirm. |
 
 ## Cards
