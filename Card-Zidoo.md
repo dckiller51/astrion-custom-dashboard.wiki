@@ -93,6 +93,6 @@ The remote's own buttons keep working while a pop-up is open; BACK closes it.
 ## ℹ️ Good to know
 
 - The card is for a player **added in Astrion** (Devices › Players). For Home Assistant's Zidoo integration (HACS), use the [media player card](Card-MediaPlayer).
-- **Repeat** sends the player's repeat key: its state isn't shown (the player doesn't say it).
+- **Repeat** sends the player's repeat key. On an **Eversolo** (its own player) the key shows the mode it's in and steps to the next: repeat the list, repeat the track, shuffle, then play the list once (plain key). A Zidoo doesn't say its mode: the key stays plain.
 - **Shuffle** isn't there: the player has no call for it.
 - The queue's track playing is found by its title and artist (the player doesn't mark it).

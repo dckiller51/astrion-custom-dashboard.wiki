@@ -54,6 +54,6 @@
 **📄 Reference**
 
 - dashboard.json guide: [EN](GUIDE_dashboard_json_EN) · [FR](GUIDE_dashboard_json_FR) · [DE](ANLEITUNG_dashboard_json_DE) · [IT](GUIDA_dashboard_json_IT) · [ES](GUIA_dashboard_json_ES)
-- [Recipes](Recipes)
+- [Recipes](Recipes) · [Media sheet with TMDB](Recipe-Media-Sheet-TMDB)
 - [Translating Astrion](Translations)
 - [Web API (for tools)](Web-API)

@@ -8,6 +8,7 @@ Step-by-step guides for common setups. Each recipe says what to click in the [bu
 - [Doorbell: pop up the camera](#doorbell-pop-up-the-camera)
 - [One remote per room](#one-remote-per-room)
 - [Step a set-point up and down (subwoofer level…)](#step-a-set-point-up-and-down-subwoofer-level)
+- [A media sheet for what's playing, with TMDB and Plex](Recipe-Media-Sheet-TMDB) (its own page)
 
 ---
 
