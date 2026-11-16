@@ -33,8 +33,8 @@ For `play_entity`, two options:
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `type` | string | — | `plex` |
-| `host` | string | — | Plex server address, e.g. `http://192.168.1.20:32400`. **Required.** |
-| `token` | string | — | Your **X-Plex-Token**. **Required.** |
+| `host` | string | the remote's | Plex server address, e.g. `http://192.168.1.20:32400`. Leave it out to use the remote's Plex server (1.5.9, below). |
+| `token` | string | the remote's | Your **X-Plex-Token**. Leave it out with `host`. |
 | `media_entity` | string | — | The TV's `media_player`, to open the Plex app. **Required.** |
 | `source` | string | `Plex` | Name of the Plex app in that player's source list. |
 | `play_entity` | string | — | A `media_player` that can play a Plex item, see above. |
@@ -65,7 +65,7 @@ Other way: open any item › **⋯** › **Get Info** › **View XML**. The toke
 
 > ⚠️ A token starting with **`claim-`** is not the right one: it's a short-lived code for linking a server to an account, and it stops working after a few minutes.
 >
-> 🔒 Unlike the Home Assistant token, the Plex token is saved **in `dashboard.json`**, so it's also in your backups. Don't share a backup publicly.
+> 🔒 **Keep the token off `dashboard.json` (1.5.9).** On the remote's [web page](Web-Page), **Devices › Plex server**: the address, the token, **Test**, **Save**. The token stays on the remote, never shown again. Then leave **Server address** and **Token** empty in the card: it uses the remote's server. A card that still has its own `host` / `token` keeps them: its token is then in `dashboard.json` and in anything you export or share, so edit the card and empty both fields.
 
 ## 📄 JSON Configuration Example
 
