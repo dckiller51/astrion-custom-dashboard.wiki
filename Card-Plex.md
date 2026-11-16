@@ -29,7 +29,7 @@ For `play_entity`, two options:
 - **Home Assistant's Plex integration**: use the `media_player` of the TV's Plex app (*Plex client*). `play_content_type`: `video` (default). The Plex app must already be open on the TV: Home Assistant can't wake it.
 - **Home Assistant's Apple TV integration**: use the Apple TV's `media_player` with `play_content_type`: `url`.
 
-An Apple TV added in Astrion needs no `play_entity`: put it in `media_entity`, and **Play** opens the item in its Plex app (a Plex link, `plex://preplay/…`). Leave `play_entity` empty for it.
+An Apple TV added in Astrion needs no `play_entity`: put it in `media_entity`, and **Play** starts the item in its Plex app (a Plex link, `plex://play/…`: on tvOS, Plex only opens itself on `preplay`). Leave `play_entity` empty for it.
 
 ## ⚙️ Options Reference
 
