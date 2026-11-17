@@ -10,6 +10,7 @@
 *Add card › Media › TV guide*.
 
 - **Channels**: none added lists every channel of the guide, by name. **Add all the guide's channels** fills the list, to reorder, rename or give actions.
+- **Order**: the arrows move a channel; **Sort A → Z** sorts the list; **Edit the list as text** shows it one channel per line (`sensor.epg_… | name`): cut and paste lines to reorder a long list at once, copy the text to keep it, paste it back to restore it (a channel already listed keeps its action). The order is saved with the card in `dashboard.json`.
 - **Action (Watch)**, per channel, optional: a service, its entity and its data, run by **Watch** on the programme's page (or by a tap with *A tap on a channel › Runs the channel's action at once*).
 
 ## Examples of actions
@@ -36,7 +37,8 @@ In `dashboard.json`, a channel also takes the [button grid](Card-ButtonGrid)'s o
     "show_next": true,
     "show_progress": true,
     "show_logo": true,
-    "tap": "details"
+    "tap": "details",
+    "max_height": 520
 } }
 ```
 
@@ -48,3 +50,4 @@ In `dashboard.json`, a channel also takes the [button grid](Card-ButtonGrid)'s o
 | `show_progress` | bool | `true` | How far the programme is |
 | `show_logo` | bool | `true` | The channel's logo (its initials when the guide has none) |
 | `tap` | string | `details` | `action`: a tap runs the channel's action at once (its page when it has none) |
+| `max_height` | int | `520` | The list's height in dp: beyond, it scrolls inside the card |
