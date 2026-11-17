@@ -1,4 +1,4 @@
-**Films & series (TMDB)** (1.5.9): with your own free [TMDB](https://www.themoviedb.org) token, the remote finds what your media players play and gives every card its **poster, year, rating and synopsis**. Nothing to set up in Home Assistant.
+**Films & series (TMDB)** (1.6.0): with your own free [TMDB](https://www.themoviedb.org) token, the remote finds what your media players play and gives every card its **poster, year, rating and synopsis**. Nothing to set up in Home Assistant.
 
 *Zavie's idea: he first built it with Home Assistant ([the recipe](Recipe-Media-Sheet-TMDB)).*
 
@@ -21,6 +21,10 @@ With a [Plex server set on the web page](Web-Page) (**Devices › Plex server**)
 | **TMDB only** | Always a TMDB search, as before |
 
 The poster comes through the remote's own web server (`/plex-art`), which adds the Plex token: it never shows in the attributes. `astrion_meta_source` says where the details came from (`plex` or `tmdb`).
+
+## Live TV: the TV guide
+
+For live TV, TMDB rarely knows the programme ("Journal 13h00"). With a [TV guide](TV-Guide) set on the web page, a player playing what's on air on one of its channels gets that programme's synopsis instead (`astrion_meta_source: epg`). The order is Plex, then the guide, then TMDB.
 
 ## What you get
 

@@ -16,7 +16,7 @@
 - [Media player](Card-MediaPlayer) · [Source select](Card-SourceSelect) · [Speaker group](Card-SpeakerGroup)
 - [Select](Card-Select) · [Monitor](Card-Monitor) · [Info: images & text](Card-Info)
 - [Camera](Card-Camera) · [Vacuum](Card-Vacuum) · [Clock & weather](Card-ClockWeather)
-- [Plex](Card-Plex) · [Xbox](Card-Xbox) · [PlayStation](Card-PlayStation) · [Zidoo / Eversolo](Card-Zidoo) · [Picture elements](Card-PictureElements)
+- [Plex](Card-Plex) · [TV guide](Card-TvGuide) · [Xbox](Card-Xbox) · [PlayStation](Card-PlayStation) · [Zidoo / Eversolo](Card-Zidoo) · [Picture elements](Card-PictureElements)
 - [Title](Card-Title) · [Row](Card-Row)
 - [Button grid](Card-ButtonGrid) · [Scene grid](Card-SceneGrid)
 - [TV remote / Apple TV remote](Card-Remote) · [Media remote](Card-MediaRemote)
@@ -35,6 +35,8 @@
 - [Denon / Marantz (direct)](Denon-Marantz)
 - [Sky Q / Sky+ HD (direct)](Sky)
 - [Zidoo & Eversolo (direct)](Zidoo-and-Eversolo)
+- [Films & series (TMDB)](TMDB)
+- [TV guide (EPG)](TV-Guide)
 
 **🏡 Home Assistant**
 
