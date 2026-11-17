@@ -14,6 +14,7 @@ On the [web page](Web-Page): **Devices › TV guide**.
 1. **Source**: a preset or **Another XMLTV address**, then **Save**. The remote downloads the guide at once (a few seconds for the TNT, longer for a big guide).
 2. **Channels**: once downloaded, the guide's channels are listed. Tick the ones to keep (the filter helps), then **Save** again.
    - Nothing ticked: every channel of a small guide (up to 60, the French TNT), none of a bigger one.
+   - **150 channels at most**, and the page warns past 60: each channel is an entity updated every minute, with its programmes in the remote's memory. Keep the ones you watch.
 3. **Download now** downloads it again at once; otherwise it's every day (when the last one is over 20 hours old).
 
 The status line says when it was downloaded, its size, how many channels are kept and how many programmes.
