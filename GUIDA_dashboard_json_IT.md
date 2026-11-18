@@ -6,6 +6,8 @@
 >
 > ⚠️ **Dalla 1.4** sono state aggiunte molte opzioni che questa guida non elenca ancora (dispositivi diretti come Apple TV, Android TV, Zidoo ed Eversolo; pop-up Sorgenti e tastierino 0–9; scorciatoie app sulla scheda lettore multimediale; `swipePages`; più stati di apertura / chiusura automatica…). Le pagine wiki di ogni scheda ([TV remote](Card-Remote), [Lettore multimediale](Card-MediaPlayer), …), [Builder](Builder) e [Hotkeys](Hotkeys) sono sempre aggiornate: consultale per l'elenco completo delle opzioni.
 >
+> **1.6.0**: l'elenco delle card della sezione 5 e le sezioni 7.17–7.22 (le card più recenti) sono aggiornati.
+>
 > Tutti gli esempi usano **entità fittizie** (`light.soggiorno`, `media_player.salotto`, …): sostituiscile con le tue.
 
 ## Indice
@@ -124,23 +126,47 @@ Ogni card ha questa forma:
 - **Icone PNG**: percorso assoluto, es. `/sdcard/astrion/icons/netflix.png`.
 - **Colori**: `#RRGGBB` o `#AARRGGBB` (alfa per primo). Eccezione: `switch.on_color` accetta solo `#AARRGGBB` (vedi 7.2).
 
-Tipi registrati (21) e supporto nell'editor online:
+Tipi registrati (27, app 1.6.0), ognuno con la sua pagina del wiki (l'elenco completo delle sue opzioni):
 
-| Tipo | Editor | Tipo | Editor |
-| :--- | :--- | :--- | :--- |
-| `title` | form (+ campi solo JSON) | `media_player` | form |
-| `light` | form | `camera` | form |
-| `switch` | form | `clock_weather` | form |
-| `cover` | form | `vacuum` | form |
-| `fan` | form | `plex` | form |
-| `climate` | form | `speaker_group` | **solo JSON** |
-| `source_select` | form | `monitor` | **solo JSON** |
-| `select` | form | `picture_elements` | **solo JSON** |
-| `button_grid` | form | `row` | **solo JSON** |
-| `scene_grid` | form | `apple_tv_remote` | form |
-| `tv_remote` | form | | |
+| Tipo | Pagina |
+| :--- | :--- |
+| `title` | [Card-Title](Card-Title) |
+| `light` | [Card-Light](Card-Light) |
+| `switch` | [Card-Switch](Card-Switch) |
+| `cover` | [Card-Cover](Card-Cover) |
+| `fan` | [Card-Fan](Card-Fan) |
+| `climate` | [Card-Climate](Card-Climate) |
+| `select` | [Card-Select](Card-Select) |
+| `source_select` | [Card-SourceSelect](Card-SourceSelect) |
+| `monitor` | [Card-Monitor](Card-Monitor) |
+| `info` | [Card-Info](Card-Info) |
+| `media_player` | [Card-MediaPlayer](Card-MediaPlayer) |
+| `media_remote` | [Card-MediaRemote](Card-MediaRemote) |
+| `speaker_group` | [Card-SpeakerGroup](Card-SpeakerGroup) |
+| `camera` | [Card-Camera](Card-Camera) |
+| `plex` | [Card-Plex](Card-Plex) |
+| `tv_guide` | [Card-TvGuide](Card-TvGuide) |
+| `xbox` | [Card-Xbox](Card-Xbox) |
+| `playstation` | [Card-PlayStation](Card-PlayStation) |
+| `zidoo` | [Card-Zidoo](Card-Zidoo) |
+| `button_grid` | [Card-ButtonGrid](Card-ButtonGrid) |
+| `scene_grid` | [Card-SceneGrid](Card-SceneGrid) |
+| `apple_tv_remote` | [Card-Remote](Card-Remote) |
+| `tv_remote` | [Card-Remote](Card-Remote) |
+| `clock_weather` | [Card-ClockWeather](Card-ClockWeather) |
+| `picture_elements` | [Card-PictureElements](Card-PictureElements) |
+| `vacuum` | [Card-Vacuum](Card-Vacuum) |
+| `row` | [Card-Row](Card-Row) |
+
+Ogni tipo ha un form nel builder; alcune opzioni sono solo JSON (vedi la pagina della card). Un `type` sconosciuto non viene disegnato.
+
+**Template.** Solo gli URL delle immagini e i testi della card `info` accettano template di Home Assistant. Quelli semplici (solo `{{ states('…') }}` e `{{ state_attr('…', '…') }}`) li compila il telecomando stesso, quindi funzionano con i dispositivi diretti e senza Home Assistant; il resto (filtri, `{% if %}`…) viene inviato a Home Assistant. Le altre card prendono id di entità.
+
+**Entità pubblicate da Astrion stesso.** I dispositivi aggiunti in *Dispositivi* nella pagina web ([Sky](Sky), [Samsung](Samsung-TV), [LG](LG-TV), [Denon / Marantz](Denon-Marantz), [Zidoo / Eversolo](Zidoo-and-Eversolo), [Android TV](Android-TV), [Apple TV](Apple-TV)) e la [guida TV](TV-Guide) sono entità nel formato di Home Assistant, utilizzabili in ogni card: `media_player.sky_<nome>` e `remote.sky_<nome>`, `media_player.zidoo_<nome>`, `media_player.appletv_<nome>`, `sensor.epg_<canale>`… La pagina *Dispositivi* mostra i loro id.
 
 ## 6. Card senza interfaccia nell'editor
+
+> Dalla 1.5 il builder ha un form anche per queste card; il JSON qui sotto resta il riferimento.
 
 Nell'editor online scegli il tipo (gruppo *Advanced (raw options)*) e incolla **solo l'oggetto `options`** nel campo *Options (raw JSON)*. Negli esempi sotto è mostrata la card intera: copia ciò che sta dentro `"options"`.
 
@@ -547,13 +573,94 @@ Opzioni: `entity_id` (`weather.*`), `time_format` (`12` default o `24`), `foreca
 
 ### 7.15 `apple_tv_remote`
 
-Comandi inviati **direttamente all'hub Harmony**. Opzioni: `deviceId` (id dispositivo Harmony), `hub` (facoltativo).
+Due modalità. **Diretta**: `appleTv` = l'Apple TV associata in *Dispositivi* (`media_player.appletv_…`). **Tramite Harmony**: `deviceId` (id dispositivo Harmony) e `hub` (facoltativo), più `entity` (il suo `media_player` di Home Assistant) per la riproduzione in corso e le app. Tutte le opzioni: [card telecomando TV](Card-Remote).
 
 ### 7.16 `plex`
 
 Opzioni: `host`, `token`, `media_entity`, `play_entity`, `play_content_type` (`video`/`url`), `source` (default `Plex`), `show_on_deck`, `show_recently_added_movies`, `show_recently_added_shows` (default `true`), `items_per_row` (default `12`).
 
 > ⚠️ Il token Plex è in chiaro nel file: non condividere `dashboard.json`.
+
+### 7.17 `info` — immagini e testo (1.5.6)
+
+Un elenco di `blocks`: `image` (`url`, `ratio` `poster`/`wide`/`square`), `text` (`text`, `size` `title`/`subtitle`/`body`/`caption`, `lines`, `marquee`, `align`) e `list` (una fila di immagini: `source`, `image`, `title`, `subtitle` con `{campo}`, `limit`, `ratio`). `layout`: `stack` (predefinito) o `side`. `visible_if`: un template che nasconde la card. Ogni URL e ogni testo può essere un template (vedi sezione 5). Esempio, la guida di un decoder Sky:
+
+```json
+{ "type": "info", "options": { "blocks": [
+    { "type": "image", "url": "{{ state_attr('media_player.salotto_sky', 'entity_picture') }}", "ratio": "wide" },
+    { "type": "text", "text": "{{ state_attr('media_player.salotto_sky', 'media_title') }}", "size": "title" },
+    { "type": "text", "text": "{{ state_attr('media_player.salotto_sky', 'programme_synopsis') }}", "lines": 4 }
+] } }
+```
+
+→ [Card-Info](Card-Info)
+
+### 7.18 `media_remote` — telecomando multimediale (1.5.6)
+
+Un telecomando disposto come uno vero, per qualsiasi lettore: `player_entity` (**obbligatorio**, il `media_player`), `remote_entity` (predefinito `remote.<lettore>`), `volume_entity`, `apps`, `apps_style` e opzioni `show_…` per nascondere blocchi.
+
+```json
+{ "type": "media_remote", "options": {
+    "player_entity": "media_player.salotto",
+    "remote_entity": "remote.salotto",
+    "volume_entity": "media_player.ampli"
+} }
+```
+
+→ [Card-MediaRemote](Card-MediaRemote)
+
+### 7.19 `tv_guide` — guida TV (1.6.0)
+
+Cosa va in onda ora e dopo sui canali della [guida TV](TV-Guide). `channels`: `[{ "entity_id": "sensor.epg_…", "name", "link" }]` (nessuno: tutti i canali); `player` (il `media_player` che apre il `link` di un canale); `show_next`, `show_progress`, `show_logo`, `tap`, `max_height`. Link CANAL+: [numeri dei canali CANAL+](CanalPlus-Channels).
+
+```json
+{ "type": "tv_guide", "options": {
+    "channels": [
+      { "entity_id": "sensor.epg_tf1_fr" },
+      { "entity_id": "sensor.epg_m6_fr", "link": "https://www.canalplus.com/live/?channel=313" }
+    ],
+    "player": "media_player.salotto"
+} }
+```
+
+→ [Card-TvGuide](Card-TvGuide)
+
+### 7.20 `zidoo` — Zidoo / Eversolo (1.5.1)
+
+Per uno Zidoo o un Eversolo aggiunto in *Dispositivi*: `entity` (**obbligatorio**, `media_player.zidoo_…`; attenzione: `entity`, non `entity_id`), `name`, `apps`, `apps_style` e opzioni `show_…` (`show_tracks`, `show_queue`, `show_io`, `show_volume`…).
+
+```json
+{ "type": "zidoo", "options": { "entity": "media_player.zidoo_salotto" } }
+```
+
+→ [Card-Zidoo](Card-Zidoo)
+
+### 7.21 `playstation` — PlayStation Network (1.5.8)
+
+Dall'integrazione PlayStation Network di Home Assistant: `profile_entity`, `status_entity`, `plus_entity`, `game_entity`, `picture_entity`, `level_entity`, `progress_entity`, `platinum_entity` … `bronze_entity`, `show_profile`, `show_game`, `show_trophies`.
+
+```json
+{ "type": "playstation", "options": {
+    "profile_entity": "sensor.salotto_online_id",
+    "game_entity": "media_player.playstation_5"
+} }
+```
+
+→ [Card-PlayStation](Card-PlayStation)
+
+### 7.22 `xbox` — Xbox / TrueAchievements (1.3.7)
+
+`source` (`xbox` o `trueachievements`), `profile_entity`, `game_entity`, `picture_entity`, `stats` (al massimo 8: `{ "entity_id", "name", "icon" }`), `sync_entity` e `show_profile`, `show_game`, `show_stats`, `show_sync`.
+
+```json
+{ "type": "xbox", "options": {
+    "source": "xbox",
+    "game_entity": "sensor.salotto_now_playing",
+    "stats": [ { "entity_id": "sensor.salotto_gamer_score" } ]
+} }
+```
+
+→ [Card-Xbox](Card-Xbox)
 
 ## 8. Tasti fisici (`hotkeys` / `longHotkeys`)
 
