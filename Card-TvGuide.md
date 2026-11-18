@@ -21,9 +21,29 @@ Give the card a **Player** (`player`: an Android TV, an Apple TV, a box, added i
 |---|---|---|
 | Android TV / Google TV with CANAL+ | `https://www.canalplus.com/live/?channel=313` | M6 live in CANAL+ |
 | Apple TV with CANAL+ | `https://www.canalplus.com/chaines/france-2/` | France 2's page in CANAL+ (the Apple TV drops what follows `?`: no live link there) |
+| Apple TV with Free TV | — | Nothing: the Apple TV doesn't hand Free TV's links (`https://tv.free.fr/home/channels/536/play`) to the app. Use an action that opens the app (`media_player.select_source`, `{"source": "Free TV"}`) |
 | A box that takes channel numbers | `6` | Channel 6 |
 
 CANAL+'s numbers (`channel=…`) are those of its own channel list. In the builder's text mode a line is `sensor.epg_m6_fr | M6 | https://www.canalplus.com/live/?channel=313`.
+
+### CANAL+ channel numbers (Android TV only)
+
+`https://www.canalplus.com/live/?channel=<number>`. Read on canalplus.com (November 2026) and in the public channel list of the iptv-org EPG project, which agree. A channel outside your subscription opens CANAL+'s offer, not the live channel. The main ones:
+
+| Channel | Number | Entity (xmltvfr.fr) |
+|---|---|---|
+| TF1 | 312 | `sensor.epg_tf1_fr` |
+| France 2 | 26 | `sensor.epg_france2_fr` |
+| France 3 | 543 | `sensor.epg_france3_fr` |
+| CANAL+ | 301 | `sensor.epg_canalplus_fr` |
+| France 5 | 545 | `sensor.epg_france5_fr` |
+| M6 | 313 | `sensor.epg_m6_fr` |
+| Arte | 154 | `sensor.epg_arte_fr` |
+| CANAL+ Sport | 177 | `sensor.epg_canalplussport_fr` |
+
+**Every guide channel CANAL+ carries** (over 200): [CANAL+ channel numbers](CanalPlus-Channels). France 3's regional editions have their own numbers (France 3 Paris Île-de-France: 936).
+
+To find another channel's number: open it from *Toutes les chaînes* on canalplus.com in a computer's browser; the address bar then ends with `?channel=<number>`.
 
 A channel's own action (below) comes before its link.
 

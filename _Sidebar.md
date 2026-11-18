@@ -36,7 +36,7 @@
 - [Sky Q / Sky+ HD (direct)](Sky)
 - [Zidoo & Eversolo (direct)](Zidoo-and-Eversolo)
 - [Films & series (TMDB)](TMDB)
-- [TV guide (EPG)](TV-Guide)
+- [TV guide (EPG)](TV-Guide) · [CANAL+ channel numbers](CanalPlus-Channels)
 
 **🏡 Home Assistant**
 
