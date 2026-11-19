@@ -109,6 +109,20 @@ You can turn *Network debugging* off again afterwards. The helper starts by itse
 | No title for an app | That app doesn't share it with Android. With ADB: `adb shell dumpsys media_session` while it plays: `metadata: null` means it shares nothing. |
 | ✗ on the helper's screen | Run the matching ADB line from step 3 again (after a TV reset, for example). |
 
+### A Xiaomi TV or box that won't wake: Bluetooth wake (1.6.0)
+
+Xiaomi TVs and boxes with a MediaTek Bluetooth chip turn their Wi-Fi off in deep standby: nothing on the network reaches them, but their Bluetooth still listens for **their own remote**. An **ESP32** can send that remote's wake signal: [esphome-xiaomi-ble-wake](https://github.com/dckiller51/esphome-xiaomi-ble-wake).
+
+1. Flash an ESP32 (ESP32, ESP32-C3, ESP32-S3, M5Stack Atom Lite…) from the browser: **[the installer](https://dckiller51.github.io/esphome-xiaomi-ble-wake/)**, no ESPHome needed. Give it your Wi-Fi, then on its page the **TV address** and the **Remote address** ([how to find them](https://github.com/dckiller51/esphome-xiaomi-ble-wake#find-the-two-addresses)). Place it near the TV.
+2. On the remote's web page › **Android TV**, next to the TV: **Bluetooth wake** › the ESP32's address (its IP, or `xiaomi-ble-wake-xxxxxx.local`).
+3. Turn the TV off with its remote, wait 5 minutes, press Power on the Astrion: the ESP32 wakes the TV, Astrion waits for it on the network (up to 20 s), then sends the rest (an app to open, keys).
+
+The log (`AndroidTv`) says *Bluetooth wake sent by the ESP32 …* then *on after … ms*. A TV already on is left alone: Power turns it off as usual. No Home Assistant, no TV Helper needed.
+
+Once awake, the TV may show *bring the remote closer* for a few seconds: it took the ESP32 for its remote. Harmless.
+
+Will it work with yours? In the TV's bug report (`adb bugreport`), the kernel log shows `woble` and `rc list is <address>`: same mechanism. Tested on a Xiaomi Mi TV (MiTV-MSSP2, Android 9).
+
 ### A box the remote can't wake (Xiaomi Mi Box S…)
 
 Some boxes fall into a deep sleep in standby: the network goes down, Bluetooth only answers their own remote, and there's no HDMI-CEC to fall back on. With **helper 1.1.2**, open the helper on the TV and choose **Stay reachable in standby**:
