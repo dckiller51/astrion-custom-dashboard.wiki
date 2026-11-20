@@ -27,6 +27,10 @@ In the builder: pick the plan among your icons, add buttons, and — when the bu
 | `elements` | list | — | The buttons, see below. |
 | `vacuum` | object | — | Robot vacuum on the plan, see below. |
 | `radar` | object | — | Radar targets, see below. |
+| `frames` | list | — | PNG paths played in a loop over `image` (1.6.0), e.g. `["/sdcard/astrion/icons/a1.png", "/sdcard/astrion/icons/a2.png"]`. `image` stays as the still while they load. |
+| `frame_ms` | number | `150` | Time per frame, in milliseconds (at least 40). |
+
+**Animation** (`frames`, 1.6.0): a path can repeat, for a quiet stretch between two effects, and is loaded only once. Each *different* picture takes about 0.5–1 MB once loaded (it's read at the screen's width): keep loops short, a few dozen different pictures at most. The loop stops while the screen is off. Jarimichu's contribution.
 
 **Uploading the plan**: upload it like an icon on the [web page](Web-Page), then use its path, e.g. `/sdcard/astrion/icons/floorplan.png`. A large image is fine: it's scaled down to the screen.
 

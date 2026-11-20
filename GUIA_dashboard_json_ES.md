@@ -4,7 +4,7 @@
 >
 > Referencia: repositorio [`dckiller51/astrion-custom-dashboard`](https://github.com/dckiller51/astrion-custom-dashboard), rama `main`, commit `d73ec52` (app 1.1.4). Cada opción descrita se ha verificado en el código Kotlin (`config/DashboardLoader.kt`, `config/AppConfig.kt`, `cards/impl/*.kt`). Las versiones posteriores pueden cambiar.
 >
-> ⚠️ **Desde la 1.4** se han añadido muchas opciones que esta guía aún no recoge (dispositivos directos como Apple TV, Android TV, Zidoo y Eversolo; ventana Fuentes y teclado 0–9; accesos a apps en la tarjeta del reproductor; `swipePages`; varios estados de apertura / cierre automático…). Las páginas del wiki de cada tarjeta ([TV remote](Card-Remote), [Reproductor multimedia](Card-MediaPlayer), …), [Builder](Builder) y [Hotkeys](Hotkeys) están siempre al día: consúltalas para la lista completa de opciones.
+> ⚠️ **Desde la 1.4** se han añadido muchas opciones que esta guía aún no recoge (dispositivos directos como Apple TV, Android TV, Zidoo y Eversolo; ventana Fuentes y teclado 0–9; accesos a apps en la tarjeta del reproductor; varios estados de apertura / cierre automático…). Las páginas del wiki de cada tarjeta ([TV remote](Card-Remote), [Reproductor multimedia](Card-MediaPlayer), …), [Builder](Builder) y [Hotkeys](Hotkeys) están siempre al día: consúltalas para la lista completa de opciones.
 >
 > **1.6.0**: la lista de tarjetas de la sección 5 y las secciones 7.17–7.22 (las tarjetas recientes) están al día.
 >
@@ -61,6 +61,8 @@ La raíz es un objeto JSON. También se acepta un **array de tarjetas**: se conv
 | :--- | :--- | :--- | :--- | :--- |
 | `pages` | array | **sí** (no vacío) | — | Páginas, de izquierda a derecha |
 | `startPage` | entero | no | `0` | Índice (desde 0) de la página al iniciar |
+| `swipePages` | booleano | no | `true` | `false`: se cambia de página solo con botones, mosaicos, atajos y los puntos de página, no deslizando |
+| `showPageIndicator` | booleano | no | `true` | `false`: sin barra de páginas (puntos, nombre de la página, «‹ atrás»); las páginas ganan su altura. La página enlazada (deslizar hacia arriba en la barra) se va con ella (1.6.0) |
 | `hotkeys` | array | no | `[]` | Teclas físicas, pulsación corta |
 | `longHotkeys` | array | no | `[]` | Teclas físicas, pulsación larga (~500 ms) |
 | `irDevices` | array | no | `[]` | Dispositivos IR locales (sección 9) |

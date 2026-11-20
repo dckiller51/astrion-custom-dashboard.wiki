@@ -4,7 +4,7 @@
 >
 > Referenz: Repository [`dckiller51/astrion-custom-dashboard`](https://github.com/dckiller51/astrion-custom-dashboard), Branch `main`, Commit `d73ec52` (App 1.1.4). Jede beschriebene Option wurde im Kotlin-Quellcode geprüft (`config/DashboardLoader.kt`, `config/AppConfig.kt`, `cards/impl/*.kt`). Spätere Versionen können abweichen.
 >
-> ⚠️ **Seit 1.4** sind viele Optionen hinzugekommen, die diese Anleitung noch nicht nennt (direkte Geräte wie Apple TV, Android TV, Zidoo und Eversolo; Quellen-Pop-up und Ziffernblock 0–9; App-Verknüpfungen auf der Mediaplayer-Karte; `swipePages`; mehrere Zustände für automatisches Öffnen / Schließen…). Die Wiki-Seiten der Karten ([TV remote](Card-Remote), [Mediaplayer](Card-MediaPlayer), …), [Builder](Builder) und [Hotkeys](Hotkeys) sind immer aktuell: dort steht die vollständige Liste der Optionen.
+> ⚠️ **Seit 1.4** sind viele Optionen hinzugekommen, die diese Anleitung noch nicht nennt (direkte Geräte wie Apple TV, Android TV, Zidoo und Eversolo; Quellen-Pop-up und Ziffernblock 0–9; App-Verknüpfungen auf der Mediaplayer-Karte; mehrere Zustände für automatisches Öffnen / Schließen…). Die Wiki-Seiten der Karten ([TV remote](Card-Remote), [Mediaplayer](Card-MediaPlayer), …), [Builder](Builder) und [Hotkeys](Hotkeys) sind immer aktuell: dort steht die vollständige Liste der Optionen.
 >
 > **1.6.0**: Die Kartenliste in Abschnitt 5 und die Abschnitte 7.17–7.22 (die neueren Karten) sind aktuell.
 >
@@ -61,6 +61,8 @@ Die Wurzel ist ein JSON-Objekt. Ein **Array von Karten** wird ebenfalls akzeptie
 | :--- | :--- | :--- | :--- | :--- |
 | `pages` | Array | **ja** (nicht leer) | — | Seiten, von links nach rechts |
 | `startPage` | Ganzzahl | nein | `0` | Index (ab 0) der Startseite |
+| `swipePages` | Boolean | nein | `true` | `false`: Seitenwechsel nur über Buttons, Kacheln, Hotkeys und die Seitenpunkte, nicht per Wischen |
+| `showPageIndicator` | Boolean | nein | `true` | `false`: keine Seitenleiste unter den Seiten (Punkte, Seitenname, „‹ zurück“); die Seiten bekommen ihre Höhe. Die verknüpfte Seite (nach oben wischen auf der Leiste) entfällt mit ihr (1.6.0) |
 | `hotkeys` | Array | nein | `[]` | Physische Tasten, kurzer Druck |
 | `longHotkeys` | Array | nein | `[]` | Physische Tasten, langer Druck (~500 ms) |
 | `irDevices` | Array | nein | `[]` | Lokale IR-Geräte (Abschnitt 9) |

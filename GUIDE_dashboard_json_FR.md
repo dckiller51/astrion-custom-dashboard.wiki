@@ -61,6 +61,8 @@ La racine est un objet JSON. Un **tableau de cartes** est aussi accepté : il de
 | :--- | :--- | :--- | :--- | :--- |
 | `pages` | tableau | **oui** (non vide) | — | Pages, de gauche à droite |
 | `startPage` | entier | non | `0` | Index (à partir de 0) de la page au démarrage |
+| `swipePages` | booléen | non | `true` | `false` : on change de page seulement avec les boutons, tuiles, raccourcis et points de page, pas en glissant |
+| `showPageIndicator` | booléen | non | `true` | `false` : plus de barre de pages sous les pages (points, nom de la page, « ‹ retour ») ; les pages récupèrent sa hauteur. La page liée (glisser vers le haut sur la barre) part avec elle (1.6.0) |
 | `hotkeys` | tableau | non | `[]` | Touches physiques, appui court |
 | `longHotkeys` | tableau | non | `[]` | Touches physiques, appui long (~500 ms) |
 | `irDevices` | tableau | non | `[]` | Appareils IR locaux (section 9) |

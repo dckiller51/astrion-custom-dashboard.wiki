@@ -4,7 +4,7 @@
 >
 > Reference: repository [`dckiller51/astrion-custom-dashboard`](https://github.com/dckiller51/astrion-custom-dashboard), branch `main`, commit `d73ec52` (app 1.1.4). Every option described here was checked against the Kotlin source (`config/DashboardLoader.kt`, `config/AppConfig.kt`, `cards/impl/*.kt`). Later versions may change.
 >
-> ⚠️ **Since 1.4** many options were added that this guide doesn't list yet (direct devices such as Apple TV, Android TV, Zidoo and Eversolo; sources pop-up and 0–9 keypad; app shortcuts on the media player card; `swipePages`; several auto-open / auto-close states…). Each card's wiki page ([TV remote](Card-Remote), [Media player](Card-MediaPlayer), …), [Builder](Builder) and [Hotkeys](Hotkeys) are always up to date: check them for the full list of options.
+> ⚠️ **Since 1.4** many options were added that this guide doesn't list yet (direct devices such as Apple TV, Android TV, Zidoo and Eversolo; sources pop-up and 0–9 keypad; app shortcuts on the media player card; several auto-open / auto-close states…). Each card's wiki page ([TV remote](Card-Remote), [Media player](Card-MediaPlayer), …), [Builder](Builder) and [Hotkeys](Hotkeys) are always up to date: check them for the full list of options.
 >
 > **1.6.0**: section 5's card list and sections 7.17–7.22 (the newer cards) are up to date.
 >
@@ -61,6 +61,8 @@ The root is a JSON object. An **array of cards** is also accepted: it becomes a 
 | :--- | :--- | :--- | :--- | :--- |
 | `pages` | array | **yes** (non-empty) | — | Pages, left to right |
 | `startPage` | integer | no | `0` | Index (0-based) of the page shown at launch |
+| `swipePages` | boolean | no | `true` | `false`: pages change only with buttons, tiles, hotkeys and the page dots, not by swiping |
+| `showPageIndicator` | boolean | no | `true` | `false`: no page bar under the pages (dots, page name, "‹ back"); the pages get its height. A page's linked page (swipe up on the bar) goes with it (1.6.0) |
 | `hotkeys` | array | no | `[]` | Physical keys, short press |
 | `longHotkeys` | array | no | `[]` | Physical keys, long press (~500 ms) |
 | `irDevices` | array | no | `[]` | Local IR devices (section 9) |
