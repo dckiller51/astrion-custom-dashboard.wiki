@@ -21,7 +21,7 @@ The Light card allows you to control smart bulbs, LED strips, and dimmers connec
 - **On/Off Toggle:** Instant visual feedback of the light state.
 - **Brightness Slider:** Smooth dimming control from 1% to 100%.
 - **Advanced Controls:** Support for color temperature, RGB colors, and collapsible control panels to keep the dashboard clean.
-- **Long press: the full popup** (1.5.8): the brightness in the middle with the power button on its right or left, the brightness pill, then one panel at a time:
+- **Long press: the full popup**: the brightness in the middle with the power button on its right or left, the brightness pill, then one panel at a time:
   - **Colour**: your swatches and a **colour wheel**, under them, above them or hidden (drag or tap; with the remote's D-pad press **OK** on the wheel, then left/right turn the colour, up/down its strength, **OK** again to leave it);
   - **White**: a **warm-to-cool slider** within your bulb's own range, and four presets (Candle, Warm, Neutral, Cool);
   - **Effects**: the light's effects (WLED, LED strips…), the running one highlighted.

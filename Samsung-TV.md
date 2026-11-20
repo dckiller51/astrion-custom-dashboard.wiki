@@ -1,4 +1,4 @@
-> **Beta** (1.5.3-beta). Tell us how it goes with your TV: its model (e.g. QE55Q80T) and year help.
+> Tell us how it goes with your TV: its model (e.g. QE55Q80T) and year help.
 
 Astrion can **control a Samsung TV directly**, the way Samsung's SmartThings phone app does on the home network: no Home Assistant, no Harmony hub. You get the remote keys, the apps, the volume, power, and whether the TV is on.
 
@@ -33,7 +33,7 @@ They're added to the device catalogue, so the builder offers them everywhere:
 | **[Media player card](Card-MediaPlayer)** | On / off, volume slider and mute, play / pause, the app opened from Astrion |
 | **[Source select card](Card-SourceSelect)** | Open an app, or TV / HDMI |
 | **Hotkeys** | *Device: a key or an app* › the TV: a key code, or an app by name. The hotkeys, the remote commands and the TV remote card's commands suggest Samsung's own keys with what they do (*Samsung · sources menu*, *Samsung · HDMI 1*, *Samsung · Ambient / Art Mode*…) |
-| **Activities** | The wizard's **Samsung TV (network)** section: turned on when the Activity starts, off when it ends, and an app chosen on the next screen — or a key: `HOME` shows the TV's home screen once it's on (*1.5.5*) |
+| **Activities** | The wizard's **Samsung TV (network)** section: turned on when the Activity starts, off when it ends, and an app chosen on the next screen — or a key: `HOME` shows the TV's home screen once it's on |
 
 ### Keys
 
@@ -58,7 +58,7 @@ They're added to the device catalogue, so the builder offers them everywhere:
 
 - **TV** goes to live TV, **HDMI** to the next HDMI input (as in Home Assistant's integration).
 - An **app** opens by its name or id (`Netflix` / `3201907018807`). The TV's own list is used: its names are the ones its home shows.
-- A TV **in standby** doesn't give that list: it's asked again once the TV is on (*1.5.5*), so every installed app shows up (Canal+, Hue Sync…).
+- A TV **in standby** doesn't give that list: it's asked again once the TV is on, so every installed app shows up (Canal+, Hue Sync…).
 - **Recent TVs** (2022 onwards) may not give that list at all: Astrion then looks for the known apps one by one (Netflix, YouTube, Prime Video, Disney+, Apple TV, Max, Paramount+, Plex, Spotify, Deezer, Apple Music, Twitch, DAZN, Crunchyroll, Xbox, GeForce NOW, Internet…) and lists the ones the TV has, without their icons (upload an icon named like the app on the web page's Icons tab). Any other app opens by its **Samsung id** (e.g. in the card's apps, or a hotkey): ids are listed by the community, e.g. on [rs.ltd](https://rs.ltd/apps/remote-control-tv/custom-apps/samsung/).
 - Their **icons** are the TV's own: in the **Sources** pop-up, on the TV remote card's app buttons (the *For a device* tab fills them in), and as the media player's picture for the app opened from Astrion.
 - The TV doesn't say which app is in front: the media player shows the **app opened from Astrion** while it's still on screen, and nothing otherwise (an app opened with the TV's own remote doesn't show).

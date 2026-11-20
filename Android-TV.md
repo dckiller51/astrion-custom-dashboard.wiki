@@ -109,7 +109,7 @@ You can turn *Network debugging* off again afterwards. The helper starts by itse
 | No title for an app | That app doesn't share it with Android. With ADB: `adb shell dumpsys media_session` while it plays: `metadata: null` means it shares nothing. |
 | ✗ on the helper's screen | Run the matching ADB line from step 3 again (after a TV reset, for example). |
 
-### A Xiaomi TV or box that won't wake: Bluetooth wake (1.6.0)
+### A Xiaomi TV or box that won't wake: Bluetooth wake
 
 Xiaomi TVs and boxes with a MediaTek Bluetooth chip turn their Wi-Fi off in deep standby: nothing on the network reaches them, but their Bluetooth still listens for **their own remote**. An **ESP32** can send that remote's wake signal: [esphome-xiaomi-ble-wake](https://github.com/dckiller51/esphome-xiaomi-ble-wake).
 

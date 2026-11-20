@@ -1,7 +1,5 @@
 # 🖼️ Info Card (`info`)
 
-*New in 1.5.6.*
-
 Images and text from **anything in Home Assistant**: a film's poster and synopsis from a TMDB sensor, a TV guide, a 3D printer's progress, a detailed weather report… The card is a list of **blocks** (images and texts), and each image URL and each text can be a **Home Assistant template**.
 
 ### ✨ How it works
@@ -37,7 +35,7 @@ Images and text from **anything in Home Assistant**: a film's poster and synopsi
 | `marquee` | `false` | One line that scrolls. |
 | `align` | `start` | `start`, `center` or `end`. |
 
-**Row of pictures** (`"type": "list"`, 1.5.7)
+**Row of pictures** (`"type": "list"`)
 
 | Option | Default | What it does |
 |---|---|---|
@@ -47,7 +45,7 @@ Images and text from **anything in Home Assistant**: a film's poster and synopsi
 | `limit` | `10` | At most this many items (the row scrolls sideways). |
 | `ratio` | `poster` | `poster`, `square` or `round` (a round photo). |
 
-**Showing and hiding** (1.5.7)
+**Showing and hiding**
 
 - A text is hidden when a value in it is missing (`None`, or the whole text `unknown` / `unavailable`): "Next at None: None" after Sky's last programme doesn't show. Set `"hide_missing": false` on the block to keep it.
 - The card is hidden when none of its blocks has anything to show (`"hide_when_empty": true`, the default).
@@ -85,7 +83,7 @@ Add `"visible_if": "{{ states('media_player.homeserver') }}"` to the card's opti
 
 ### 📺 Example: a Sky box's guide (direct, no Home Assistant needed)
 
-A Sky Q added on the remote's Devices page publishes what's on, from Sky's guide: `media_title`, `media_channel`, `entity_picture` (the programme's picture, else the channel's logo), `channel_logo` (the channel's logo alone, 1.5.7: `{ "type": "image", "url": "{{ state_attr('media_player.sky_salon', 'channel_logo') }}", "ratio": "square" }`, with `"layout": "side"` to put it on the left), `media_season`, `media_episode`, and for this card `programme_synopsis`, `programme_start`, `programme_end`, `next_title`, `next_start`, `next_synopsis`.
+A Sky Q added on the remote's Devices page publishes what's on, from Sky's guide: `media_title`, `media_channel`, `entity_picture` (the programme's picture, else the channel's logo), `channel_logo` (the channel's logo alone: `{ "type": "image", "url": "{{ state_attr('media_player.sky_salon', 'channel_logo') }}", "ratio": "square" }`, with `"layout": "side"` to put it on the left), `media_season`, `media_episode`, and for this card `programme_synopsis`, `programme_start`, `programme_end`, `next_title`, `next_start`, `next_synopsis`.
 
 ```json
 {

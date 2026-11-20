@@ -2,11 +2,11 @@
 
 > Langue : [Italiano](GUIDA_dashboard_json_IT.md) · [English](GUIDE_dashboard_json_EN.md) · **Français** · [Español](GUIA_dashboard_json_ES.md) · [Deutsch](ANLEITUNG_dashboard_json_DE.md)
 >
-> Référence : dépôt [`dckiller51/astrion-custom-dashboard`](https://github.com/dckiller51/astrion-custom-dashboard), branche `main`, commit `d73ec52` (app 1.1.4). Chaque option décrite a été vérifiée dans le code Kotlin (`config/DashboardLoader.kt`, `config/AppConfig.kt`, `cards/impl/*.kt`). Les versions ultérieures peuvent changer.
+> Référence : dépôt [`dckiller51/astrion-custom-dashboard`](https://github.com/dckiller51/astrion-custom-dashboard), branche `main`, commit `d73ec52`. Chaque option décrite a été vérifiée dans le code Kotlin (`config/DashboardLoader.kt`, `config/AppConfig.kt`, `cards/impl/*.kt`). Les versions ultérieures peuvent changer.
 >
-> ⚠️ **Depuis la 1.4**, beaucoup d'options ont été ajoutées que ce guide ne cite pas encore (appareils en direct comme l'Apple TV, l'Android TV, le Zidoo et l'Eversolo ; pop-up Sources et pavé 0–9 ; applis sur la carte lecteur multimédia ; `swipePages` ; plusieurs états d'ouverture / fermeture automatique…). Les pages du wiki de chaque carte ([TV remote](Card-Remote), [Lecteur multimédia](Card-MediaPlayer), …), [Builder](Builder) et [Hotkeys](Hotkeys) sont toujours à jour : consultez-les pour la liste complète des options.
+> ⚠️ Beaucoup d'options ne sont pas encore citées dans ce guide (appareils en direct comme l'Apple TV, l'Android TV, le Zidoo et l'Eversolo ; pop-up Sources et pavé 0–9 ; applis sur la carte lecteur multimédia ; plusieurs états d'ouverture / fermeture automatique…). Les pages du wiki de chaque carte ([TV remote](Card-Remote), [Lecteur multimédia](Card-MediaPlayer), …), [Builder](Builder) et [Hotkeys](Hotkeys) sont toujours à jour : consultez-les pour la liste complète des options.
 >
-> **1.6.0** : la liste des cartes de la section 5 et les sections 7.17–7.22 (les cartes récentes) sont à jour.
+> La liste des cartes de la section 5 et les sections 7.17–7.22 (les cartes récentes) sont à jour.
 >
 > Tous les exemples utilisent des **entités fictives** (`light.soggiorno`, `media_player.salotto`, …), identiques dans toutes les langues : remplacez-les par les vôtres.
 
@@ -62,7 +62,7 @@ La racine est un objet JSON. Un **tableau de cartes** est aussi accepté : il de
 | `pages` | tableau | **oui** (non vide) | — | Pages, de gauche à droite |
 | `startPage` | entier | non | `0` | Index (à partir de 0) de la page au démarrage |
 | `swipePages` | booléen | non | `true` | `false` : on change de page seulement avec les boutons, tuiles, raccourcis et points de page, pas en glissant |
-| `showPageIndicator` | booléen | non | `true` | `false` : plus de barre de pages sous les pages (points, nom de la page, « ‹ retour ») ; les pages récupèrent sa hauteur. La page liée (glisser vers le haut sur la barre) part avec elle (1.6.0) |
+| `showPageIndicator` | booléen | non | `true` | `false` : plus de barre de pages sous les pages (points, nom de la page, « ‹ retour ») ; les pages récupèrent sa hauteur. La page liée (glisser vers le haut sur la barre) part avec elle |
 | `hotkeys` | tableau | non | `[]` | Touches physiques, appui court |
 | `longHotkeys` | tableau | non | `[]` | Touches physiques, appui long (~500 ms) |
 | `irDevices` | tableau | non | `[]` | Appareils IR locaux (section 9) |
@@ -125,11 +125,11 @@ Chaque carte a cette forme :
 - `type` est **obligatoire** ; `options` est facultatif.
 - Un `type` non enregistré ne provoque pas d'erreur d'analyse : la carte n'est simplement pas dessinée.
 - `"pin": "bottom"` dans `options` (toute carte) l'**épingle en bas** de la page, hors défilement.
-- `"visibility": [ … ]` dans `options` (toute carte), ou sur un bouton de `button_grid` / une tuile de `scene_grid`, **ne l'affiche que tant que ces règles sont vraies** (1.5.4), au format de Home Assistant : `{ "condition": "state", "entity": "lock.porte", "state_not": "locked" }`, `{ "condition": "numeric_state", "entity": "sensor.temp_ext", "above": 20 }`, et `and` / `or` avec `conditions`. Toutes les règles doivent être vraies ; ce qui est masqué laisse sa place aux autres. Une règle illisible ne masque rien. Le bloc *Afficher seulement si* du builder écrit une règle d'état simple.
+- `"visibility": [ … ]` dans `options` (toute carte), ou sur un bouton de `button_grid` / une tuile de `scene_grid`, **ne l'affiche que tant que ces règles sont vraies**, au format de Home Assistant : `{ "condition": "state", "entity": "lock.porte", "state_not": "locked" }`, `{ "condition": "numeric_state", "entity": "sensor.temp_ext", "above": 20 }`, et `and` / `or` avec `conditions`. Toutes les règles doivent être vraies ; ce qui est masqué laisse sa place aux autres. Une règle illisible ne masque rien. Le bloc *Afficher seulement si* du builder écrit une règle d'état simple.
 - **Icônes PNG** : chemin absolu, ex. `/sdcard/astrion/icons/netflix.png`.
 - **Couleurs** : `#RRGGBB` ou `#AARRGGBB` (alpha en premier). Exception : `switch.on_color` n'accepte que `#AARRGGBB` (voir 7.2).
 
-Types enregistrés (27, app 1.6.0), chacun avec sa page du wiki (la liste complète de ses options) :
+Types enregistrés (27), chacun avec sa page du wiki (la liste complète de ses options) :
 
 | Type | Page |
 | :--- | :--- |
@@ -169,7 +169,7 @@ Chaque type a un formulaire dans le builder ; quelques options ne se saisissent 
 
 ## 6. Cartes sans formulaire dans l'éditeur
 
-> Depuis la 1.5, le builder a aussi un formulaire pour ces cartes ; le JSON ci-dessous reste la référence.
+> Le builder a aussi un formulaire pour ces cartes ; le JSON ci-dessous reste la référence.
 
 Dans l'éditeur en ligne, choisissez le type (groupe *Advanced (raw options)*) et collez **uniquement l'objet `options`** dans *Options (raw JSON)*. Les exemples ci-dessous montrent la carte entière : copiez ce qui se trouve dans `"options"`.
 
@@ -584,7 +584,7 @@ Options : `host`, `token`, `media_entity`, `play_entity`, `play_content_type` (`
 
 > ⚠️ Le jeton Plex est en clair dans le fichier : ne partagez pas `dashboard.json`.
 
-### 7.17 `info` — images et texte (1.5.6)
+### 7.17 `info` — images et texte
 
 Une liste de `blocks` : `image` (`url`, `ratio` `poster`/`wide`/`square`), `text` (`text`, `size` `title`/`subtitle`/`body`/`caption`, `lines`, `marquee`, `align`) et `list` (une rangée d'images : `source`, `image`, `title`, `subtitle` avec `{champ}`, `limit`, `ratio`). `layout` : `stack` (défaut) ou `side`. `visible_if` : un modèle qui masque la carte. Chaque adresse et chaque texte peut être un modèle (voir section 5). Exemple, le guide d'un boîtier Sky :
 
@@ -598,7 +598,7 @@ Une liste de `blocks` : `image` (`url`, `ratio` `poster`/`wide`/`square`), `text
 
 → [Card-Info](Card-Info)
 
-### 7.18 `media_remote` — télécommande multimédia (1.5.6)
+### 7.18 `media_remote` — télécommande multimédia
 
 Une télécommande disposée comme une vraie, pour n'importe quel lecteur : `player_entity` (**obligatoire**, le `media_player`), `remote_entity` (défaut `remote.<lecteur>`), `volume_entity`, `apps`, `apps_style`, et des options `show_…` pour masquer des blocs.
 
@@ -612,7 +612,7 @@ Une télécommande disposée comme une vraie, pour n'importe quel lecteur : `pla
 
 → [Card-MediaRemote](Card-MediaRemote)
 
-### 7.19 `tv_guide` — guide TV (1.6.0)
+### 7.19 `tv_guide` — guide TV
 
 Ce qui passe maintenant et ensuite sur les chaînes du [guide TV](TV-Guide). `channels` : `[{ "entity_id": "sensor.epg_…", "name", "link" }]` (aucune : toutes les chaînes) ; `player` (le `media_player` qui ouvre le `link` d'une chaîne) ; `show_next`, `show_progress`, `show_logo`, `tap`, `max_height`. Liens CANAL+ : [numéros des chaînes CANAL+](CanalPlus-Channels).
 
@@ -628,7 +628,7 @@ Ce qui passe maintenant et ensuite sur les chaînes du [guide TV](TV-Guide). `ch
 
 → [Card-TvGuide](Card-TvGuide)
 
-### 7.20 `zidoo` — Zidoo / Eversolo (1.5.1)
+### 7.20 `zidoo` — Zidoo / Eversolo
 
 Pour un Zidoo ou un Eversolo ajouté dans *Appareils* : `entity` (**obligatoire**, `media_player.zidoo_…` ; attention : `entity`, pas `entity_id`), `name`, `apps`, `apps_style`, et des options `show_…` (`show_tracks`, `show_queue`, `show_io`, `show_volume`…).
 
@@ -638,7 +638,7 @@ Pour un Zidoo ou un Eversolo ajouté dans *Appareils* : `entity` (**obligatoire*
 
 → [Card-Zidoo](Card-Zidoo)
 
-### 7.21 `playstation` — PlayStation Network (1.5.8)
+### 7.21 `playstation` — PlayStation Network
 
 Depuis l'intégration PlayStation Network de Home Assistant : `profile_entity`, `status_entity`, `plus_entity`, `game_entity`, `picture_entity`, `level_entity`, `progress_entity`, `platinum_entity` … `bronze_entity`, `show_profile`, `show_game`, `show_trophies`.
 
@@ -651,7 +651,7 @@ Depuis l'intégration PlayStation Network de Home Assistant : `profile_entity`, 
 
 → [Card-PlayStation](Card-PlayStation)
 
-### 7.22 `xbox` — Xbox / TrueAchievements (1.3.7)
+### 7.22 `xbox` — Xbox / TrueAchievements
 
 `source` (`xbox` ou `trueachievements`), `profile_entity`, `game_entity`, `picture_entity`, `stats` (8 au plus : `{ "entity_id", "name", "icon" }`), `sync_entity`, et `show_profile`, `show_game`, `show_stats`, `show_sync`.
 

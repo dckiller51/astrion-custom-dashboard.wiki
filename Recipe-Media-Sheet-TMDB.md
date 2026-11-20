@@ -1,8 +1,8 @@
 A **media sheet** for what's playing: poster, title, year, rating and synopsis, opened by the **⋯** key of a [media remote card](Card-MediaRemote)'s player view (`details_page`). Films and series watched in streaming apps (CANAL+, Prime Video, Disney+, Paramount+, HBO Max, Apple's TV app…) get their sheet from **TMDB**; your own films (a Zidoo, Infuse, Rivulet…) from your **Plex** library. Everything is read only: nothing is written to TMDB, Plex or your players.
 
-*Recipe and files by **Zavie**, tested with Astrion 1.5.8-beta.*
+*Recipe and files by **Zavie**.*
 
-> A Zidoo added in Astrion already shows its film's year, rating and synopsis in the player view (`show_synopsis`, 1.5.8). This recipe is for everything else, and for a full-page sheet.
+> **TMDB is built into Astrion**: paste your token on the web page and the media remote card shows the poster, year, rating and synopsis without any of this ([TMDB](TMDB)). This recipe stays useful for a full-page sheet through Home Assistant, and for local media through Plex.
 
 ## How it works
 
@@ -16,7 +16,7 @@ A **media sheet** for what's playing: poster, title, year, rating and synopsis, 
 - Home Assistant with the File editor add-on (or access to `/config`).
 - A free [TMDB](https://www.themoviedb.org) account and its **API read access token** (not the short API key).
 - For local media (optional): a Plex server and its token.
-- Astrion 1.5.8-beta or later (`details_page`, `now_playing_entity`).
+- The media remote card's `details_page` and `now_playing_entity`.
 
 ## 1. The TMDB token
 
@@ -140,7 +140,7 @@ At the top of `tmdb_media.yaml`:
 
 Already handled: the title is cleaned (punctuation, studio prefixes: *Marvel Studios' Avengers* → *Avengers*); **HBO Max** sends the episode as the title and the series as `media_artist`, which is read instead; on an Apple TV the season and episode are read from `media_artist` (*Saison 3, ép. 12…*) to show *S3 E12*.
 
-Known limits: Netflix sends no title on an Apple TV (no sheet; the media remote shows your Netflix shortcut instead, 1.5.8); a Samsung TV and an Android TV box that's off give neither title nor app; live TV and sport don't always find a match (the sheet falls back on what the player says).
+Known limits: Netflix sends no title on an Apple TV (no sheet; the media remote shows your Netflix shortcut instead); a Samsung TV and an Android TV box that's off give neither title nor app; live TV and sport don't always find a match (the sheet falls back on what the player says).
 
 ## 4. Local media with Plex (optional)
 

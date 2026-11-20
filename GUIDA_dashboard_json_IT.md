@@ -2,11 +2,11 @@
 
 > Lingua: **Italiano** · [English](GUIDE_dashboard_json_EN.md) · [Français](GUIDE_dashboard_json_FR.md) · [Español](GUIA_dashboard_json_ES.md) · [Deutsch](ANLEITUNG_dashboard_json_DE.md)
 >
-> Riferimento: repository [`dckiller51/astrion-custom-dashboard`](https://github.com/dckiller51/astrion-custom-dashboard), branch `main`, commit `d73ec52` (app 1.1.4). Ogni opzione descritta è stata verificata nel sorgente Kotlin (`config/DashboardLoader.kt`, `config/AppConfig.kt`, `cards/impl/*.kt`). Le versioni successive potrebbero cambiare.
+> Riferimento: repository [`dckiller51/astrion-custom-dashboard`](https://github.com/dckiller51/astrion-custom-dashboard), branch `main`, commit `d73ec52`. Ogni opzione descritta è stata verificata nel sorgente Kotlin (`config/DashboardLoader.kt`, `config/AppConfig.kt`, `cards/impl/*.kt`). Le versioni successive potrebbero cambiare.
 >
-> ⚠️ **Dalla 1.4** sono state aggiunte molte opzioni che questa guida non elenca ancora (dispositivi diretti come Apple TV, Android TV, Zidoo ed Eversolo; pop-up Sorgenti e tastierino 0–9; scorciatoie app sulla scheda lettore multimediale; più stati di apertura / chiusura automatica…). Le pagine wiki di ogni scheda ([TV remote](Card-Remote), [Lettore multimediale](Card-MediaPlayer), …), [Builder](Builder) e [Hotkeys](Hotkeys) sono sempre aggiornate: consultale per l'elenco completo delle opzioni.
+> ⚠️ Molte opzioni non sono ancora elencate in questa guida (dispositivi diretti come Apple TV, Android TV, Zidoo ed Eversolo; pop-up Sorgenti e tastierino 0–9; scorciatoie app sulla scheda lettore multimediale; più stati di apertura / chiusura automatica…). Le pagine wiki di ogni scheda ([TV remote](Card-Remote), [Lettore multimediale](Card-MediaPlayer), …), [Builder](Builder) e [Hotkeys](Hotkeys) sono sempre aggiornate: consultale per l'elenco completo delle opzioni.
 >
-> **1.6.0**: l'elenco delle card della sezione 5 e le sezioni 7.17–7.22 (le card più recenti) sono aggiornati.
+> L'elenco delle card della sezione 5 e le sezioni 7.17–7.22 (le card più recenti) sono aggiornati.
 >
 > Tutti gli esempi usano **entità fittizie** (`light.soggiorno`, `media_player.salotto`, …): sostituiscile con le tue.
 
@@ -62,7 +62,7 @@ La radice è un oggetto JSON. In alternativa è accettato un **array di card**: 
 | `pages` | array | **sì** (non vuoto) | — | Pagine, da sinistra a destra |
 | `startPage` | intero | no | `0` | Indice (da 0) della pagina all'avvio |
 | `swipePages` | booleano | no | `true` | `false`: si cambia pagina solo con pulsanti, riquadri, tasti rapidi e i punti delle pagine, non scorrendo |
-| `showPageIndicator` | booleano | no | `true` | `false`: niente barra delle pagine (punti, nome della pagina, «‹ indietro»); le pagine ne prendono l'altezza. La pagina collegata (scorrere in su sulla barra) se ne va con essa (1.6.0) |
+| `showPageIndicator` | booleano | no | `true` | `false`: niente barra delle pagine (punti, nome della pagina, «‹ indietro»); le pagine ne prendono l'altezza. La pagina collegata (scorrere in su sulla barra) se ne va con essa |
 | `hotkeys` | array | no | `[]` | Tasti fisici, pressione breve |
 | `longHotkeys` | array | no | `[]` | Tasti fisici, pressione lunga (~500 ms) |
 | `irDevices` | array | no | `[]` | Dispositivi IR locali (sezione 9) |
@@ -128,7 +128,7 @@ Ogni card ha questa forma:
 - **Icone PNG**: percorso assoluto, es. `/sdcard/astrion/icons/netflix.png`.
 - **Colori**: `#RRGGBB` o `#AARRGGBB` (alfa per primo). Eccezione: `switch.on_color` accetta solo `#AARRGGBB` (vedi 7.2).
 
-Tipi registrati (27, app 1.6.0), ognuno con la sua pagina del wiki (l'elenco completo delle sue opzioni):
+Tipi registrati (27), ognuno con la sua pagina del wiki (l'elenco completo delle sue opzioni):
 
 | Tipo | Pagina |
 | :--- | :--- |
@@ -168,7 +168,7 @@ Ogni tipo ha un form nel builder; alcune opzioni sono solo JSON (vedi la pagina 
 
 ## 6. Card senza interfaccia nell'editor
 
-> Dalla 1.5 il builder ha un form anche per queste card; il JSON qui sotto resta il riferimento.
+> Il builder ha un form anche per queste card; il JSON qui sotto resta il riferimento.
 
 Nell'editor online scegli il tipo (gruppo *Advanced (raw options)*) e incolla **solo l'oggetto `options`** nel campo *Options (raw JSON)*. Negli esempi sotto è mostrata la card intera: copia ciò che sta dentro `"options"`.
 
@@ -583,7 +583,7 @@ Opzioni: `host`, `token`, `media_entity`, `play_entity`, `play_content_type` (`v
 
 > ⚠️ Il token Plex è in chiaro nel file: non condividere `dashboard.json`.
 
-### 7.17 `info` — immagini e testo (1.5.6)
+### 7.17 `info` — immagini e testo
 
 Un elenco di `blocks`: `image` (`url`, `ratio` `poster`/`wide`/`square`), `text` (`text`, `size` `title`/`subtitle`/`body`/`caption`, `lines`, `marquee`, `align`) e `list` (una fila di immagini: `source`, `image`, `title`, `subtitle` con `{campo}`, `limit`, `ratio`). `layout`: `stack` (predefinito) o `side`. `visible_if`: un template che nasconde la card. Ogni URL e ogni testo può essere un template (vedi sezione 5). Esempio, la guida di un decoder Sky:
 
@@ -597,7 +597,7 @@ Un elenco di `blocks`: `image` (`url`, `ratio` `poster`/`wide`/`square`), `text`
 
 → [Card-Info](Card-Info)
 
-### 7.18 `media_remote` — telecomando multimediale (1.5.6)
+### 7.18 `media_remote` — telecomando multimediale
 
 Un telecomando disposto come uno vero, per qualsiasi lettore: `player_entity` (**obbligatorio**, il `media_player`), `remote_entity` (predefinito `remote.<lettore>`), `volume_entity`, `apps`, `apps_style` e opzioni `show_…` per nascondere blocchi.
 
@@ -611,7 +611,7 @@ Un telecomando disposto come uno vero, per qualsiasi lettore: `player_entity` (*
 
 → [Card-MediaRemote](Card-MediaRemote)
 
-### 7.19 `tv_guide` — guida TV (1.6.0)
+### 7.19 `tv_guide` — guida TV
 
 Cosa va in onda ora e dopo sui canali della [guida TV](TV-Guide). `channels`: `[{ "entity_id": "sensor.epg_…", "name", "link" }]` (nessuno: tutti i canali); `player` (il `media_player` che apre il `link` di un canale); `show_next`, `show_progress`, `show_logo`, `tap`, `max_height`. Link CANAL+: [numeri dei canali CANAL+](CanalPlus-Channels).
 
@@ -627,7 +627,7 @@ Cosa va in onda ora e dopo sui canali della [guida TV](TV-Guide). `channels`: `[
 
 → [Card-TvGuide](Card-TvGuide)
 
-### 7.20 `zidoo` — Zidoo / Eversolo (1.5.1)
+### 7.20 `zidoo` — Zidoo / Eversolo
 
 Per uno Zidoo o un Eversolo aggiunto in *Dispositivi*: `entity` (**obbligatorio**, `media_player.zidoo_…`; attenzione: `entity`, non `entity_id`), `name`, `apps`, `apps_style` e opzioni `show_…` (`show_tracks`, `show_queue`, `show_io`, `show_volume`…).
 
@@ -637,7 +637,7 @@ Per uno Zidoo o un Eversolo aggiunto in *Dispositivi*: `entity` (**obbligatorio*
 
 → [Card-Zidoo](Card-Zidoo)
 
-### 7.21 `playstation` — PlayStation Network (1.5.8)
+### 7.21 `playstation` — PlayStation Network
 
 Dall'integrazione PlayStation Network di Home Assistant: `profile_entity`, `status_entity`, `plus_entity`, `game_entity`, `picture_entity`, `level_entity`, `progress_entity`, `platinum_entity` … `bronze_entity`, `show_profile`, `show_game`, `show_trophies`.
 
@@ -650,7 +650,7 @@ Dall'integrazione PlayStation Network di Home Assistant: `profile_entity`, `stat
 
 → [Card-PlayStation](Card-PlayStation)
 
-### 7.22 `xbox` — Xbox / TrueAchievements (1.3.7)
+### 7.22 `xbox` — Xbox / TrueAchievements
 
 `source` (`xbox` o `trueachievements`), `profile_entity`, `game_entity`, `picture_entity`, `stats` (al massimo 8: `{ "entity_id", "name", "icon" }`), `sync_entity` e `show_profile`, `show_game`, `show_stats`, `show_sync`.
 

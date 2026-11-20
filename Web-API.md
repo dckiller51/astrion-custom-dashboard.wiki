@@ -8,7 +8,7 @@ The remote's web server (port `8080`) is also an API: the [builder](Builder), th
 
 ```json
 { "id": "astrion-…", "name": "Living room", "manufacturer": "…", "model": "…", "android": "8.1.0",
-  "version": "1.5.0", "versionCode": …, "webhook": true }
+  "version": "1.6.0", "versionCode": …, "webhook": true }
 ```
 
 `version` can end with `-beta`. To test for a feature, prefer **trying the route** (a `404` means "not in this version") over comparing version strings.

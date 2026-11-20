@@ -2,11 +2,11 @@
 
 > Language: [Italiano](GUIDA_dashboard_json_IT.md) · **English** · [Français](GUIDE_dashboard_json_FR.md) · [Español](GUIA_dashboard_json_ES.md) · [Deutsch](ANLEITUNG_dashboard_json_DE.md)
 >
-> Reference: repository [`dckiller51/astrion-custom-dashboard`](https://github.com/dckiller51/astrion-custom-dashboard), branch `main`, commit `d73ec52` (app 1.1.4). Every option described here was checked against the Kotlin source (`config/DashboardLoader.kt`, `config/AppConfig.kt`, `cards/impl/*.kt`). Later versions may change.
+> Reference: repository [`dckiller51/astrion-custom-dashboard`](https://github.com/dckiller51/astrion-custom-dashboard), branch `main`, commit `d73ec52`. Every option described here was checked against the Kotlin source (`config/DashboardLoader.kt`, `config/AppConfig.kt`, `cards/impl/*.kt`). Later versions may change.
 >
-> ⚠️ **Since 1.4** many options were added that this guide doesn't list yet (direct devices such as Apple TV, Android TV, Zidoo and Eversolo; sources pop-up and 0–9 keypad; app shortcuts on the media player card; several auto-open / auto-close states…). Each card's wiki page ([TV remote](Card-Remote), [Media player](Card-MediaPlayer), …), [Builder](Builder) and [Hotkeys](Hotkeys) are always up to date: check them for the full list of options.
+> ⚠️ Many options aren't listed in this guide yet (direct devices such as Apple TV, Android TV, Zidoo and Eversolo; sources pop-up and 0–9 keypad; app shortcuts on the media player card; several auto-open / auto-close states…). Each card's wiki page ([TV remote](Card-Remote), [Media player](Card-MediaPlayer), …), [Builder](Builder) and [Hotkeys](Hotkeys) are always up to date: check them for the full list of options.
 >
-> **1.6.0**: section 5's card list and sections 7.17–7.22 (the newer cards) are up to date.
+> Section 5's card list and sections 7.17–7.22 (the newer cards) are up to date.
 >
 > All examples use **fictitious entities** (`light.soggiorno`, `media_player.salotto`, …) shared across all language versions: replace them with your own.
 
@@ -62,7 +62,7 @@ The root is a JSON object. An **array of cards** is also accepted: it becomes a 
 | `pages` | array | **yes** (non-empty) | — | Pages, left to right |
 | `startPage` | integer | no | `0` | Index (0-based) of the page shown at launch |
 | `swipePages` | boolean | no | `true` | `false`: pages change only with buttons, tiles, hotkeys and the page dots, not by swiping |
-| `showPageIndicator` | boolean | no | `true` | `false`: no page bar under the pages (dots, page name, "‹ back"); the pages get its height. A page's linked page (swipe up on the bar) goes with it (1.6.0) |
+| `showPageIndicator` | boolean | no | `true` | `false`: no page bar under the pages (dots, page name, "‹ back"); the pages get its height. A page's linked page (swipe up on the bar) goes with it |
 | `hotkeys` | array | no | `[]` | Physical keys, short press |
 | `longHotkeys` | array | no | `[]` | Physical keys, long press (~500 ms) |
 | `irDevices` | array | no | `[]` | Local IR devices (section 9) |
@@ -125,11 +125,11 @@ Every card has this shape:
 - `type` is **required**; `options` is optional.
 - An unregistered `type` is not a parse error: the card is simply not drawn.
 - `"pin": "bottom"` inside `options` (any card) **pins it to the bottom** of the page, outside the scroll area.
-- `"visibility": [ … ]` inside `options` (any card), or on one `button_grid` button / `scene_grid` tile, **shows it only while those rules hold** (1.5.4), in Home Assistant's own format: `{ "condition": "state", "entity": "lock.front_door", "state_not": "locked" }`, `{ "condition": "numeric_state", "entity": "sensor.outdoor_temp", "above": 20 }`, and `and` / `or` with `conditions`. Every rule must hold; what's hidden leaves its room to the others. A rule that can't be read hides nothing. The builder's *Show only when* block writes a simple state rule.
+- `"visibility": [ … ]` inside `options` (any card), or on one `button_grid` button / `scene_grid` tile, **shows it only while those rules hold**, in Home Assistant's own format: `{ "condition": "state", "entity": "lock.front_door", "state_not": "locked" }`, `{ "condition": "numeric_state", "entity": "sensor.outdoor_temp", "above": 20 }`, and `and` / `or` with `conditions`. Every rule must hold; what's hidden leaves its room to the others. A rule that can't be read hides nothing. The builder's *Show only when* block writes a simple state rule.
 - **PNG icons**: absolute path, e.g. `/sdcard/astrion/icons/netflix.png`.
 - **Colours**: `#RRGGBB` or `#AARRGGBB` (alpha first). Exception: `switch.on_color` only accepts `#AARRGGBB` (see 7.2).
 
-Registered types (27, app 1.6.0), each with its wiki page (the full list of its options):
+Registered types (27), each with its wiki page (the full list of its options):
 
 | Type | Page |
 | :--- | :--- |
@@ -169,7 +169,7 @@ Every type has a form in the builder; a few options are JSON-only (see the card'
 
 ## 6. Cards without an editor form
 
-> Since 1.5 the builder has a form for these cards too; the JSON below stays the reference.
+> The builder has a form for these cards too; the JSON below stays the reference.
 
 In the online editor pick the type (group *Advanced (raw options)*) and paste **only the `options` object** into *Options (raw JSON)*. The examples below show the whole card: copy what is inside `"options"`.
 
@@ -584,7 +584,7 @@ Options: `host`, `token`, `media_entity`, `play_entity`, `play_content_type` (`v
 
 > ⚠️ The Plex token is stored in clear text in the file: do not share `dashboard.json`.
 
-### 7.17 `info` — images and text (1.5.6)
+### 7.17 `info` — images and text
 
 A list of `blocks`: `image` (`url`, `ratio` `poster`/`wide`/`square`), `text` (`text`, `size` `title`/`subtitle`/`body`/`caption`, `lines`, `marquee`, `align`) and `list` (a row of pictures: `source`, `image`, `title`, `subtitle` with `{field}`, `limit`, `ratio`). `layout`: `stack` (default) or `side`. `visible_if`: a template that hides the card. Each URL and text can be a template (see section 5). Example, a Sky box's guide:
 
@@ -598,7 +598,7 @@ A list of `blocks`: `image` (`url`, `ratio` `poster`/`wide`/`square`), `text` (`
 
 → [Card-Info](Card-Info)
 
-### 7.18 `media_remote` — media remote (1.5.6)
+### 7.18 `media_remote` — media remote
 
 A remote laid out like a physical one, for any player: `player_entity` (**required**, the `media_player`), `remote_entity` (default `remote.<player>`), `volume_entity`, `apps`, `apps_style`, and `show_…` options to hide blocks.
 
@@ -612,7 +612,7 @@ A remote laid out like a physical one, for any player: `player_entity` (**requir
 
 → [Card-MediaRemote](Card-MediaRemote)
 
-### 7.19 `tv_guide` — TV guide (1.6.0)
+### 7.19 `tv_guide` — TV guide
 
 What's on now and next on the [TV guide](TV-Guide)'s channels. `channels`: `[{ "entity_id": "sensor.epg_…", "name", "link" }]` (none: every channel); `player` (the `media_player` that opens a channel's `link`); `show_next`, `show_progress`, `show_logo`, `tap`, `max_height`. CANAL+ links: [CANAL+ channel numbers](CanalPlus-Channels).
 
@@ -628,7 +628,7 @@ What's on now and next on the [TV guide](TV-Guide)'s channels. `channels`: `[{ "
 
 → [Card-TvGuide](Card-TvGuide)
 
-### 7.20 `zidoo` — Zidoo / Eversolo (1.5.1)
+### 7.20 `zidoo` — Zidoo / Eversolo
 
 For a Zidoo or an Eversolo added on the *Devices* page: `entity` (**required**, `media_player.zidoo_…`; note: `entity`, not `entity_id`), `name`, `apps`, `apps_style`, and `show_…` options (`show_tracks`, `show_queue`, `show_io`, `show_volume`…).
 
@@ -638,7 +638,7 @@ For a Zidoo or an Eversolo added on the *Devices* page: `entity` (**required**, 
 
 → [Card-Zidoo](Card-Zidoo)
 
-### 7.21 `playstation` — PlayStation Network (1.5.8)
+### 7.21 `playstation` — PlayStation Network
 
 From Home Assistant's PlayStation Network integration: `profile_entity`, `status_entity`, `plus_entity`, `game_entity`, `picture_entity`, `level_entity`, `progress_entity`, `platinum_entity` … `bronze_entity`, `show_profile`, `show_game`, `show_trophies`.
 
@@ -651,7 +651,7 @@ From Home Assistant's PlayStation Network integration: `profile_entity`, `status
 
 → [Card-PlayStation](Card-PlayStation)
 
-### 7.22 `xbox` — Xbox / TrueAchievements (1.3.7)
+### 7.22 `xbox` — Xbox / TrueAchievements
 
 `source` (`xbox` or `trueachievements`), `profile_entity`, `game_entity`, `picture_entity`, `stats` (up to 8: `{ "entity_id", "name", "icon" }`), `sync_entity`, and `show_profile`, `show_game`, `show_stats`, `show_sync`.
 

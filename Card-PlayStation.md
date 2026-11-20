@@ -1,6 +1,6 @@
 ## 🎮 PlayStation Card (`playstation`)
 
-*New in 1.5.8.* Your PlayStation profile, the game you're playing and your trophies, from Home Assistant's official [PlayStation Network integration](https://www.home-assistant.io/integrations/playstation_network/).
+Your PlayStation profile, the game you're playing and your trophies, from Home Assistant's official [PlayStation Network integration](https://www.home-assistant.io/integrations/playstation_network/).
 
 | Part | What it shows | From |
 | :--- | :--- | :--- |

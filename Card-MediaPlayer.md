@@ -17,7 +17,7 @@ Works with any Home Assistant `media_player`, and with an [Apple TV paired direc
 - **What's playing** instead of just the player's name: title, artist, app (`use_media_info`).
 - **Volume level** at the end of the state line: `Playing ⸱ 35%`.
 - **Only what the player supports** is shown: every button is checked live against the entity's `supported_features`, so a button the player can't do never appears, even if you asked for it.
-- **Artwork**: crop to fill, or show the whole image (`contain`). Use a **portrait** (2:3) tile for movie posters, or **wide** (16:9) for TV stills, YouTube and most streaming art (*1.5.5*, about 110 px shorter on a 480 px screen).
+- **Artwork**: crop to fill, or show the whole image (`contain`). Use a **portrait** (2:3) tile for movie posters, or **wide** (16:9) for TV stills, YouTube and most streaming art (about 110 px shorter on a 480 px screen).
 - States are shown in the remote's language (Playing, Paused, Idle…).
 - **Browse**: the player's library, in the full variant and in the compact one's details, when the player can be browsed. A [Zidoo added in Astrion](Zidoo-and-Eversolo#library) opens its own library instead: poster grid, In progress, Series, Recent, Favourites, Search, then **Play** on the Zidoo.
 - **Music search**: a **Search music** button next to **Browse**, in the full variant and in the compact one's details. Type a title, an artist, an album: the player answers as you type, and filters narrow it to artists, albums, tracks or playlists. **Tap** a result to play it now, **+** to add it to the queue, **›** to open it (an artist's albums, an album's tracks…). It uses Home Assistant's own media search, so it works with every player that offers it: **Lyrion Music Server** (Squeezebox), **Music Assistant**… Nothing to set up.
@@ -50,7 +50,7 @@ Some speakers can't search by themselves, e.g. a Sonos taken over by Music Assis
 | `media_controls` | string | `previous,play_pause,next` | Comma list from: `on_off`, `shuffle`, `previous`, `play_pause`, `next`, `repeat`. |
 | `volume_controls` | string | `mute,buttons` | Comma list from: `mute`, `buttons` (− / +), `set` (slider). |
 | `artwork_fit` | string | crop | `contain` shows the whole artwork without cropping. |
-| `artwork_ratio` | string | square-ish | `portrait` (2:3) for movie and TV posters, `wide` (16:9) for TV stills and streaming art (1.5.5). |
+| `artwork_ratio` | string | square-ish | `portrait` (2:3) for movie and TV posters, `wide` (16:9) for TV stills and streaming art. |
 | `top_buttons` | list | — | *Full variant only.* Buttons above the artwork: `{ "name", "service", "entity_id", "data" }`. |
 | `music_search` | bool | `false` | The **Search music** button. |
 | `search_player` | string | the card's `entity_id` | The player that searches, plays the results and holds the queue. |

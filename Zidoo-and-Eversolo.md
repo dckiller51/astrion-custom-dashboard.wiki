@@ -32,7 +32,7 @@ They're added to the device catalogue automatically, so the builder offers them 
 | Where | |
 | :--- | :--- |
 | **[TV remote card](Card-Remote)** (`tv_remote`) | Pick `remote.zidoo_…`: D-pad, back, home, menu, volume, power, play / pause and ±10 s work as is (Astrion translates the card's Android key names). App buttons: **This device's apps** in the builder fills them with the Zidoo's apps (Home Theater, Music Player, ZDMC…), and a new card gets them instead of Netflix & co. |
-| **[Zidoo / Eversolo card](Card-Zidoo)** (`zidoo`, 1.5.1-beta) | Its own card: buttons that follow what plays — a film's subtitles, audio and chapters, music's queue, an Eversolo's input and output |
+| **[Zidoo / Eversolo card](Card-Zidoo)** (`zidoo`) | Its own card: buttons that follow what plays — a film's subtitles, audio and chapters, music's queue, an Eversolo's input and output |
 | **[Media player card](Card-MediaPlayer)** | State, title, cover, progress bar you can drag, play / pause, previous / next. **Browse** opens the Zidoo's [library](#library) |
 | **[Source select card](Card-SourceSelect)** | Open one of its apps |
 | **Buttons, [hotkeys](Hotkeys)** | Action *Call a service*: `remote.send_command` on `remote.zidoo_…` with a key (repeated while held, like IR) |
@@ -68,7 +68,7 @@ Any of the Zidoo's own keys can be sent as is (`remote.send_command`, `command: 
 | `Key.Screen.ON` / `Key.Screen.OFF` / `Key.Screen.Display` | Its screen on / off / next display |
 | `Key.Repeat`, `Key.Info`, `Key.Reboot` | Playback mode, track information, restart |
 
-**An Eversolo's repeat and shuffle** (1.5.8): while its own player plays, `media_player.zidoo_…` has `repeat` (`all` / `one` / `off`) and `shuffle`, and takes `media_player.repeat_set` / `shuffle_set` (the media player card's repeat and shuffle buttons): Astrion presses `Key.Repeat` as many times as it takes, the Eversolo going round *repeat the list → repeat the track → shuffle → play once*. An app it hosts (the official Apple Music) doesn't say its mode: no buttons then.
+**An Eversolo's repeat and shuffle**: while its own player plays, `media_player.zidoo_…` has `repeat` (`all` / `one` / `off`) and `shuffle`, and takes `media_player.repeat_set` / `shuffle_set` (the media player card's repeat and shuffle buttons): Astrion presses `Key.Repeat` as many times as it takes, the Eversolo going round *repeat the list → repeat the track → shuffle → play once*. An app it hosts (the official Apple Music) doesn't say its mode: no buttons then.
 
 Its **inputs** are also in the **Sources** pop-up, before its apps: the active one is marked, and choosing one switches the Eversolo to it. The outputs stay in the commands only: a wrong one cuts the sound.
 

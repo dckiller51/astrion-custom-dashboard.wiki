@@ -5,7 +5,7 @@
 
 This wiki explains how to install it, set it up and get the most out of it.
 
-> 📌 **This wiki describes Astrion 1.5.0.** Everything on these pages is in that version: update the remote to 1.5.0 or later to get all of it.
+> 📌 **This wiki describes Astrion 1.6.0.** Everything on these pages is in that version: update the remote to 1.6.0 or later to get all of it.
 
 > 📺 **Your Logitech Harmony died?** Start with **[Coming from Harmony](Coming-from-Harmony)**: what you find again, how to move over, what's different.
 

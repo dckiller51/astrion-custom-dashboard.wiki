@@ -1,4 +1,4 @@
-**Films & series (TMDB)** (1.6.0): with your own free [TMDB](https://www.themoviedb.org) token, the remote finds what your media players play and gives every card its **poster, year, rating and synopsis**. Nothing to set up in Home Assistant.
+**Films & series (TMDB)**: with your own free [TMDB](https://www.themoviedb.org) token, the remote finds what your media players play and gives every card its **poster, year, rating and synopsis**. Nothing to set up in Home Assistant.
 
 *Zavie's idea: he first built it with Home Assistant ([the recipe](Recipe-Media-Sheet-TMDB)).*
 
@@ -52,6 +52,8 @@ These attributes live on the remote: Home Assistant doesn't see them, so an [inf
 - Cleaned like Zavie's recipe: a studio's name in front (*Marvel Studios' Avengers* → *Avengers*); a file's name (*Gemini.Man.2019.2160p.mkv* → *Gemini Man*, 2019) with its year and quality tags.
 - With a year, the film of that year first; a series is searched among series.
 - Music (a music app, `media_content_type: music`) is left alone.
+- **Streaming apps only**: a local library's player (Plex, Jellyfin, Emby, Kodi, CoreELEC, Movie Theater, Zidoo, Eversolo, by its app or its entity id) is not looked up on TMDB, its server knows what it plays. Plex set on the web page still answers for Plex.
+- **An Apple TV or CANAL+ episode** gives *Saison 2, ép. 5* as its artist: it is looked up as a series, and `media_season` / `media_episode` are added, so the cards show **S2 · E5**.
 - One search per title, kept in memory while the remote runs.
 
 ## Limits
@@ -67,6 +69,7 @@ These attributes live on the remote: Home Assistant doesn't see them, so an [inf
 | *token refused* when testing, or *TMDB refused the token* in the log | Copy the token again (the read access token, not the API key's page link) |
 | *no answer* in the log | The remote can't reach `api.themoviedb.org` (no internet, a firewall), or the Plex server |
 | A Plex film shows TMDB's details | The server didn't list it as playing when asked (a few seconds after the start): check **Test** under Plex server, and that the film plays from that server |
+| A film on Plex, Kodi, a Zidoo… gets no synopsis with *TMDB only* | Expected: TMDB is for streaming apps; set the Plex server for Plex |
 | Nothing shows for a film | Check what the player sends: *Developer tools › States* in Home Assistant (`media_title`, `media_series_title`, `app_name`), and try that title on the web page |
 
 *This product uses the TMDB API but is not endorsed or certified by TMDB.*

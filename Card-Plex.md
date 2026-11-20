@@ -30,14 +30,14 @@ For `play_entity`, two options:
 
 **On an Apple TV, Play only opens Plex.** Plex for Apple TV ignores the item in its links (`plex://preplay/…` and `plex://play/…` alike: the app opens on its home screen) and no longer shows up as a player that the server or Home Assistant's Plex integration could drive. Pick the film in the app. For an [Apple TV added in Astrion](Apple-TV), put it in `media_entity` and leave `play_entity` empty.
 
-### Play with Rivulet on an Apple TV (1.5.9)
+### Play with Rivulet on an Apple TV
 
 [Rivulet](https://gurleystudios.pages.dev/rivulet) is a free Plex app for Apple TV that opens its own links: with `play_with: "rivulet"`, **Play** opens Rivulet on the Apple TV (`media_entity`, added in Astrion or Home Assistant's) right on the film or episode, **where you left off**. A series or a season opens its page in Rivulet.
 
 1. Install Rivulet on the Apple TV and sign in to the same Plex server (it plays from the server it has selected).
 2. In the card: **Play with › Rivulet on the Apple TV**. Nothing else to set.
 
-### Play with MrMC on an Apple TV (1.5.9)
+### Play with MrMC on an Apple TV
 
 [MrMC](https://mrmc.tv) (Kodi for Apple TV) can play the film itself, straight from your Plex server: with `play_with: "mrmc"`, **Play** opens MrMC on the Apple TV (`media_entity`) when it isn't on screen, waits for it (up to 20 s), then asks it to play the film's file.
 
@@ -54,13 +54,13 @@ For `play_entity`, two options:
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `type` | string | — | `plex` |
-| `host` | string | the remote's | Plex server address, e.g. `http://192.168.1.20:32400`. Leave it out to use the remote's Plex server (1.5.9, below). |
+| `host` | string | the remote's | Plex server address, e.g. `http://192.168.1.20:32400`. Leave it out to use the remote's Plex server (below). |
 | `token` | string | the remote's | Your **X-Plex-Token**. Leave it out with `host`. |
 | `media_entity` | string | — | The TV's `media_player`, to open the Plex app. **Required.** |
 | `source` | string | `Plex` | Name of the Plex app in that player's source list. |
 | `play_entity` | string | — | A `media_player` that can play a Plex item, see above. |
 | `play_content_type` | string | `video` | `url` for Home Assistant's Apple TV integration. |
-| `play_with` | string | — | `rivulet` or `mrmc`: Rivulet or MrMC on the Apple TV plays the item (1.5.9, above). |
+| `play_with` | string | — | `rivulet` or `mrmc`: Rivulet or MrMC on the Apple TV plays the item (above). |
 | `mrmc_host` | string | — | The Apple TV's address, for MrMC. **Required** with `play_with: "mrmc"`. |
 | `mrmc_port` | int | `8080` | MrMC's HTTP control port. |
 | `mrmc_app` | string | `MrMC` | MrMC's name in the player's source list. |
@@ -90,9 +90,9 @@ Other way: open any item › **⋯** › **Get Info** › **View XML**. The toke
 
 > ⚠️ A token starting with **`claim-`** is not the right one: it's a short-lived code for linking a server to an account, and it stops working after a few minutes.
 >
-> 🔒 **Keep the token off `dashboard.json` (1.5.9).** On the remote's [web page](Web-Page), **Devices › Plex server**: the address, the token, **Test**, **Save**. The token stays on the remote, never shown again. Then leave **Server address** and **Token** empty in the card: it uses the remote's server. A card that still has its own `host` / `token` keeps them: its token is then in `dashboard.json` and in anything you export or share, so edit the card and empty both fields.
+> 🔒 **Keep the token off `dashboard.json`.** On the remote's [web page](Web-Page), **Devices › Plex server**: the address, the token, **Test**, **Save**. The token stays on the remote, never shown again. Then leave **Server address** and **Token** empty in the card: it uses the remote's server. A card that still has its own `host` / `token` keeps them: its token is then in `dashboard.json` and in anything you export or share, so edit the card and empty both fields.
 
-> 🎬 **What's playing (1.5.9).** With the server set there, a film or series this server plays shows its own synopsis, year, rating and poster in the [media remote card](Card-MediaRemote)'s player view and the player's details, whatever player it plays on (Plex first, else [TMDB](TMDB); or one of them only: see [TMDB](TMDB#plex-first-or-tmdb-only)).
+> 🎬 **What's playing.** With the server set there, a film or series this server plays shows its own synopsis, year, rating and poster in the [media remote card](Card-MediaRemote)'s player view and the player's details, whatever player it plays on (Plex first, else [TMDB](TMDB); or one of them only: see [TMDB](TMDB#plex-first-or-tmdb-only)).
 
 ## 📄 JSON Configuration Example
 

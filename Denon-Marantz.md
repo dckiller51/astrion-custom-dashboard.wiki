@@ -1,4 +1,4 @@
-> **Beta** (1.5.4-beta). Tell us how it goes with your receiver: its model helps.
+> Tell us how it goes with your receiver: its model helps.
 
 Astrion can **control a Denon or Marantz AV receiver directly**, over your network, like their own phone app: no Home Assistant, no pairing. You get power, volume, mute, the inputs (with the names you gave them) and the sound modes.
 
@@ -99,7 +99,7 @@ URLs and sound modes from the denonavr library (MIT), the one Home Assistant's D
 - [Media player card](Card-MediaPlayer) · [Activities](Activities)
 - [Samsung TV (direct)](Samsung-TV) · [LG TV (direct)](LG-TV) · [Sky (direct)](Sky)
 
-## 🔀 Zones 2 and 3 (1.5.7)
+## 🔀 Zones 2 and 3
 
 A receiver with more zones can publish them too: on the Devices page, open its inputs editor (⇄), choose **Zones** (*Main zone and zone 2*, or *Main zone, zones 2 and 3*), then save.
 

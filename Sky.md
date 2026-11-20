@@ -1,4 +1,4 @@
-> **Beta** (1.5.3-beta). Tell us how it goes with your box: its model (Sky Q 1 TB / 2 TB, Sky Q Mini, Sky+ HD) and country help.
+> Tell us how it goes with your box: its model (Sky Q 1 TB / 2 TB, Sky Q Mini, Sky+ HD) and country help.
 
 Astrion can **control a Sky box directly**, over your network, like Sky's own phone app: no Home Assistant, no pairing.
 
@@ -71,7 +71,7 @@ A Sky Q fully off (unplugged, or in deep standby, its *eco* mode) doesn't answer
 
 - **Keys**: a TCP connection to the box (port **49160** on a Sky Q, **5900** on a Sky+ HD). The box greets with *SKY*, is answered back, then takes the key pressed and released. One connection per key, so a held key repeats a little slower than an Android TV's.
 - **Sky Q's state**: its local services, polled every **5 s** when on and **30 s** in standby, not at all while the remote's screen is off (Home Assistant's quiet mode): standby and channel list on port 9006, what plays (live channel, recording, paused) on its UPnP service (49153).
-- **The programme on now** and its picture come from Sky's public guide and image service: the remote needs the internet for them. The guide is read once a day per channel; when it doesn't answer (no internet), it's asked again 10 minutes later (1.6.0).
+- **The programme on now** and its picture come from Sky's public guide and image service: the remote needs the internet for them. The guide is read once a day per channel; when it doesn't answer (no internet), it's asked again 10 minutes later.
 
 Protocol details from the pyskyqremote and skyboxremote libraries (both MIT), the ones Home Assistant's Sky integrations use.
 
@@ -80,7 +80,7 @@ Protocol details from the pyskyqremote and skyboxremote libraries (both MIT), th
 | Problem | Fix |
 | :--- | :--- |
 | *No Sky box answers* | The box must be on (or in active standby) and on the same network. Check the address. Some routers isolate Wi-Fi devices from wired ones: turn that off. |
-| *The remote can't find "…": this name doesn't resolve on the remote* | The box was added by its name (`skyq.home.lan`), which the remote's DNS doesn't know (a computer on the same network may). Add it by its **IP address**, and give it a fixed one in your router (1.6.0). |
+| *The remote can't find "…": this name doesn't resolve on the remote* | The box was added by its name (`skyq.home.lan`), which the remote's DNS doesn't know (a computer on the same network may). Add it by its **IP address**, and give it a fixed one in your router. |
 | A Sky Q shows **○ off** but it's on | Its local services didn't answer: restart the box. Added by its name? Add it again by its IP address. |
 | No programme or picture | The remote can't reach Sky's guide (internet: `atlantis.epgsky.com` on port 80, and Sky's image service on 443; on a network closed by default, let the remote out to them), or the channel isn't in it (some regional channels). The channel's name and logo still show. |
 | Keys work, but nothing else | It's a Sky+ HD (or a Sky Q answering only on 5900): keys only. Remove it and add it again with the box on. |

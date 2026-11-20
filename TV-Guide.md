@@ -1,6 +1,6 @@
 # 📺 TV guide (EPG)
 
-*New in 1.6.0.* The remote downloads a TV guide in **XMLTV** format once a day and keeps the channels you choose over the next two days. Then:
+The remote downloads a TV guide in **XMLTV** format once a day and keeps the channels you choose over the next two days. Then:
 
 - **Each channel becomes an entity**, `sensor.epg_<channel>`: its state is what's on now, its attributes the times, the synopsis and what's next. Every card can show it.
 - **Live TV gets its synopsis**: when a player plays a programme that's on air on a channel of the guide (an Apple TV on a live channel: "Journal 13h00"), its synopsis and picture come from the guide. The order is Plex, then the guide, then [TMDB](TMDB).
@@ -18,6 +18,8 @@ On the [web page](Web-Page): **Devices › TV guide**.
 3. **Download now** downloads it again at once; otherwise it's every day (when the last one is over 20 hours old).
 
 The status line says when it was downloaded, its size, how many channels are kept and how many programmes.
+
+**Export my channels** saves the source and the channels ticked as a file (`astrion-tv-guide.json`); **Import channels…** puts them back at once: after a mistake, after a reset, or on another remote.
 
 ## Sources
 

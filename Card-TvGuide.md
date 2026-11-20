@@ -1,6 +1,6 @@
 # 📺 TV guide card
 
-*New in 1.6.0.* What's on now and next on your channels, from the [TV guide](TV-Guide): each channel with its logo, the programme on now, its times and progress, and what's next. A tap opens the programme's page: synopsis, category, what's next, and a **Watch** button when the channel has an action.
+What's on now and next on your channels, from the [TV guide](TV-Guide): each channel with its logo, the programme on now, its times and progress, and what's next. A tap opens the programme's page: synopsis, category, what's next, and a **Watch** button when the channel has an action.
 
 
 > Set the [TV guide](TV-Guide) first (*Devices › TV guide* on the web page): the card lists its channels.

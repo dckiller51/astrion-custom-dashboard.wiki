@@ -1,7 +1,5 @@
 ## 🎬 Zidoo / Eversolo Card (`zidoo`)
 
-> 🧪 Beta: in Astrion 1.5.1-beta.
-
 One card for a [Zidoo or an Eversolo added in Astrion](Zidoo-and-Eversolo), whose buttons follow what plays: a film gets its subtitles, audio tracks and chapters, music its queue and repeat, an Eversolo its input and output. Everything comes from the player itself (its control API, port 9529): no Home Assistant.
 
 ## 📸 Preview
@@ -87,7 +85,7 @@ The remote's own buttons keep working while a pop-up is open; BACK closes it.
 | `show_volume` | `false` | − / mute / + (leave it off when an amplifier sets the volume) |
 | `show_quality` | `true` | *FLAC · 44.1 kHz · 16 bit* under the title |
 | `show_apps` | `true` | The apps at the bottom |
-| `apps` | the player's apps | `[{ "name": "Plex", "app": "com.plexapp.android" }]`, as on the [TV remote card](Card-Remote). In the builder *(1.5.6)*: **Apps & sources › This device's apps** fills the list with the player's apps, to reorder, rename, remove or give an icon |
+| `apps` | the player's apps | `[{ "name": "Plex", "app": "com.plexapp.android" }]`, as on the [TV remote card](Card-Remote). In the builder: **Apps & sources › This device's apps** fills the list with the player's apps, to reorder, rename, remove or give an icon |
 | `apps_style` | text buttons | `"icons"`: labelled icons |
 
 ## ℹ️ Good to know

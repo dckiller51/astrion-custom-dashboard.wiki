@@ -20,9 +20,9 @@ Below, one tile per kind of device, each with a count (e.g. *3 devices*, *1 hub*
 | **IR Extenders** | Network IR blasters, for devices the remote can't see |
 | **Direct devices** | Devices the remote controls itself over the network, without Home Assistant, one tab per kind: **TV & box** (Apple TV, Android TV), **Players** (Zidoo, Eversolo), **Audio** and **Lighting** (to come) |
 | **Weather** | Your town, for the built-in weather without Home Assistant |
-| **Plex server** | Your Plex server and its token, for every [Plex card](Card-Plex) without its own: the token stays off `dashboard.json` (1.6.0). Also where what's playing gets its synopsis and poster: Plex first, Plex only or [TMDB](TMDB) only |
-| **Films & series (TMDB)** | Your TMDB token: poster, year, rating and synopsis of what your players play ([TMDB](TMDB), 1.6.0) |
-| **TV guide** | An XMLTV guide downloaded every day: one entity per channel (now and next), and the synopsis of what's playing live ([TV guide](TV-Guide), 1.6.0) |
+| **Plex server** | Your Plex server and its token, for every [Plex card](Card-Plex) without its own: the token stays off `dashboard.json`. Also where what's playing gets its synopsis and poster: Plex first, Plex only or [TMDB](TMDB) only |
+| **Films & series (TMDB)** | Your TMDB token: poster, year, rating and synopsis of what your players play ([TMDB](TMDB)) |
+| **TV guide** | An XMLTV guide downloaded every day: one entity per channel (now and next), and the synopsis of what's playing live ([TV guide](TV-Guide)) |
 
 At the bottom: **Updates** · **Backup & restore** · **IR database** · **Icons** · **Find my remote** · **Screenshots** · **Dashboard builder**. A newer version is pointed out under the title (*⬆️ … available*).
 
@@ -122,7 +122,7 @@ Rings the remote (ringtone, alarm or notification sound) at the volume and for t
 
 ## Screenshots
 
-*(1.5.4)* Show on the remote what you want, then **Take a screenshot**: the picture of its screen shows up below, with **Download** and **Delete**; **Delete all** empties the list. Handy for a bug report, a forum post or the wiki.
+Show on the remote what you want, then **Take a screenshot**: the picture of its screen shows up below, with **Download** and **Delete**; **Delete all** empties the list. Handy for a bug report, a forum post or the wiki.
 
 - The remote keeps the **last 50**, in its own storage — not in backups.
 - Only the app's own screen: a pop-up opened over it (Sources, a confirmation), the system bars or another app aren't in the picture.
@@ -130,7 +130,7 @@ Rings the remote (ringtone, alarm or notification sound) at the volume and for t
 
 ## Updates
 
-*(1.5.5; before, in the builder's header)* The version installed, the official release and, with **Also the beta** ticked, the beta: **Install** when newer, **Reinstall** for the one installed. **🔬 Test build…** installs a build you were asked to try. See [Updates & beta](Updates-and-Beta).
+The version installed, the official release and, with **Also the beta** ticked, the beta: **Install** when newer, **Reinstall** for the one installed. **🔬 Test build…** installs a build you were asked to try. See [Updates & beta](Updates-and-Beta).
 
 ## Logs
 

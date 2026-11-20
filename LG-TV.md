@@ -1,4 +1,4 @@
-> **Beta** (1.5.2-beta). Tell us how it goes with your TV: its model and webOS version help.
+> Tell us how it goes with your TV: its model and webOS version help.
 
 Astrion can **pair with an LG TV directly**, the way LG's own phone app does: no Home Assistant, no Harmony hub. You get the remote keys, the inputs and apps, the volume, power, and the TV's state (on / off, what's in front, volume).
 
