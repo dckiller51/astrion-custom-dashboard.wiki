@@ -164,7 +164,7 @@ Jeder Typ hat ein Formular im Builder; einige Optionen gibt es nur in JSON (sieh
 
 **Vorlagen (Templates).** Nur die Bild-URLs und Texte der `info`-Karte nehmen Home-Assistant-Vorlagen. Einfache (nur `{{ states('…') }}` und `{{ state_attr('…', '…') }}`) füllt die Fernbedienung selbst, sie funktionieren also mit direkten Geräten und ohne Home Assistant; alles andere (Filter, `{% if %}`…) geht an Home Assistant. Die anderen Karten nehmen Entitäts-IDs.
 
-**Entitäten, die Astrion selbst veröffentlicht.** Die unter *Geräte* auf der Webseite hinzugefügten Geräte ([Sky](Sky), [Samsung](Samsung-TV), [LG](LG-TV), [Denon / Marantz](Denon-Marantz), [Zidoo / Eversolo](Zidoo-and-Eversolo), [Android TV](Android-TV), [Apple TV](Apple-TV)) und der [TV-Guide](TV-Guide) sind Entitäten im Format von Home Assistant, in jeder Karte nutzbar: `media_player.sky_<name>` und `remote.sky_<name>`, `media_player.zidoo_<name>`, `media_player.appletv_<name>`, `sensor.epg_<sender>`… Die Seite *Geräte* zeigt ihre IDs.
+**Entitäten, die Astrion selbst veröffentlicht.** Die unter *Geräte* auf der Webseite hinzugefügten Geräte ([Sky](Sky), [Samsung](Samsung-TV), [LG](LG-TV), [Denon / Marantz](Denon-Marantz), [Zidoo / Eversolo](Zidoo-and-Eversolo), [Android TV](Android-TV), [Apple TV](Apple-TV), [Philips Hue](Philips-Hue)) und der [TV-Guide](TV-Guide) sind Entitäten im Format von Home Assistant, in jeder Karte nutzbar: `media_player.sky_<name>` und `remote.sky_<name>`, `media_player.zidoo_<name>`, `media_player.appletv_<name>`, `light.hue_<name>` und `scene.hue_<raum>_<szene>`, `sensor.epg_<sender>`… Die Seite *Geräte* zeigt ihre IDs.
 
 ## 6. Karten ohne Editor-Formular
 

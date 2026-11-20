@@ -164,7 +164,7 @@ Ogni tipo ha un form nel builder; alcune opzioni sono solo JSON (vedi la pagina 
 
 **Template.** Solo gli URL delle immagini e i testi della card `info` accettano template di Home Assistant. Quelli semplici (solo `{{ states('…') }}` e `{{ state_attr('…', '…') }}`) li compila il telecomando stesso, quindi funzionano con i dispositivi diretti e senza Home Assistant; il resto (filtri, `{% if %}`…) viene inviato a Home Assistant. Le altre card prendono id di entità.
 
-**Entità pubblicate da Astrion stesso.** I dispositivi aggiunti in *Dispositivi* nella pagina web ([Sky](Sky), [Samsung](Samsung-TV), [LG](LG-TV), [Denon / Marantz](Denon-Marantz), [Zidoo / Eversolo](Zidoo-and-Eversolo), [Android TV](Android-TV), [Apple TV](Apple-TV)) e la [guida TV](TV-Guide) sono entità nel formato di Home Assistant, utilizzabili in ogni card: `media_player.sky_<nome>` e `remote.sky_<nome>`, `media_player.zidoo_<nome>`, `media_player.appletv_<nome>`, `sensor.epg_<canale>`… La pagina *Dispositivi* mostra i loro id.
+**Entità pubblicate da Astrion stesso.** I dispositivi aggiunti in *Dispositivi* nella pagina web ([Sky](Sky), [Samsung](Samsung-TV), [LG](LG-TV), [Denon / Marantz](Denon-Marantz), [Zidoo / Eversolo](Zidoo-and-Eversolo), [Android TV](Android-TV), [Apple TV](Apple-TV), [Philips Hue](Philips-Hue)) e la [guida TV](TV-Guide) sono entità nel formato di Home Assistant, utilizzabili in ogni card: `media_player.sky_<nome>` e `remote.sky_<nome>`, `media_player.zidoo_<nome>`, `media_player.appletv_<nome>`, `light.hue_<nome>` e `scene.hue_<stanza>_<scena>`, `sensor.epg_<canale>`… La pagina *Dispositivi* mostra i loro id.
 
 ## 6. Card senza interfaccia nell'editor
 

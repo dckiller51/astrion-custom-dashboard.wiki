@@ -165,7 +165,7 @@ Every type has a form in the builder; a few options are JSON-only (see the card'
 
 **Templates.** Only the `info` card's image URLs and texts take Home Assistant templates. Simple ones (nothing but `{{ states('…') }}` and `{{ state_attr('…', '…') }}`) are filled by the remote itself, so they work with direct devices and without Home Assistant; anything else (filters, `{% if %}`…) is sent to Home Assistant. The other cards take entity ids.
 
-**Entities Astrion publishes itself.** The devices added on the web page's *Devices* ([Sky](Sky), [Samsung](Samsung-TV), [LG](LG-TV), [Denon / Marantz](Denon-Marantz), [Zidoo / Eversolo](Zidoo-and-Eversolo), [Android TV](Android-TV), [Apple TV](Apple-TV)) and the [TV guide](TV-Guide) are entities shaped like Home Assistant's, usable in any card: `media_player.sky_<name>` and `remote.sky_<name>`, `media_player.zidoo_<name>`, `media_player.appletv_<name>`, `sensor.epg_<channel>`… The *Devices* page shows their ids.
+**Entities Astrion publishes itself.** The devices added on the web page's *Devices* ([Sky](Sky), [Samsung](Samsung-TV), [LG](LG-TV), [Denon / Marantz](Denon-Marantz), [Zidoo / Eversolo](Zidoo-and-Eversolo), [Android TV](Android-TV), [Apple TV](Apple-TV), [Philips Hue](Philips-Hue)) and the [TV guide](TV-Guide) are entities shaped like Home Assistant's, usable in any card: `media_player.sky_<name>` and `remote.sky_<name>`, `media_player.zidoo_<name>`, `media_player.appletv_<name>`, `light.hue_<name>` and `scene.hue_<room>_<scene>`, `sensor.epg_<channel>`… The *Devices* page shows their ids.
 
 ## 6. Cards without an editor form
 

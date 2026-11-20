@@ -34,6 +34,7 @@
 - [Samsung TV (direct)](Samsung-TV)
 - [Denon / Marantz (direct)](Denon-Marantz)
 - [Sky Q / Sky+ HD (direct)](Sky)
+- [Philips Hue (direct)](Philips-Hue)
 - [Zidoo & Eversolo (direct)](Zidoo-and-Eversolo)
 - [Films & series (TMDB)](TMDB)
 - [TV guide (EPG)](TV-Guide) · [CANAL+ channel numbers](CanalPlus-Channels)

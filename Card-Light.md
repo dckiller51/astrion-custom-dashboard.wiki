@@ -1,6 +1,6 @@
 # 💡 Light Card (`light`)
 
-The Light card allows you to control smart bulbs, LED strips, and dimmers connected via Home Assistant with real-time state feedback.
+The Light card allows you to control smart bulbs, LED strips, and dimmers connected via Home Assistant with real-time state feedback, or [Philips Hue lights through their bridge](Philips-Hue), without Home Assistant.
 
 ---
 
