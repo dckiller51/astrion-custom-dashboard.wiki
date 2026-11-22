@@ -18,7 +18,7 @@ Below, one tile per kind of device, each with a count (e.g. *3 devices*, *1 hub*
 | **Harmony** | Your Harmony hub(s), and an alias for any Harmony command |
 | **IR Devices** | Devices controlled with the remote's own IR blaster |
 | **IR Extenders** | Network IR blasters, for devices the remote can't see |
-| **Direct devices** | Devices the remote controls itself over the network, without Home Assistant, one tab per kind: **TV & box** (Apple TV, Android TV), **Players** (Zidoo, Eversolo), **Audio** (Denon / Marantz) and **Lighting** (Philips Hue) |
+| **Direct devices** | Devices the remote controls itself over the network, without Home Assistant, one tab per kind: **TV & box** (Apple TV, Android TV), **Players** (Zidoo, Eversolo), **Audio** (Denon / Marantz, Spotify) and **Lighting** (Philips Hue) |
 | **Weather** | Your town, for the built-in weather without Home Assistant |
 | **Plex server** | Your Plex server and its token, for every [Plex card](Card-Plex) without its own: the token stays off `dashboard.json`. Also where what's playing gets its synopsis and poster: Plex first, Plex only or [TMDB](TMDB) only |
 | **Films & series (TMDB)** | Your TMDB token: poster, year, rating and synopsis of what your players play ([TMDB](TMDB)) |
@@ -87,6 +87,10 @@ Each TV becomes a `media_player.androidtv_…` and a `remote.androidtv_…` enti
  **+ Add Zidoo / Eversolo**: turn the player on, type its **IP address** and a name, then **Add**. No code to type: the remote asks the player for its model and MAC address.
 
 Each player becomes a `media_player.zidoo_…` and a `remote.zidoo_…` entity that the TV remote card, other cards, hotkeys and Activities can use, without Home Assistant. See [Zidoo (direct)](Zidoo-and-Eversolo).
+
+### Spotify
+
+ **Audio** › **+ Add Spotify account**: your own Spotify app's Client ID, **Sign in to Spotify**, then paste the address Spotify lands on. The account becomes `media_player.spotify_…`, for the media player and media remote cards, without Home Assistant. See [Spotify (direct)](Spotify).
 
 ### Philips Hue
 

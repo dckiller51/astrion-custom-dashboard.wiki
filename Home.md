@@ -22,7 +22,7 @@ This wiki explains how to install it, set it up and get the most out of it.
 
 - **[Cards](Card-Light)**: lights, covers, climate, media, cameras, vacuums, Plex, scenes, remotes… 21 card types (see the sidebar).
 - **[Activities](Activities)**: "Watch Apple TV" turns on the TV, the amp and the Apple TV, switches inputs, binds the volume keys and opens the right page.
-- **Device control without Home Assistant**: [Harmony Hub](Harmony), the remote's own [IR blaster](IR-Devices) with an IR database, [network IR extenders](IR-Extenders), [Apple TV](Apple-TV), [Android TV](Android-TV), [LG](LG-TV) and [Samsung](Samsung-TV) TVs paired directly, [Zidoo and Eversolo players](Zidoo-and-Eversolo), [Sky boxes](Sky) [Denon / Marantz receivers](Denon-Marantz) added by IP, and [Philips Hue lights](Philips-Hue) through their bridge.
+- **Device control without Home Assistant**: [Harmony Hub](Harmony), the remote's own [IR blaster](IR-Devices) with an IR database, [network IR extenders](IR-Extenders), [Apple TV](Apple-TV), [Android TV](Android-TV), [LG](LG-TV) and [Samsung](Samsung-TV) TVs paired directly, [Zidoo and Eversolo players](Zidoo-and-Eversolo), [Sky boxes](Sky) [Denon / Marantz receivers](Denon-Marantz) added by IP, [Philips Hue lights](Philips-Hue) through their bridge, and [Spotify](Spotify).
 - **[Dock screen](Dock-Screen)**: a night clock with what's playing, while the remote charges.
 - **[Battery-friendly standby](Standby-and-Battery)**: the remote stays responsive without draining overnight.
 - **[Home Assistant integration](HA-Integration)**: each remote becomes a device in HA (battery, button events, "Find my remote"), and [several remotes](Multiple-Remotes) can share a home.
