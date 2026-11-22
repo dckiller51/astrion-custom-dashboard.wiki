@@ -51,7 +51,7 @@ action:
 
 With the integration, `astrion_event` also carries the Home Assistant **device_id**, which you can pick in the automation editor.
 
-**Services** (`astrion.set_page`, `astrion.ring`…) take an optional `device_id` to target one remote. Without it they act on every remote.
+**Services** (`astrion_custom.set_page`, `astrion_custom.ring`…) take an optional `device_id` to target one remote. Without it they act on every remote.
 
 ## The dock clock in each room
 

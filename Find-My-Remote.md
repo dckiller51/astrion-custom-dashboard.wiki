@@ -25,10 +25,10 @@ The remote plays its own **ringtone**, **alarm** or **notification** sound, on l
 With the [integration](HA-Integration):
 
 - the **Find my remote** button of the remote's device rings it with the default sound;
-- the **`astrion.ring`** service lets you choose:
+- the **`astrion_custom.ring`** service lets you choose:
 
 ```yaml
-service: astrion.ring
+service: astrion_custom.ring
 data:
   sound: alarm        # ringtone | alarm | notification
   volume: 90          # 1-100 %

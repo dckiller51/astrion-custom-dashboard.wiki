@@ -6,9 +6,17 @@ The **[Astrion Custom Dashboard integration](https://github.com/dckiller51/ha-as
 
 **HACS (recommended)**: HACS › ⋮ › *Custom repositories* › add `https://github.com/dckiller51/ha-astrion-custom-dashboard` (type *Integration*), install **Astrion Custom Dashboard**, restart Home Assistant.
 
-**Manual**: copy `custom_components/astrion` into your Home Assistant `custom_components/` folder, then restart.
+**Manual**: copy `custom_components/astrion_custom` into your Home Assistant `custom_components/` folder, then restart.
 
 Requires Home Assistant **2026.9** or newer.
+
+> **Coming from 2026.11.0 or earlier?** The integration's domain is now **`astrion_custom`**. It used to be `astrion`, the same as Sanytron's official *Astrion Home* integration, so only one of them could load; both now install side by side. After updating:
+> 1. delete the old `custom_components/astrion` folder (unless it is now Sanytron's);
+> 2. restart;
+> 3. delete the old entry in *Devices & services* and add the remote again;
+> 4. rename the services in your automations (`astrion.ring` → `astrion_custom.ring`, and so on).
+>
+> The `astrion_event` event doesn't change.
 
 ## Add a remote
 
@@ -46,23 +54,23 @@ New rooms appear by themselves after you edit `dashboard.json`, at the next refr
 
 ```yaml
 # Show a page
-service: astrion.set_page
+service: astrion_custom.set_page
 data:
   page: "Media"
   device_id: abc123          # optional: one remote (omit = every remote)
 
 # Start an Activity by id
-service: astrion.start_activity
+service: astrion_custom.start_activity
 data:
   activity_id: "watch_apple_tv"
 
 # Stop the Activity of a room
-service: astrion.stop_activity
+service: astrion_custom.stop_activity
 data:
   room: "Living room"
 
 # Find my remote, your way
-service: astrion.ring
+service: astrion_custom.ring
 data:
   sound: alarm               # ringtone | alarm | notification
   volume: 90                 # 1-100 %
@@ -107,9 +115,9 @@ Both carry: `event`, `key` (e.g. `RED_BUTTON`), `long` (true for a long press), 
 ## Automation ideas
 
 - **Low battery**: notify when *Battery level* < 15 % and *Charging* is off.
-- **Lost remote at night**: a dashboard button calling `astrion.ring` with `sound: alarm`.
-- **Doorbell**: `astrion.set_page` to your camera page on every remote (or use the page's *Auto-open* setting, see [Builder](Builder#page-settings-)).
+- **Lost remote at night**: a dashboard button calling `astrion_custom.ring` with `sound: alarm`.
+- **Doorbell**: `astrion_custom.set_page` to your camera page on every remote (or use the page's *Auto-open* setting, see [Builder](Builder#page-settings-)).
 - **Movie time**: on `astrion_event` `movie_scene`, dim the lights and close the blinds.
-- **Good night**: when everyone's in bed, `astrion.stop_activity` for each room.
+- **Good night**: when everyone's in bed, `astrion_custom.stop_activity` for each room.
 
 See also: [Several remotes](Multiple-Remotes) · [Home Assistant](Home-Assistant)
