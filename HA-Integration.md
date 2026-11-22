@@ -11,10 +11,11 @@ The **[Astrion Custom Dashboard integration](https://github.com/dckiller51/ha-as
 Requires Home Assistant **2026.9** or newer.
 
 > **Coming from 2026.11.0 or earlier?** The integration's domain is now **`astrion_custom`**. It used to be `astrion`, the same as Sanytron's official *Astrion Home* integration, so only one of them could load; both now install side by side. After updating:
-> 1. delete the old `custom_components/astrion` folder (unless it is now Sanytron's);
+> 1. HACS removes the old `custom_components/astrion` folder by itself (installed by hand: delete it);
 > 2. restart;
 > 3. delete the old entry in *Devices & services* and add the remote again;
-> 4. rename the services in your automations (`astrion.ring` → `astrion_custom.ring`, and so on).
+> 4. paste the new entry's **webhook id** (its **Configure**) on the remote's web page, as in [Add a remote](#add-a-remote) below;
+> 5. rename the services in your automations (`astrion.ring` → `astrion_custom.ring`, and so on).
 >
 > The `astrion_event` event doesn't change.
 
