@@ -60,7 +60,7 @@ The panel shows a short summary next to each group. Tap one to open it.
 
 ### Language
 
-*System*, English, Français, Deutsch, Italiano or Español. The app restarts to apply it.
+*System*, English, Français, Deutsch, Italiano, Español or Nederlands. The app restarts to apply it.
 
 ### About
 

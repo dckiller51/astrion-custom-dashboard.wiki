@@ -1,4 +1,4 @@
-Astrion is available in **English, French, German, Italian and Spanish**. Adding a language mostly means translating text files, no programming. Thanks to everyone who helps! 🌍
+Astrion is available in **English, French, German, Italian, Spanish and Dutch**. Adding a language mostly means translating text files, no programming. Thanks to everyone who helps! 🌍
 
 ## What there is to translate
 
@@ -52,4 +52,4 @@ Just mention your language in the pull request and it will be wired in.
 
 ## Credits
 
-The builder's translation system was started by **Rob Johnston (@ClemsonJeeper)**. The French, German, Italian and Spanish texts come from the community and the maintainer. German: native speakers, corrections are very welcome. Your name goes in the release notes.
+The builder's translation system was started by **Rob Johnston (@ClemsonJeeper)**. The French, German, Italian and Spanish texts come from the community and the maintainer. German: native speakers, corrections are very welcome. Dutch: a first draft, being reviewed by a native speaker from the community. Your name goes in the release notes.
