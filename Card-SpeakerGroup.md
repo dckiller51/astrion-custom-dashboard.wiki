@@ -2,7 +2,7 @@
 
 Group speakers together and set each one's volume, Sonos-style. One row per speaker: tick it to join the group, untick to leave.
 
-Works with any `media_player` that supports grouping in Home Assistant (`media_player.join` / `unjoin`): Sonos, and other multi-room integrations.
+Works with any `media_player` that supports grouping in Home Assistant (`media_player.join` / `unjoin`): Sonos, and other multi-room integrations. Since 1.6.3 it also works with [Sonos speakers added directly in Astrion](Sonos), without Home Assistant.
 
 In the builder: pick the main speaker and the others from your [devices](Home-Assistant#3-add-your-devices), name and reorder them.
 
@@ -45,7 +45,7 @@ In the builder: pick the main speaker and the others from your [devices](Home-As
 
 **In the builder**: the master is typed with suggestions (any `media_player` Home Assistant knows), the speakers added one per line, each with an optional name and its place in the list.
 
-It needs players Home Assistant can group (Sonos, HEOS through Home Assistant, Music Assistant, Squeezebox…); the devices Astrion drives directly (Denon, Zidoo, Samsung…) don't join groups.
+It needs players Home Assistant can group (Sonos, HEOS through Home Assistant, Music Assistant, Squeezebox…); the devices Astrion drives directly (Denon, Zidoo, Samsung…) don't join groups, except [Sonos speakers added directly](Sonos).
 
 💡 Put it under a full [Media player](Card-MediaPlayer) of the master: what's playing on top, who's playing it below.
 

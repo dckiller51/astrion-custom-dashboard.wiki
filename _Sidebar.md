@@ -37,6 +37,7 @@
 - [Philips Hue (direct)](Philips-Hue)
 - [Spotify (direct)](Spotify)
 - [PC with Playnite (direct)](Playnite)
+- [Sonos (direct)](Sonos)
 - [Zidoo & Eversolo (direct)](Zidoo-and-Eversolo)
 - [Films & series (TMDB)](TMDB)
 - [TV guide (EPG)](TV-Guide) · [CANAL+ channel numbers](CanalPlus-Channels)
