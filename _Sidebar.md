@@ -36,6 +36,7 @@
 - [Sky Q / Sky+ HD (direct)](Sky)
 - [Philips Hue (direct)](Philips-Hue)
 - [Spotify (direct)](Spotify)
+- [PC with Playnite (direct)](Playnite)
 - [Zidoo & Eversolo (direct)](Zidoo-and-Eversolo)
 - [Films & series (TMDB)](TMDB)
 - [TV guide (EPG)](TV-Guide) · [CANAL+ channel numbers](CanalPlus-Channels)
