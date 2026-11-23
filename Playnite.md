@@ -2,6 +2,14 @@ Astrion can **control a gaming or media PC running [Playnite](https://playnite.l
 
 It needs a small free extension in Playnite: **[Astrion Custom Dashboard for Playnite](https://github.com/dckiller51/astrion-custom-dashboard-playnite)**.
 
+<table>
+  <tr>
+    <td align="center"><img src="images/playnite/playnite_media_player.png" width="220" alt="Media player card showing the game running on the PC, with its cover" /><br><em>The game running, with its cover</em></td>
+    <td align="center"><img src="images/playnite/playnite_sources_covers.png" width="220" alt="Sources pop-up showing the PC's games as covers" /><br><em>Sources: your games as covers</em></td>
+    <td align="center"><img src="images/playnite/playnite_source_select.png" width="220" alt="Media player and source select cards for the PC" /><br><em>With a source select card</em></td>
+  </tr>
+</table>
+
 ## Add a PC
 
 ### 1. Install the extension in Playnite
