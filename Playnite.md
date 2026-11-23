@@ -1,5 +1,3 @@
-> **Preview** (1.6.2-beta): final in 1.6.3. Tell us how it goes with your PC.
-
 Astrion can **control a gaming or media PC running [Playnite](https://playnite.link)**, without Home Assistant: the game running with its cover, your games, starting one, and turning the PC on and off, from the [media player](Card-MediaPlayer) and [media remote](Card-MediaRemote) cards, buttons, hotkeys and [Activities](Activities).
 
 It needs a small free extension in Playnite: **[Astrion Custom Dashboard for Playnite](https://github.com/dckiller51/astrion-custom-dashboard-playnite)**.
@@ -26,11 +24,13 @@ It needs a small free extension in Playnite: **[Astrion Custom Dashboard for Pla
 |---|---|
 | **State** | `playing` (a game runs), `on` (Playnite answers), `off` (the PC is off, asleep, or Playnite isn't running) |
 | **What plays** | The game's name and its cover, from Playnite's library |
-| **Sources** | Your installed games (not hidden), most recently played first (100 at most). Picking one starts it |
+| **Sources** | Your installed games (not hidden), most recently played first (100 at most). Picking one starts it. The **Sources** pop-up shows them **as covers**, sorted by most recent or A–Z |
 | **Turn on** | Wake-on-LAN (see below) |
 | **Turn off** | Shuts the PC down |
 
 While the PC is off, the games last seen stay in the sources: **picking one wakes the PC**, waits for Playnite to answer (4 minutes at most: Windows, then Playnite), then starts the game.
+
+The covers are copied to the remote, made small, a few at a time while the PC is on (about half a minute for 100 games): the cover view then shows at once, even while the PC is off. A game with no cover shows its name on a coloured tile.
 
 Use it like any player: a [media player card](Card-MediaPlayer) for the cover, a [source select card](Card-SourceSelect) for the games, and an [Activity](Activities) "Play on PC" that turns on the PC, the TV and the receiver on the right inputs.
 
