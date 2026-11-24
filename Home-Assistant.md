@@ -59,7 +59,7 @@ If something must keep reaching the remote with its screen off, list it in build
 
 Plain `http://` is fine on your home network, and a certificate from a real authority (Let's Encrypt, Nabu Casa) works with nothing to install. This section is for Home Assistant on **https with your own certificate** (mkcert, your own CA): the remote must trust that certificate's authority. Since 1.6.2, Astrion trusts the certificates you add to Android.
 
-> 🙏 Steps worked out and tested by a member of the community on an HA100 (Android 8.1). Your mileage may vary.
+> 🙏 Steps worked out and tested by a member of the community. Your mileage may vary.
 
 **Good to know first**
 
@@ -88,7 +88,7 @@ That's enough, but the PIN stays. Android keeps the certificates you add only wh
 
 ### 3. Optional: no PIN (moves the certificate into the system store, needs root)
 
-For a remote whose build allows `adb root` (the HA100). This changes the system partition: a firmware update can undo it (then do it again).
+Needs `adb root`. This changes the system partition: a firmware update can undo it (then do it again).
 
 1. `adb shell ls -l /data/misc/user/0/cacerts-added`: one file, named like `12345678.0`. Note its name.
 2. `adb root`, then `adb remount` (the system store is read-only).
@@ -99,7 +99,7 @@ For a remote whose build allows `adb root` (the HA100). This changes the system 
 4. On the remote: **Encryption & credentials › Trusted credentials › User** tab: delete the certificate. Then **User credentials**: delete it there too if it's listed.
 5. `adb shell locksettings clear --old 1234` (your PIN), then `adb reboot`.
 
-The certificate is now trusted by the system, with no screen lock. Not tried on the Astrion Pro (Android 12) yet.
+The certificate is now trusted by the system, with no screen lock.
 
 ## Troubleshooting
 
