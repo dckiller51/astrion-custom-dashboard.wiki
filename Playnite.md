@@ -35,7 +35,7 @@ It needs a small free extension in Playnite: **[Astrion Custom Dashboard for Pla
 | **Sources** | Your installed games (not hidden), most recently played first (100 at most). Picking one starts it. The **Sources** pop-up shows them **as covers**, sorted by most recent or A–Z |
 | **Game sheet** | A tap on a cover opens the game's sheet: background, year, studio, genres, scores, play time, last session, description, and **Launch** (**Turn on and launch** while the PC is off). Needs the extension 0.1.2 |
 | **Turn on** | Wake-on-LAN (see below) |
-| **Turn off** | Shuts the PC down |
+| **Turn off** | Puts the PC to **sleep**, or **shuts it down**: your choice per PC on the web page (*Turn off: sleep · change*). An [Activity](Activities)'s **Off** does the same when the PC is one of its devices |
 
 While the PC is off, the games last seen stay in the sources: **picking one wakes the PC**, waits for Playnite to answer (4 minutes at most: Windows, then Playnite), then starts the game.
 
@@ -49,9 +49,24 @@ The extension gives the MAC address of the PC's wired network card (0.1.1+), and
 
 The PC itself must accept it: Wake-on-LAN on in the BIOS / UEFI, *Wake on Magic Packet* on in the network card's properties (*Device Manager › Network adapters › Power Management / Advanced*), and Windows' *Fast startup* off. Wi-Fi rarely wakes a PC: use a cable.
 
+## Unlock Windows from the couch
+
+If Windows asks for your PIN when the PC wakes, the remote can type it for you with an **[Astrion PC Unlock](https://github.com/dckiller51/astrion-custom-dashboard-pc-unlock)**: an ESP32-S3 plugged into the PC as a USB keyboard. The **M5Stack AtomS3U** plugs straight into a USB-A port. Your PIN is kept **on the ESP only**: it never travels over the network and shows in no log, the remote only sends "unlock" with the ESP's code.
+
+1. Install it from **[its installer](https://dckiller51.github.io/astrion-custom-dashboard-pc-unlock/)**, plug it into the PC, and set it up from a phone (Wi-Fi, PIN, keyboard layout): see [its guide](https://github.com/dckiller51/astrion-custom-dashboard-pc-unlock#install).
+2. On the remote's web page, under the PC: **🔓 Unlock ESP › change**, its IP address and its code.
+
+Then:
+
+- **A game picked while the PC sleeps**: Wake-on-LAN (and a wake through USB), Windows unlocked as soon as Playnite says it's locked, then the game starts.
+- **The PC on but locked**: *Turn on* unlocks it; picking a game unlocks it first.
+- **A cold start** (Playnite only answers once you're signed in): the PIN is typed at the sign-in screen 40 s after the wake, then 80 s, 120 s.
+
+The PIN is typed **three times at most** per wake. Needs the extension **0.1.2** (it tells the remote when Windows is locked). If Windows signs you in by itself, you don't need it.
+
 ## Good to know
 
-- **Windows sign-in**: Playnite starts after you sign in. If Windows asks for a PIN at start-up, the remote can wake the PC but the game only starts once you're signed in.
+- **Windows sign-in**: Playnite starts after you sign in. If Windows asks for a PIN, the remote can wake the PC but the game only starts once you're signed in, unless an [unlock ESP](#unlock-windows-from-the-couch) types it.
 - **The code**: kept by the extension in its data folder (`code.txt`). Delete that file and restart Playnite for a new one, then add the PC again.
 - **What it opens**: a small HTTP server on port 8095, for your local network. Everything but the PC's name and the covers needs the code.
 
