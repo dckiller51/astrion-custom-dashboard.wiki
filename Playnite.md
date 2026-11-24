@@ -33,6 +33,7 @@ It needs a small free extension in Playnite: **[Astrion Custom Dashboard for Pla
 | **State** | `playing` (a game runs), `on` (Playnite answers), `off` (the PC is off, asleep, or Playnite isn't running) |
 | **What plays** | The game's name and its cover, from Playnite's library |
 | **Sources** | Your installed games (not hidden), most recently played first (100 at most). Picking one starts it. The **Sources** pop-up shows them **as covers**, sorted by most recent or A–Z |
+| **Game sheet** | A tap on a cover opens the game's sheet: background, year, studio, genres, scores, play time, last session, description, and **Launch** (**Turn on and launch** while the PC is off). Needs the extension 0.1.2 |
 | **Turn on** | Wake-on-LAN (see below) |
 | **Turn off** | Shuts the PC down |
 
