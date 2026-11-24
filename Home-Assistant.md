@@ -55,6 +55,52 @@ A busy Home Assistant sends hundreds of state changes per minute, and receiving 
 
 If something must keep reaching the remote with its screen off, list it in builder › **5. Standby & battery** › **Entities kept live while quiet**. "Find my remote" doesn't need it. See [Standby & battery](Standby-and-Battery).
 
+## HTTPS with a self-signed certificate
+
+Plain `http://` is fine on your home network, and a certificate from a real authority (Let's Encrypt, Nabu Casa) works with nothing to install. This section is for Home Assistant on **https with your own certificate** (mkcert, your own CA): the remote must trust that certificate's authority. Since 1.6.2, Astrion trusts the certificates you add to Android.
+
+> 🙏 Steps worked out and tested by a member of the community on an HA100 (Android 8.1). Your mileage may vary.
+
+**Good to know first**
+
+- Connect with the **IP address** (`https://192.168.1.15:8123`): the remote doesn't resolve `.local` names. So the certificate must include that IP.
+- Copy only the authority's **certificate** (`rootCA.pem`) to the remote, **never its key** (`rootCA-key.pem`): with that key, anyone could make certificates your devices trust.
+
+### 1. Make the certificate (on your computer, with [mkcert](https://github.com/FiloSottile/mkcert))
+
+1. `mkcert homeassistant.local 192.168.1.15` (your Home Assistant's IP): makes `homeassistant.local+1.pem` and `homeassistant.local+1-key.pem`.
+2. Put them in Home Assistant's `/ssl` folder and turn https on in `configuration.yaml`, then restart:
+   ```yaml
+   http:
+     ssl_certificate: /ssl/homeassistant.local+1.pem
+     ssl_key: /ssl/homeassistant.local+1-key.pem
+   ```
+3. `mkcert -CAROOT` shows the folder of mkcert's authority: take **`rootCA.pem`** from it.
+
+### 2. Install the authority on the remote (Android asks for a PIN)
+
+1. Copy `rootCA.pem` to the remote, e.g. `adb push rootCA.pem /sdcard/Download/rootCA.crt` (if the installer doesn't offer a `.pem`, name it `.crt`).
+2. On the remote: Android **Settings › Security & location › Encryption & credentials › Install from SD card**, pick the file.
+3. Android asks for a screen lock: set a PIN (e.g. `1234`).
+4. In Astrion, set the URL to `https://<IP>:8123`: it connects.
+
+That's enough, but the PIN stays. Android keeps the certificates you add only while a screen lock is set.
+
+### 3. Optional: no PIN (moves the certificate into the system store, needs root)
+
+For a remote whose build allows `adb root` (the HA100). This changes the system partition: a firmware update can undo it (then do it again).
+
+1. `adb shell ls -l /data/misc/user/0/cacerts-added`: one file, named like `12345678.0`. Note its name.
+2. `adb root`, then `adb remount` (the system store is read-only).
+3. Copy it to the system store (replace `12345678.0` with the real name):
+   ```
+   adb shell 'src=/data/misc/user/0/cacerts-added/12345678.0 dst=/system/etc/security/cacerts/12345678.0; test ! -e "$dst" && cp "$src" "$dst" && chown 0:0 "$dst" && chmod 0644 "$dst" && restorecon "$dst"'
+   ```
+4. On the remote: **Encryption & credentials › Trusted credentials › User** tab: delete the certificate. Then **User credentials**: delete it there too if it's listed.
+5. `adb shell locksettings clear --old 1234` (your PIN), then `adb reboot`.
+
+The certificate is now trusted by the system, with no screen lock. Not tried on the Astrion Pro (Android 12) yet.
+
 ## Troubleshooting
 
 | Symptom | Check |
