@@ -69,12 +69,15 @@ Plain `http://` is fine on your home network, and a certificate from a real auth
 ### 1. Make the certificate (on your computer, with [mkcert](https://github.com/FiloSottile/mkcert))
 
 1. `mkcert homeassistant.local 192.168.1.15` (your Home Assistant's IP): makes `homeassistant.local+1.pem` and `homeassistant.local+1-key.pem`.
-2. Put them in Home Assistant's `/ssl` folder and turn https on in `configuration.yaml`, then restart:
-   ```yaml
-   http:
-     ssl_certificate: /ssl/homeassistant.local+1.pem
-     ssl_key: /ssl/homeassistant.local+1-key.pem
-   ```
+2. Put them in Home Assistant's `/ssl` folder and turn https on, then restart:
+   - Home Assistant **2026.8 and later**: *Settings › System › Network › HTTP server*, the certificate and key files.
+   - Before 2026.8, in `configuration.yaml`:
+     ```yaml
+     http:
+       ssl_certificate: /ssl/homeassistant.local+1.pem
+       ssl_key: /ssl/homeassistant.local+1-key.pem
+     ```
+   Once https is on, Home Assistant answers **only** on https: anything that needs plain http (some tools, scripts) stops working. To keep both, leave Home Assistant on http and put the certificate on a reverse proxy in front of it (e.g. the NGINX SSL proxy add-on), trusted in the same *HTTP server* settings.
 3. `mkcert -CAROOT` shows the folder of mkcert's authority: take **`rootCA.pem`** from it.
 
 ### 2. Install the authority on the remote (Android asks for a PIN)
