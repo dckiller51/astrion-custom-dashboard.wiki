@@ -62,7 +62,18 @@ Then:
 - **The PC on but locked**: *Turn on* unlocks it; picking a game unlocks it first.
 - **A cold start** (Playnite only answers once you're signed in): the PIN is typed at the sign-in screen 40 s after the wake, then 80 s, 120 s.
 
-The PIN is typed **three times at most** per wake. Needs the extension **0.1.2** (it tells the remote when Windows is locked). If Windows signs you in by itself, you don't need it.
+The PIN is typed **three times at most** per wake. Needs the extension **0.1.2** (it tells the remote when Windows is locked); **0.1.3** for a wake from sleep (it sees the lock screen right away). If Windows signs you in by itself, you don't need it.
+
+## Fullscreen from the remote
+
+Under the PC on the web page, **🎮 Playnite from the remote › change** › *fullscreen*. Playnite then switches to fullscreen (extension **0.1.3**) when the remote:
+
+- wakes the PC, unlocks it, or starts a game;
+- gets *Turn on* while the PC is already on: an Activity "PC" or a power button opens Playnite fullscreen **without starting a game**.
+
+A PC you turn on with its own button stays as Playnite starts. For the desktop at the PC and fullscreen from the couch, set in Playnite (*Settings › General*): **Start Playnite on computer startup** on, **Start in fullscreen mode** off, and **Start minimized** if you like.
+
+The settings of the [unlock ESP](#unlock-windows-from-the-couch) are closed in normal use: press its button, then open `http://<its IP>` within 3 minutes. No need to flash it again.
 
 ## Good to know
 
