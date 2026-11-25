@@ -728,6 +728,8 @@ Harmony configuration (hub IP/ID) is done on the `:8080` page, not in the JSON.
 
 All optional (defaults in brackets): `background` (#0E2229), `cardSurface` (#1B343D), `insetSurface` (#152B33), `controlBackground` (#2C4C58), `primaryText` (#E6F0F1), `mutedText` (#93AFB6), `iconTint` (#CBDCE0), `accent` (#6EA8FE), `accentSecondary` (#4C6EF5), `amber` (#FFC24B), `danger` (#E06767), `success` (#4CAF50).
 
+`iconShape` (1.6.3): the icon badges of lights, switches and covers, `"rounded"` (rounded square, the default) or `"circle"`. Also under *Theme & Colors* in the builder.
+
 ## 11. Complete example
 
 Five pages: Luci (lights), Casa (floor plan + sensors), Musica (speaker group), Clima (climate), Citofono (auto-open doorbell).

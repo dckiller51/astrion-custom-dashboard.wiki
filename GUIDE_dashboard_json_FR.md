@@ -728,6 +728,8 @@ La configuration Harmony (IP/ID du hub) se fait sur la page `:8080`, pas dans le
 
 Toutes facultatives (défauts entre parenthèses) : `background` (#0E2229), `cardSurface` (#1B343D), `insetSurface` (#152B33), `controlBackground` (#2C4C58), `primaryText` (#E6F0F1), `mutedText` (#93AFB6), `iconTint` (#CBDCE0), `accent` (#6EA8FE), `accentSecondary` (#4C6EF5), `amber` (#FFC24B), `danger` (#E06767), `success` (#4CAF50).
 
+`iconShape` (1.6.3) : la forme des icônes des lumières, interrupteurs et volets, `"rounded"` (carré arrondi, par défaut) ou `"circle"` (rond). Aussi dans *Thème et couleurs* du constructeur.
+
 ## 11. Exemple complet
 
 Cinq pages : Luci (lumières), Casa (plan + capteurs), Musica (groupe d'enceintes), Clima (climatisation), Citofono (interphone à ouverture automatique).

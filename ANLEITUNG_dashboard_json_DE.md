@@ -727,6 +727,8 @@ Die Harmony-Konfiguration (Hub-IP/-Id) erfolgt auf der Seite `:8080`, nicht im J
 
 Alle optional (Standardwerte in Klammern): `background` (#0E2229), `cardSurface` (#1B343D), `insetSurface` (#152B33), `controlBackground` (#2C4C58), `primaryText` (#E6F0F1), `mutedText` (#93AFB6), `iconTint` (#CBDCE0), `accent` (#6EA8FE), `accentSecondary` (#4C6EF5), `amber` (#FFC24B), `danger` (#E06767), `success` (#4CAF50).
 
+`iconShape` (1.6.3): die Symbolform bei Lichtern, Schaltern und Rollläden, `"rounded"` (abgerundetes Quadrat, Standard) oder `"circle"` (Kreis). Auch im Builder unter *Theme & Farben*.
+
 ## 11. Vollständiges Beispiel
 
 Fünf Seiten: Luci (Licht), Casa (Grundriss + Sensoren), Musica (Lautsprechergruppe), Clima (Klima), Citofono (Türsprechstelle mit automatischem Öffnen).
