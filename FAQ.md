@@ -14,6 +14,9 @@ No. Harmony, the built-in IR blaster, IR extenders and Apple TV all work without
 **Can I go back to the original remote software?**
 Yes: `adb uninstall com.custom.astrion` or the Windows `uninstall.bat`. See [Installation](Installation#going-back-to-the-stock-remote).
 
+**Does it run on the Astrion HA100 Pro?**
+It's being prepared (1.6.4): the same app for both remotes, as the Pro has the same screen, keys and IR blaster. On the Pro (Android 12), the remote keeps its files in its own folder, `/sdcard/Android/data/com.custom.astrion/files/astrion`, instead of `/sdcard/astrion`: use the web page for the dashboard, icons and backups (`adb push` reaches that folder too). It also asks once to be left out of battery optimisation, so it stays connected while the screen is off. Not tested on a Pro yet: tell us how it goes.
+
 ## Home Assistant
 
 **"Auth failed — check token"**

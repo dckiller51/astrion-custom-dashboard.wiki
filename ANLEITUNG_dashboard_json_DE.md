@@ -63,6 +63,7 @@ Die Wurzel ist ein JSON-Objekt. Ein **Array von Karten** wird ebenfalls akzeptie
 | `startPage` | Ganzzahl | nein | `0` | Index (ab 0) der Startseite |
 | `swipePages` | Boolean | nein | `true` | `false`: Seitenwechsel nur über Buttons, Kacheln, Hotkeys und die Seitenpunkte, nicht per Wischen |
 | `showPageIndicator` | Boolean | nein | `true` | `false`: keine Seitenleiste unter den Seiten (Punkte, Seitenname, „‹ zurück“); die Seiten bekommen ihre Höhe. Die verknüpfte Seite (nach oben wischen auf der Leiste) entfällt mit ihr |
+| `pageArrows` | Boolean | nein | `false` | `true` (1.6.4): ‹ ›-Tasten neben den Punkten der Seitenleiste, zur vorherigen und nächsten Seite wie beim Wischen (ausgeblendete Seiten werden übersprungen). Das `page` einer Kachel oder eines Hotkeys kann auch `"__next__"` oder `"__prev__"` sein |
 | `hotkeys` | Array | nein | `[]` | Physische Tasten, kurzer Druck |
 | `longHotkeys` | Array | nein | `[]` | Physische Tasten, langer Druck (~500 ms) |
 | `irDevices` | Array | nein | `[]` | Lokale IR-Geräte (Abschnitt 9) |

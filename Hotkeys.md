@@ -32,7 +32,7 @@ The preview lists the hotkeys active on the page you're looking at (⚡): only t
 
 | Action | What it does |
 | :--- | :--- |
-| **Go to page** | Jumps to a page. Tick **Open as a popup** to float the page over the current one instead; press the key again to close it. |
+| **Go to page** | Jumps to a page. Tick **Open as a popup** to float the page over the current one instead; press the key again to close it. **‹ Previous page** / **› Next page** (1.6.4, `"page": "__prev__"` / `"__next__"`) go to the page beside the shown one, as a swipe would: on `PAGE_UP` / `PAGE_DOWN`, say. |
 | **Open overlay** | Opens **Settings** or **Active Activities**. Give Settings a key: it's the only way to open it on the remote. |
 | **Return to current Activity** | Jumps to the page of whatever Activity is running in a room. |
 | **Turn off a room's Activity** | The Harmony-style "Off": stops the room's [Activity](Activities). `*` stops every room. |

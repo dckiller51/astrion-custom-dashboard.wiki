@@ -63,6 +63,7 @@ La radice è un oggetto JSON. In alternativa è accettato un **array di card**: 
 | `startPage` | intero | no | `0` | Indice (da 0) della pagina all'avvio |
 | `swipePages` | booleano | no | `true` | `false`: si cambia pagina solo con pulsanti, riquadri, tasti rapidi e i punti delle pagine, non scorrendo |
 | `showPageIndicator` | booleano | no | `true` | `false`: niente barra delle pagine (punti, nome della pagina, «‹ indietro»); le pagine ne prendono l'altezza. La pagina collegata (scorrere in su sulla barra) se ne va con essa |
+| `pageArrows` | booleano | no | `false` | `true` (1.6.4): pulsanti ‹ › accanto ai punti della barra delle pagine, alla pagina precedente e successiva come uno scorrimento (le pagine nascoste vengono saltate). Il `page` di un riquadro o di un tasto rapido può anche essere `"__next__"` o `"__prev__"` |
 | `hotkeys` | array | no | `[]` | Tasti fisici, pressione breve |
 | `longHotkeys` | array | no | `[]` | Tasti fisici, pressione lunga (~500 ms) |
 | `irDevices` | array | no | `[]` | Dispositivi IR locali (sezione 9) |

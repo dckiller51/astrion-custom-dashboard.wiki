@@ -74,7 +74,8 @@ In `dashboard.json`, a channel also takes the [button grid](Card-ButtonGrid)'s o
     "show_logo": true,
     "player": "media_player.shield",
     "tap": "details",
-    "max_height": 520
+    "max_height": 520,
+    "text_size": "large"
 } }
 ```
 
@@ -88,3 +89,4 @@ In `dashboard.json`, a channel also takes the [button grid](Card-ButtonGrid)'s o
 | `player` | string | — | Where the channels' `link` plays |
 | `tap` | string | `details` | `action`: a tap runs the channel's action at once (its page when it has none) |
 | `max_height` | int | `520` | The list's height in dp: beyond, it scrolls inside the card |
+| `text_size` | string | `"normal"` | 1.6.4: the text size, `"small"`, `"normal"`, `"large"` or `"xlarge"` (or a number, 0.7 to 1.6): the programmes, times, channels and the programme's page. The rows grow with it. In the builder: *Text size* |
