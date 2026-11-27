@@ -64,6 +64,7 @@ La raíz es un objeto JSON. También se acepta un **array de tarjetas**: se conv
 | `swipePages` | booleano | no | `true` | `false`: se cambia de página solo con botones, mosaicos, atajos y los puntos de página, no deslizando |
 | `showPageIndicator` | booleano | no | `true` | `false`: sin barra de páginas (puntos, nombre de la página, «‹ atrás»); las páginas ganan su altura. La página enlazada (deslizar hacia arriba en la barra) se va con ella |
 | `pageArrows` | booleano | no | `false` | `true` (1.6.4): botones ‹ › junto a los puntos de la barra de páginas, a la página anterior y siguiente como al deslizar (se saltan las páginas ocultas). El `page` de un mosaico o de un atajo también puede ser `"__next__"` o `"__prev__"` |
+| `pageBarPosition` | cadena | no | `"bottom"` | `"top"` (1.6.4): la barra de páginas (puntos, nombre de la página, ‹ ›) encima de las páginas en lugar de debajo |
 | `hotkeys` | array | no | `[]` | Teclas físicas, pulsación corta |
 | `longHotkeys` | array | no | `[]` | Teclas físicas, pulsación larga (~500 ms) |
 | `irDevices` | array | no | `[]` | Dispositivos IR locales (sección 9) |

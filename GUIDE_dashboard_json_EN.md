@@ -64,6 +64,7 @@ The root is a JSON object. An **array of cards** is also accepted: it becomes a 
 | `swipePages` | boolean | no | `true` | `false`: pages change only with buttons, tiles, hotkeys and the page dots, not by swiping |
 | `showPageIndicator` | boolean | no | `true` | `false`: no page bar under the pages (dots, page name, "‹ back"); the pages get its height. A page's linked page (swipe up on the bar) goes with it |
 | `pageArrows` | boolean | no | `false` | `true` (1.6.4): ‹ › buttons beside the page bar's dots, to the previous and next page as a swipe would go (hidden pages skipped). A tile's or a hotkey's `page` can also be `"__next__"` or `"__prev__"` |
+| `pageBarPosition` | string | no | `"bottom"` | `"top"` (1.6.4): the page bar (dots, page name, ‹ ›) above the pages instead of under them |
 | `hotkeys` | array | no | `[]` | Physical keys, short press |
 | `longHotkeys` | array | no | `[]` | Physical keys, long press (~500 ms) |
 | `irDevices` | array | no | `[]` | Local IR devices (section 9) |
