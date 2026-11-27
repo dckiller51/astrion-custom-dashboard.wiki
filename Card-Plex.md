@@ -49,6 +49,17 @@ For `play_entity`, two options:
 - The film starts from the beginning: MrMC doesn't know where Plex stopped.
 - If MrMC doesn't answer, the remote says so: check the HTTP control, and that MrMC is in the Apple TV's apps under that name (`mrmc_app`).
 
+### Play on a Plex player, without Home Assistant
+
+With `play_with: "player"` (1.6.4), **Play** goes straight from the remote to a **Plex player**: the Plex app on a TV (Samsung, LG, Android TV, a Xiaomi box…), as when you cast from the Plex app on a phone. No Home Assistant, no `play_entity`.
+
+1. On the TV, open Plex and allow it to be controlled (Plex's settings, the option that lets a phone cast to it).
+2. In the card: **Play with › A Plex player**, then **Find**: the players your Plex server and your Plex account know. Pick yours (`player`, its name as Plex shows it).
+
+- The remote makes a play queue on your server, then asks the player to play it: at the player's own address, else through the server.
+- Plex must be open on the TV: a TV in standby or with Plex closed isn't among the players.
+- If it doesn't play, the remote says why (*not among your Plex players*, or the player's answer).
+
 ## ⚙️ Options Reference
 
 | Parameter | Type | Default | Description |
@@ -60,7 +71,8 @@ For `play_entity`, two options:
 | `source` | string | `Plex` | Name of the Plex app in that player's source list. |
 | `play_entity` | string | — | A `media_player` that can play a Plex item, see above. |
 | `play_content_type` | string | `video` | `url` for Home Assistant's Apple TV integration. |
-| `play_with` | string | — | `rivulet` or `mrmc`: Rivulet or MrMC on the Apple TV plays the item (above). |
+| `play_with` | string | — | `rivulet` or `mrmc`: Rivulet or MrMC on the Apple TV plays the item; `player` (1.6.4): a Plex player, straight from the remote (above). |
+| `player` | string | — | With `play_with: "player"`: the Plex player's name (or id), as **Find** lists them. |
 | `mrmc_host` | string | — | The Apple TV's address, for MrMC. **Required** with `play_with: "mrmc"`. |
 | `mrmc_port` | int | `8080` | MrMC's HTTP control port. |
 | `mrmc_app` | string | `MrMC` | MrMC's name in the player's source list. |
