@@ -49,6 +49,12 @@ For `play_entity`, two options:
 - The film starts from the beginning: MrMC doesn't know where Plex stopped.
 - If MrMC doesn't answer, the remote says so: check the HTTP control, and that MrMC is in the Apple TV's apps under that name (`mrmc_app`).
 
+### Play on a box with Chromecast built-in
+
+On an Android TV box with **Chromecast built-in** (a Xiaomi box, a Shield, a Google TV…), Home Assistant can cast the item itself, as the Plex app on a phone does: set `play_entity` to the box's **Google Cast** entity (Home Assistant's Google Cast integration finds it by itself) and `play_content_type` to `video`. Home Assistant's Plex integration must be set up too. The Plex app doesn't have to be open.
+
+With the box's **Android TV** entity and `url` instead, **Play** opens the item's page in the Plex app (press Watch there): Plex for Android TV doesn't start playing from a link.
+
 ### Play on a Plex player, without Home Assistant
 
 With `play_with: "player"` (1.6.4), **Play** goes straight from the remote to a **Plex player**: the Plex app on a TV (Samsung, LG, Android TV, a Xiaomi box…), as when you cast from the Plex app on a phone. No Home Assistant, no `play_entity`.
