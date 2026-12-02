@@ -65,6 +65,7 @@ With `play_with: "player"` (1.6.4), **Play** goes straight from the remote to a 
 - The remote makes a play queue on your server, then asks the player to play it: at the player's own address, else through the server.
 - Plex must be open on the TV: a TV in standby or with Plex closed isn't among the players.
 - If it doesn't play, the remote says why (*not among your Plex players*, or the player's answer).
+- A [Google Cast device](Google-Cast) added in Astrion is listed too (1.6.5): the film is cast to it through Plex's own receiver, as from a phone, without Home Assistant.
 
 ## ⚙️ Options Reference
 

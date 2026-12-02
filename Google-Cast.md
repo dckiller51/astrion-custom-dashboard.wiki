@@ -25,6 +25,12 @@ Each one becomes `media_player.cast_<name>` (`media_player.cast_salon`, `media_p
 
 States: **off** (its idle screen, nothing running), **on** (an app that says nothing of what it plays), **playing**, **paused**, **buffering**, **unavailable** (not answering: unplugged, asleep).
 
+## Plex on a Cast device
+
+On the [Plex card](Card-Plex) or the [media remote card](Card-MediaRemote): **Play with › A Plex player**, then **Find**: your Cast devices are listed with the Plex players (*Google Cast*). **Play** casts the film to the device through Plex's own receiver, as the Plex app on a phone does, straight from your Plex server.
+
+The device reads the film itself: if it can't play its format, your Plex server converts it on the fly (*transcoding*), which an older NAS may not keep up with. A box whose Plex app plays it directly is then better driven through its [Android TV](Android-TV) pairing (the film's page opens in the Plex app).
+
 ## Good to know
 
 - **Updates at once**: the device tells every change itself, no polling. While the remote's screen is off, it disconnects, and reconnects when you pick it up.
