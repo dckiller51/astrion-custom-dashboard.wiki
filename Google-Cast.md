@@ -20,10 +20,20 @@ Each one becomes `media_player.cast_<name>` (`media_player.cast_salon`, `media_p
 | **What plays** | Title, artist or series, season and episode, picture, progress, when the app tells it (YouTube, Plex, Spotify, most music apps) |
 | **Controls** | Play/pause, stop, seek, previous/next when the app has a queue |
 | **Volume** | The device's volume and mute |
-| **Turn off** | Quits the app: the device goes back to its idle screen |
+| **Browse, Search** | Radios (below) |
+| **Turn on / off** | *Turn on* starts the device's own player (as Home Assistant does); *Turn off* quits the app: the device goes back to its idle screen |
 | **Play media** | `media_player.play_media` with an address (`http://…/film.mp4`, a radio stream…) plays it with the device's own player |
 
 States: **off** (its idle screen, nothing running), **on** (an app that says nothing of what it plays), **playing**, **paused**, **buffering**, **unavailable** (not answering: unplugged, asleep).
+
+## Radios
+
+On a media player card with a Cast device (a Nest speaker, a Nest Hub…):
+
+- **Browse** lists the most listened-to radios of your country (the remote's language decides which one).
+- **Search music** (tick it in the card) finds a station by name ("FIP", "France Inter") or by genre ("jazz", "rock").
+
+The stations come from [radio-browser.info](https://www.radio-browser.info), a free, open directory of more than 50 000 radios, no account needed. A station plays on the device with its name and logo.
 
 ## Plex on a Cast device
 
