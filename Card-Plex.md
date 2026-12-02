@@ -66,6 +66,7 @@ With `play_with: "player"` (1.6.4), **Play** goes straight from the remote to a 
 - Plex must be open on the TV: a TV in standby or with Plex closed isn't among the players.
 - If it doesn't play, the remote says why (*not among your Plex players*, or the player's answer).
 - A [Google Cast device](Google-Cast) added in Astrion is listed too (1.6.5): the film is cast to it through Plex's own receiver, as from a phone, without Home Assistant.
+- **What it plays shows on the card (1.6.5, media remote card)**: while the card shows, the remote reads your Plex server's sessions every few seconds, as Home Assistant's Plex integration does, and the card turns to its player view: cover, title, synopsis, progress, play/pause, seek, next/previous. A film started or changed on the TV itself shows too. The player is `media_player.astrion_plex_<name>` (`media_player.astrion_plex_tv_2025` for *TV 2025*): usable as any card's *What plays, from* (`now_playing_entity`). Nothing is read while no such card shows, nor with the screen off.
 
 ## ⚙️ Options Reference
 
