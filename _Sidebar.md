@@ -33,6 +33,7 @@
 - [LG TV (direct)](LG-TV)
 - [Samsung TV (direct)](Samsung-TV)
 - [Denon / Marantz (direct)](Denon-Marantz)
+- [Yamaha MusicCast (direct)](Yamaha-MusicCast)
 - [Sky Q / Sky+ HD (direct)](Sky)
 - [Philips Hue (direct)](Philips-Hue)
 - [Spotify (direct)](Spotify)
