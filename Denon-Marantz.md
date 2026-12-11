@@ -55,6 +55,14 @@ On a receiver with **HEOS** built in (recent Denon and Marantz models), Astrion 
 
 Nothing to set up: Astrion finds the receiver's HEOS player by its address. It's the same entity, one card for the whole receiver. HEOS groups (several speakers together) aren't handled yet.
 
+### HEOS-only devices (amplifiers, streamers)
+
+**New in 1.6.6 (beta).** Some Denon / Marantz devices have **HEOS only**, without the AV receivers' web control: hi-fi amplifiers such as the **Denon PMA-900HNE**, and some streamers. Add them the same way, by IP: when the web control doesn't answer, Astrion asks HEOS and adds the device in **HEOS-only** mode, as Music Assistant and Home Assistant's HEOS integration drive it.
+
+You then get, over HEOS: volume and mute, the device's **own inputs** (optical, coax, analog, phono… with HEOS's names) and your **HEOS favorites** as sources, what plays (title, cover, progress) with play / pause, next / previous, shuffle and repeat.
+
+Not there: **power** (HEOS has no on / standby command: the device wakes when an input or a stream starts, and goes to standby by itself; *Turn on* plays its current input, *Turn off* stops what plays), sound modes, zones, and the receiver commands (`remote.denon_…`).
+
 ### Commands
 
 `remote.send_command` takes the receiver's own commands as they are, and the Android names cards use:
