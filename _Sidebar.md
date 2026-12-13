@@ -34,6 +34,7 @@
 - [Samsung TV (direct)](Samsung-TV)
 - [Denon / Marantz (direct)](Denon-Marantz)
 - [Yamaha MusicCast (direct)](Yamaha-MusicCast)
+- [Jellyfin (direct)](Jellyfin)
 - [Sky Q / Sky+ HD (direct)](Sky)
 - [Philips Hue (direct)](Philips-Hue)
 - [Spotify (direct)](Spotify)
