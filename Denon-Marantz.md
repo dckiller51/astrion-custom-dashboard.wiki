@@ -61,7 +61,7 @@ Nothing to set up: Astrion finds the receiver's HEOS player by its address. It's
 
 You then get, over HEOS: volume and mute, the device's **own inputs** (optical, coax, analog, phono… with HEOS's names) and your **HEOS favorites** as sources, what plays (title, cover, progress) with play / pause, next / previous, shuffle and repeat.
 
-Not there: **power** (HEOS has no on / standby command: the device wakes when an input or a stream starts, and goes to standby by itself; *Turn on* plays its current input, *Turn off* stops what plays), sound modes, zones, and the receiver commands (`remote.denon_…`).
+Not there: **power** (HEOS has no on / standby command: the device wakes when an input or a stream starts, and goes to standby by itself; *Turn on* plays its current input, *Turn off* stops what plays), sound modes, zones and the receiver's other commands. On `remote.denon_…`, only the usual hotkey ones still work, through HEOS: `MVUP` / `VOLUME_UP`, `MVDOWN` / `VOLUME_DOWN`, `MUON`, `MUOFF`, `MUTE`, `PLAY_PAUSE`, `PLAY`, `PAUSE`, `STOP`, `NEXT`, `PREVIOUS`. For a hotkey, prefer the media player's own services (`media_player.volume_up` on `media_player.denon_…`).
 
 ### Commands
 
