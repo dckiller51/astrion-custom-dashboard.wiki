@@ -26,16 +26,16 @@ Each one has: on / standby, volume (`volume_level`, up / down, set) and mute, `s
 
 On a **network input** (net radio, Spotify, AirPlay, a music server, USB, Bluetooth…), what plays shows too: title, artist, album, cover, progress, with play / pause, stop, next / previous, shuffle and repeat. The entity is then *playing* or *paused*.
 
-**Presets**: the device's presets (its favourite radios and playlists, saved in the MusicCast app) are listed after the inputs in `source_list`: choosing one plays it.
+**Presets**: the device's presets (its favourite radios and playlists, saved in the MusicCast app) are in the media player card's **Browse** (1.6.7): a tap plays one. A button can play one too: service `media_player.play_media`, data `{"media_content_id": "presets:2"}` (the preset's number), or `media_player.select_source` with its name.
 
 They're added to the device catalogue, so the builder offers them everywhere:
 
 | Card / feature | With a MusicCast device |
 | :--- | :--- |
 | **[Media player card](Card-MediaPlayer)** | Power, volume slider, mute, input, sound program; on a network input, the cover and the play controls |
-| **[Source select card](Card-SourceSelect)** | Switch input, or play a preset |
-| **Hotkeys** | The volume keys (they repeat while held), mute, power |
-| **Activities** | On when the Activity starts, standby when it ends, an input |
+| **[Source select card](Card-SourceSelect)** | Switch input |
+| **Hotkeys** | *Device* › the MusicCast zone: volume up / down, mute, power, play / pause, next… (1.6.7) |
+| **Activities** | Section *Speakers, MusicCast & Cast*: on when the Activity starts, standby when it ends, an input or a preset (1.6.7) |
 
 ## Good to know
 
