@@ -6,7 +6,7 @@ Your Apple TV and the remote must be on the **same network**.
 
 On the remote's [web page](Web-Page) › **Apple TV** › **+ Add Apple TV**:
 
-1. Astrion **searches your network**. Pick your Apple TV.
+1. Astrion **searches your network**. Pick your Apple TV. Not in the list? Type its **IP address** (on the Apple TV: *Settings › Network*) under the results and click **Find**.
 2. A **4-digit code** appears on the TV: type it and click **Pair**. Give it a name (e.g. *Living room*).
 3. **Now Playing info (optional, recommended)**: click **Also get Now Playing info**. The TV shows a **second code**: enter it. This separate pairing gives title, artist, artwork and position. You can skip it and add it later from the list (**+ Now Playing info**).
 
@@ -46,7 +46,7 @@ It's added to the device catalogue automatically, so the builder offers it every
 
 | Symptom | Check |
 | :--- | :--- |
-| "No Apple TV found" | Is the Apple TV awake and on the same network (same VLAN, no client isolation)? Search again. |
+| "No Apple TV found" | Is the Apple TV awake and on the same network (same VLAN, no client isolation)? Search again, or type its IP address and click **Find**. |
 | Pairing fails | Codes expire quickly: start over from the list and type the code right away. |
 | Keys work, but no title/artwork | Pair **Now Playing info** (second code). Some apps don't share their info. |
 | Shows *○ not reachable* | The Apple TV is off the network or deep asleep: press a key on its own remote, or check its IP. |
